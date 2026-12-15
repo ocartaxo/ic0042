@@ -1,0 +1,269 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- UNIVERSAL PREAMBLE BLOCK ---
+\usepackage[a4paper, top=2.3cm, bottom=2.3cm, left=2cm, right=2cm]{geometry}
+\usepackage{fontspec}
+
+\usepackage[portuguese, bidi=basic, provide=*]{babel}
+
+\babelprovide[import, onchar=ids fonts]{portuguese}
+\babelprovide[import, onchar=ids fonts]{english}
+
+\babelfont{rm}{Noto Sans}
+
+\usepackage{enumitem}
+\setlist[itemize]{label=-, topsep=3pt, itemsep=2.5pt, parsep=0pt}
+\setlist[enumerate]{topsep=3pt, itemsep=3.5pt, parsep=0pt}
+
+% --- PACOTES COMPLEMENTARES ESTAVEIS ---
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs, array, tabularx}
+\usepackage{xcolor}
+\usepackage[skins, breakable]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+% --- PALETA SEMANTICA ALINHADA AOS DOCUMENTOS DA EQUIPE 1 ---
+\definecolor{Primary}{HTML}{16324F}
+\definecolor{PrimaryLight}{HTML}{EEF3F8}
+\definecolor{MakerCol}{HTML}{1B6B3A}
+\definecolor{MakerBg}{HTML}{EEF8F2}
+\definecolor{BreakerCol}{HTML}{C2410C}
+\definecolor{BreakerBg}{HTML}{FDF2EC}
+\definecolor{AccentCol}{HTML}{9A6700}
+\definecolor{AccentBg}{HTML}{FEF9EA}
+\definecolor{MutedCol}{HTML}{5C6B7A}
+\definecolor{TextDark}{HTML}{1E293B}
+
+\color{TextDark}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+
+% --- MACROS E CAIXAS SEMANTICAS ---
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cT}{\mathcal{T}}
+
+\tcbset{
+  ctxbox/.style={
+    enhanced, breakable,
+    arc=3pt, boxrule=0.65pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    toptitle=3pt, bottomtitle=3pt,
+    before skip=5pt, after skip=5pt,
+    fonttitle=\bfseries\small
+  }
+}
+
+\newtcolorbox{primarybox}[1]{%
+  ctxbox, colback=PrimaryLight, colframe=Primary,
+  coltitle=white, title={#1}
+}
+
+\newtcolorbox{makerbox}[1]{%
+  ctxbox, colback=MakerBg, colframe=MakerCol,
+  coltitle=white, title={#1}
+}
+
+\newtcolorbox{breakerbox}[1]{%
+  ctxbox, colback=BreakerBg, colframe=BreakerCol,
+  coltitle=white, title={#1}
+}
+
+\newtcolorbox{accentbox}[1]{%
+  ctxbox, colback=AccentBg, colframe=AccentCol,
+  coltitle=AccentCol, colbacktitle=AccentCol!16,
+  borderline west={3pt}{0pt}{AccentCol}, title={#1}
+}
+
+\newtcolorbox{blockcard}[2]{%
+  ctxbox, colback=#1!7, colframe=#1,
+  borderline west={3.2pt}{0pt}{#1},
+  coltitle=white, title={#2}
+}
+
+% --- CABECALHO E RODAPE ---
+\setlength{\headheight}{16pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{MutedCol}\textbf{Equipe 1 (IC--UFBA)} \;\textbar\; Contextualização e Ordem dos Seminários}
+\fancyhead[R]{\footnotesize\color{Primary}\bfseries Combinatória Extremal e Probabilística}
+\fancyfoot[C]{\footnotesize\color{MutedCol}Página \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Primary!25}\leaders\hrule height \headrulewidth\hfill}}
+
+% --- TIPOS DE COLUNA PARA TABULARX ---
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+% ============================================================================
+% CABECALHO PRINCIPAL
+% ============================================================================
+\begin{tcolorbox}[
+  enhanced, colback=Primary, colframe=Primary, colupper=white,
+  arc=4pt, boxrule=0pt, left=14pt, right=14pt, top=12pt, bottom=12pt
+]
+  {\scriptsize\bfseries COMBINATÓRIA EXTREMAL E PROBABILÍSTICA $\cdot$ IC--UFBA $\cdot$ EQUIPE 1}\\[4pt]
+  {\LARGE\bfseries Contextualização e Ordem dos Seminários}\\[3pt]
+  {\large Do Alicerce Simétrico do Seminário 1 à Parte 1 ($K_n$, 17/12) e à Ponte para $G(n,p)$ (18/12)}\\[8pt]
+  {\footnotesize\textbf{Equipe 1:} Arthur Batzakas $\cdot$ Lucas Borges $\cdot$ Otávio Cartaxo \hfill \textbf{Trilogia:} Sem.\ 1 $\longrightarrow$ 17/12 $\longrightarrow$ 18/12}
+\end{tcolorbox}
+
+% ============================================================================
+% SECAO 1: PAPEL ESTRUTURAL DA PARTE 1 NA TRILOGIA
+% ============================================================================
+\section*{1. Papel Estrutural da Parte 1 (17/12) na Trilogia da Equipe 1}
+
+O \textbf{Seminário Final --- Parte 1 (17/12)} funciona como a ponte estrutural entre o alicerce simétrico construído no \textbf{Seminário 1} e o salto probabilístico para grafos aleatórios $G(n,p)$ da \textbf{Parte 2 (18/12)}. Enquanto o Seminário~1 apresentou o método do potencial de Erd\H{o}s--Selfridge (1973) como uma ferramenta para escapar da explosão exponencial da árvore de jogadas no regime balanceado $(1:1)$, a Parte~1 cumpre integralmente a promessa deixada no seu último slide --- investigar jogos enviesados $(a:b)$ por meio dos potenciais ponderados de Beck (1982) e dos \emph{Box Games} de Chv\'atal--Erd\H{o}s (1978) --- resolvendo por completo o problema da conectividade determinística em $K_n$.
+
+\begin{primarybox}{Arco Cumulativo dos Três Encontros}
+  \begin{center}
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\linewidth}{Y c Y c Y}
+    \textbf{\color{Primary}Seminário 1 (Base)} & $\longrightarrow$ &
+    \textbf{\color{MakerCol}Parte 1 (17/12 --- $K_n$)} & $\longrightarrow$ &
+    \textbf{\color{BreakerCol}Parte 2 (18/12 --- $G(n,p)$)} \\
+    \footnotesize Regime $(1:1)$ em $(X,\cF)$; potencial de Erd\H{o}s--Selfridge (1973), $m^*(r)=2^{r-1}$ e \emph{Clique Game}. & &
+    \footnotesize Mundo determinístico $(1:b)$ em $K_n$; Beck (1982) + cortes vs.\ \emph{Box Game} (1978) e Gebauer--Szab\'o (2009). & &
+    \footnotesize Salto probabilístico via Chernoff, traço $\cF_p^{\cap}$ e transferência (Teos.~5, 9 e 8 de Stojakovi\'c--Szab\'o, 2005).
+  \end{tabularx}
+  \end{center}
+\end{primarybox}
+
+% ============================================================================
+% SECAO 2: VISAO PANORAMICA EM CINCO EIXOS
+% ============================================================================
+\section*{2. Visão Panorâmica: A Evolução do Seminário 1 para a Parte 1 (17/12)}
+
+A passagem de um seminário para o outro não é apenas uma troca de exemplos, mas uma expansão em \textbf{cinco eixos conceituais, metodológicos e de rigor matemático}, resumidos no quadro comparativo a seguir:
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.30}
+\begin{tabularx}{\textwidth}{L{2.85cm} Y Y}
+  \toprule
+  \textbf{\color{Primary}Eixo} & \textbf{\color{Primary}Seminário 1 (Base)} & \textbf{\color{MakerCol}Seminário Final --- Parte 1 (17/12)} \\
+  \midrule
+  \textbf{Regime do jogo} &
+    Jogo não enviesado $(1:1)$ sobre hipergrafos finitos $(X,\cF)$. &
+    Jogo enviesado $(a:b)$, focado na conectividade $(1:b)$ em $E(K_n)$, onde $(1:1)$ é trivialmente ganho por Maker. \\
+  \addlinespace[3pt]
+  \textbf{Papel do potencial} &
+    Provar exclusivamente vitória defensiva de \textbf{Breaker} (bloquear todos os conjuntos) via base fixa $2$. &
+    Provar vitória construtiva de \textbf{Maker} (``construir bloqueando'') via dualidade de cortes $\cC$ e base geral $\lambda = (1+b)^{1/a}$. \\
+  \addlinespace[3pt]
+  \textbf{Rigor demonstrativo} &
+    Apresentou o passo guloso de Erd\H{o}s--Selfridge pareando (Maker, depois Breaker) e o \emph{Clique Game} como $(K_N, K_q)$. &
+    Corrige formalmente o pareamento para \textbf{(Breaker $b_i$, próximo lance $m_{i+1}$ de Maker)}, harmoniza a notação para $(K_n, K_r)$ e demonstra integralmente Beck, \emph{Box Game} e Isolamento. \\
+  \addlinespace[3pt]
+  \textbf{Tese metodológica} &
+    Celebrou o \emph{``poder do global sobre o local''} (o potencial vigia todo o tabuleiro de uma vez). &
+    Coloca Global vs.\ Local em tensão dialética: o método global (Beck) garante vitória de Maker até $\ln 2 \cdot \frac{n}{\ln n}$, mas o ataque puramente local (\emph{Box Game}) trava o jogo em $(1+\epsilon)\frac{n}{\ln n}$. \\
+  \addlinespace[3pt]
+  \textbf{Natureza da probabilidade} &
+    Nasce o \emph{método quase-probabilístico}: pesos interpretados como probabilidades sem sorteio real. &
+    Mantém o tabuleiro $K_n$ 100\% determinístico, usa a \emph{heurística do jogador aleatório} como enigma condutor e empacota dois motores determinísticos para a entrada da aleatoriedade real em 18/12. \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+% ============================================================================
+% SECAO 3: CONEXAO DE CADA BLOCO DA PARTE 1 COM O SEMINARIO 1
+% ============================================================================
+\section*{3. Como Cada Bloco da Parte 1 se Conecta ao Seminário 1}
+
+A reestruturação da Parte~1 em três blocos por assunto --- \textbf{Arthur} nos Slides~1--10 (Partes~A e~B), \textbf{Lucas} nos Slides~11--13 e \textbf{Otávio} nos Slides~14--17 (além do Q\&A conjunto no Slide~18) --- acompanha exatamente a transição da ferramenta herdada do Seminário~1 até o fechamento da transição de fase determinística em $K_n$.
+
+\begin{blockcard}{Primary}{Bloco 1 --- Parte A (Slides 1--5, Arthur $\cdot$ 0:00--14:00): Resgate, Correção e Inversão de Perspectiva}
+  A apresentação abre sem dar \emph{spoiler} da resposta final, lançando o \textbf{Enigma da Conectividade em $K_n$} (se jogadores determinísticos perfeitos obedecem à mesma escala $\Theta(n/\ln n)$ que jogadores aleatórios). Na sequência, faz uma retomada cirúrgica do Seminário~1 que cumpre três funções essenciais:
+  \begin{enumerate}
+    \item[(i)] corrige a ordem do pareamento em Erd\H{o}s--Selfridge para $(b_i, m_{i+1})$ após absorver o lance inicial $m_1$ no fator $2$, preparando exatamente a estrutura de turnos que será generalizada em Beck;
+    \item[(ii)] recapitula $m^*(r) = 2^{r-1}$ e o \emph{Clique Game} $(K_n, K_r)$ apenas o suficiente para mostrar, pela Proposição~2.5, por que o regime $(1:1)$ colapsa na conectividade (Maker vence em $n-1$ lances mantendo uma floresta);
+    \item[(iii)] resolve o dilema de usar uma ferramenta de bloqueio para construir uma árvore geradora, demonstrando a \textbf{Dualidade de Cortes} (Lema~3.2), que transforma Maker no bloqueador \emph{Cut-Breaker} ($b_{\mathrm{aux}}=1$, jogando primeiro) contra \emph{Cut-Maker} ($a_{\mathrm{aux}}=b$).
+  \end{enumerate}
+\end{blockcard}
+
+\begin{blockcard}{MakerCol}{Bloco 1 --- Parte B (Slides 6--10, Arthur $\cdot$ 14:00--29:00): Expansão do Motor Global e Diagnóstico do Gargalo}
+  Emendando diretamente na tabela de inversão de papéis do Slide~5 (sem troca de apresentador), Arthur generaliza a base $2$ do Seminário~1 para o potencial ponderado
+  \[
+    \Phi(M,B) \;=\; \sum_{\substack{A\in\cF \\ A\cap B=\emptyset}} (1+b)^{-|A\setminus M|/a}
+  \]
+  de Beck (1982). A prova formal ($\Delta_B \ge bW^* \ge \Delta_M$, via escolha gulosa sequencial e soma telescópica/convexidade) é a extensão direta do pareamento $(b_i, m_{i+1})$. Aplicada à família de cortes $\cC$ de $K_n$ em duas faixas de tamanho $s$ (Teorema~3.4), essa maquinaria entrega a vitória de Maker até $b \le (1-\epsilon)\ln 2 \cdot \frac{n}{\ln n}$.
+
+  O ponto alto narrativo ocorre no \textbf{Slide~10}: ao inspecionar os extremos da soma, descobre-se que os cortes balanceados ($s = \lfloor n/2 \rfloor$) suportariam até $b \lesssim n/4$, enquanto \textbf{todo o gargalo está nos $n$ cortes de tamanho $s=1$} (isolar um único vértice).
+\end{blockcard}
+
+\begin{blockcard}{BreakerCol}{Bloco 2 (Slides 11--13, Lucas $\cdot$ 29:00--36:30): Construção do Motor Local (\emph{Box Game})}
+  Esse bloco nasce diretamente da suspeita levantada no Slide~10: \emph{o denominador $\ln n$ é um defeito do método global de Beck ou Breaker realmente consegue explorar o gargalo $s=1$?} Para responder, introduz-se o \textbf{\emph{Box Game}} de Chv\'atal--Erd\H{o}s (1978) sobre $k \ge 2$ conjuntos disjuntos, invertendo novamente os crachás (agora o Breaker da conectividade atua como \emph{BoxMaker}, e o Maker como \emph{BoxBreaker}).
+
+  A demonstração formal separa com clareza a heurística contínua ($b\ln k$) da prova discreta via invariante de equilíbrio ($|x_i - x_j| \le 1$) e divisão euclidiana $S'_m = qm + r$, revelando exatamente por que o arredondamento inteiro cobra $1$ unidade por rodada e produz o critério suficiente $s \le (b-1)H_{k-1} + 1$.
+\end{blockcard}
+
+\begin{blockcard}{AccentCol}{Bloco 3 (Slides 14--17, Otávio $\cdot$ 36:30--43:00): Aplicação Local em $K_n$, Síntese e Ponte para 18/12}
+  Como as estrelas de $K_n$ não são aresta-disjuntas, o último bloco aplica o \emph{Box Game} por meio de uma estratégia em dois estágios (Teorema~5.2): no \textbf{Estágio~I}, Breaker constrói um clique $I$ de tamanho $k = \lfloor \frac{b-1}{2}\rfloor$ totalmente livre de Maker (eliminando todas as arestas internas); no \textbf{Estágio~II}, disputa as $k$ estrelas residuais disjuntas para $V(K_n)\setminus I$ e isola um vértice sempre que $b \ge (1+\epsilon)\frac{n}{\ln n}$.
+
+  Isso fecha o enigma do Slide~2 ($b_{\cT}(n) = \Theta(n/\ln n)$), contextualiza como Gebauer--Szab\'o (2009) eliminaram o fator $\ln 2$ de Beck ao trocar a dualidade de cortes pelo controle direto de graus ($b_{\cT}(n) = (1+o(1))\frac{n}{\ln n}$), e empacota os \textbf{dois motores determinísticos} para o salto ao grafo aleatório $G(n,p)$ no dia 18/12.
+\end{blockcard}
+
+% ============================================================================
+% SECAO 4: POR QUE OS TEMAS FORAM ABORDADOS NESTA ORDEM
+% ============================================================================
+\newpage
+\section*{4. Por que os Temas Foram Abordados Nesta Ordem (e Não na Cronológica)}
+
+No cronograma original da disciplina e na linha do tempo histórica das publicações, o artigo de \textbf{Chv\'atal--Erd\H{o}s (1978)} antecede o de \textbf{Beck (1982)}. Na Parte~1, a equipe inverte deliberadamente essa ordem histórica em favor de uma progressão lógica e investigativa:
+
+\begin{accentbox}{Ordem Cronológica vs.\ Ordem Lógica Adotada pela Equipe 1}
+  \begin{itemize}
+    \item \textbf{Ordem cronológica:} Erd\H{o}s--Selfridge (1973) $\longrightarrow$ Chv\'atal--Erd\H{o}s (1978) $\longrightarrow$ Beck (1982) $\longrightarrow$ Stojakovi\'c--Szab\'o (2005) $\longrightarrow$ Gebauer--Szab\'o (2009).
+    \item \textbf{Ordem lógica na Parte 1 (17/12):} Erd\H{o}s--Selfridge (1973) $\longrightarrow$ \textbf{Beck (1982)} $\longrightarrow$ \textbf{Chv\'atal--Erd\H{o}s (1978)} $\longrightarrow$ Gebauer--Szab\'o (2009) \;\textbar\; seguida por \textbf{Stojakovi\'c--Szab\'o (2005)} na Parte~2 (18/12).
+  \end{itemize}
+\end{accentbox}
+
+Essa reordenação fundamenta-se em \textbf{cinco razões didáticas e narrativas bem definidas}:
+
+\begin{enumerate}
+  \item \textbf{\color{Primary}Continuidade cognitiva sem fricção com o Seminário 1:}
+    A plateia saiu do Seminário~1 imersa em funções potenciais, escolha gulosa e somas exponenciais sobre hipergrafos. Passar imediatamente de Erd\H{o}s--Selfridge (Slide~3) para a Dualidade de Cortes (Slide~5) e para o Critério de Beck (Slides~6--9) estende a \emph{mesma} engrenagem matemática sem quebrar o ritmo mental da turma --- até a ordem do pareamento $(b_i, m_{i+1})$ se transforma naturalmente em $(y_1,\dots,y_b;\, x_1,\dots,x_{a'})$.
+
+  \item \textbf{\color{Primary}Motivação orgânica para o \emph{Box Game}:}
+    Se Chv\'atal--Erd\H{o}s (1978) fosse apresentado logo após Erd\H{o}s--Selfridge, o \emph{Box Game} pareceria um jogo abstrato desconectado do método do potencial. Ao provar Beck primeiro e diagnosticar o gargalo em $s=1$ no Slide~10, é a própria álgebra da prova global que denuncia o isolamento de um único vértice como o ponto fraco do grafo. O \emph{Box Game} entra em cena com propósito imediato: testar se Breaker consegue explorar exatamente aquela vulnerabilidade.
+
+  \item \textbf{\color{Primary}Arco dialético direto contra a conclusão do Seminário 1:}
+    O Seminário~1 encerrou exaltando o \emph{``poder do global sobre o local''}. Ao apresentar primeiro o alcance (e o limite $\ln 2$) da estratégia global de Beck e depois o contra-ataque cirúrgico local do \emph{Box Game}, a apresentação constrói um contraste científico elegante: Maker precisa vigiar exponencialmente muitos cortes ao mesmo tempo, enquanto Breaker derruba a conectividade mirando um único vértice --- e a constante exata de Gebauer--Szab\'o (2009) fecha a história reconciliando essas duas visões.
+
+  \item \textbf{\color{Primary}Suspense narrativo estruturado em dois limites convergentes:}
+    Ao abrir com a \emph{Heurística do Jogador Aleatório} no Slide~2 sem entregar a resposta, a ordem
+    \[
+      \text{Enigma (Slide 2)}
+      \;\longrightarrow\;
+      \text{Cota Inferior (Maker via Beck)}
+      \;\longrightarrow\;
+      \text{Cota Superior (Breaker via \emph{Box Game})}
+      \;\longrightarrow\;
+      \text{Resolução (Slide 16)}
+    \]
+    cria um arco de investigação genuíno, no qual as duas metades da prova se encontram em $\Theta(n/\ln n)$ apenas no clímax final.
+
+  \item \textbf{\color{Primary}Isolamento limpo entre o mundo determinístico (17/12) e o probabilístico (18/12):}
+    Concentrar toda a teoria sobre $K_n$ fixo na Parte~1 permite que a equipe demonstre formalmente os dois critérios-base --- sem misturar, no mesmo encontro, a metáfora probabilística (\emph{fake probabilistic method}) com a aleatoriedade real do sorteio de $G(n,p)$. Assim, na Parte~2 (18/12), a plateia já domina tanto Beck quanto o \emph{Box Game} como caixas-pretas provadas e pode dedicar atenção integral às desigualdades de Chernoff, ao traço $\cF_p^{\cap}$ e à transferência probabilística de Stojakovi\'c--Szab\'o (2005).
+\end{enumerate}
+
+% ============================================================================
+% SECAO 5: SINTESE INTEGRADORA
+% ============================================================================
+\section*{5. Síntese Integradora da Arquitetura}
+
+\begin{makerbox}{De Quatro Artigos Independentes a Uma Narrativa Cumulativa}
+  Essa arquitetura transforma o que seriam quatro artigos independentes em uma narrativa única e cumulativa:
+  \begin{itemize}
+    \item o \textbf{Seminário~1} apresenta o método global no caso mais simples $(1:1)$ e introduz o método quase-probabilístico;
+    \item a \textbf{Parte~1 (17/12)} testa os limites do método global em $K_n$, descobre a força complementar das estratégias locais (\emph{Box Games}) e fecha integralmente o caso determinístico;
+    \item a \textbf{Parte~2 (18/12)} leva exatamente esses dois motores determinísticos para o terreno muito mais esparso e instável dos grafos aleatórios $G(n,p)$.
+  \end{itemize}
+\end{makerbox}
+
+\end{document}
