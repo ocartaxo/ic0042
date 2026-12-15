@@ -1,0 +1,744 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%Do not alter this block of commands.  If you're proficient at LaTeX, you may include additional packages, create macros, etc. immediately below this block of commands, but make sure to NOT alter the header, margin, and comment settings here. 
+
+\documentclass[12pt]{article}
+
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\definecolor{processblue}{cmyk}{0.96,0,0,0}
+\usepackage[margin=1in]{geometry} 
+\usepackage[utf8]{inputenc}
+\usepackage{mathtools,amsthm,amssymb,amsfonts, enumitem, fancyhdr, color, comment, graphicx, environ}
+\pagestyle{fancy}
+\setlength{\headheight}{65pt}
+\newenvironment{problem}[2][Exercício]{\begin{trivlist}
+\item[\hskip \labelsep {\bfseries #1}\hskip \labelsep {\bfseries #2.}]}{\end{trivlist}}
+\newenvironment{sol}
+    {\textbf{Demonstração:}\emph{}
+    }
+    {
+    \qed
+    }
+\specialcomment{com}{ \color{blue} \textbf{Comment:} }{\color{black}} %for instructor comments while grading
+\NewEnviron{probscore}{\marginpar{ \color{blue} \tiny Problem Score: \BODY \color{black} }}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%Fill in the appropriate information below
+\lhead{IC0042}
+\lhead{Lista I}
+\rhead{Soluções}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%Do not alter this block.
+\begin{document}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{problem}{1}
+    Em duplas, prove que o seguinte enunciado é verdadeiro: para todo $k, r \in \mathbb{N}$, existe $N \in \mathbb{N}$ tal que toda $r$-coloração das arestas de $K_N$ contém uma cópia monocromática de $K_k$.
+\end{problem}
+\begin{sol}
+    Seja $A_0:=V(K_n)$, e escolha um vértice $v_1\in A_0$. Como $v_1$ incide em
+    $n-1$ arestas, cada uma colorida com uma das $r$ cores, pelo Princípio da Casa dos Pombos garante uma cor $c_1$ presente em pelo menos $(n-1)/r$ delas; construa os outros extremos dessas arestas no conjunto $A_1:=\{\,u\in A_0:\chi(v_1u)=c_1\,\}$, de modo que $|A_1|\ge (n-1)/r$ e toda aresta de $v_1$ a $A_1$ tem cor $c_1$. Repita o argumento \emph{dentro} de $A_1$: escolha $v_2\in A_1$, tome a cor $c_2$ dominante nas arestas de $v_2$ para $A_1$ e defina $A_2:=\{\,u\in A_1:\chi(v_2u)=c_2\,\}$, com $|A_2|\ge(|A_1|-1)/r$. Iterando, produza
+    vértices $v_1,\dots,v_t$, cores $c_1,\dots,c_t\in[r]$ e conjuntos encaixados
+    $A_0\supseteq A_1\supseteq\cdots\supseteq A_t$ tais que $v_i\in A_{i-1}$ e
+    $\chi(v_iu)=c_i$ para todo $u\in A_i$.
+     
+    Observe que para $i<j$ vale $\chi(v_iv_j)=c_i$. De fato, $v_j$ foi escolhido em $A_{j-1}\subseteq A_i$, e por construção toda aresta de $v_i$ para dentro de $A_i$ recebe a cor $c_i$; logo a cor de $v_iv_j$ é decidida pelo vértice de índice menor, sem qualquer influência de~$v_j$.
+
+    Por fim, garanta que o processo repita num número suficiente de vezes. Como cada passo satisfaz $|A_i|\ge(|A_{i-1}|-1)/r$, o conjunto encolhe por um fator de cerca de $r$ a cada rodada, mas permanece não-vazio enquanto restar espaço; escolhendo $n$ suficientemente grande, complete $t=r(k-1)+1$ rodadas. Entre as $t$ cores $c_1,\dots,c_t\in[r]$, aplique novamente o Princípio da Casa dos Pombos e obtenha uma cor $c$ que ocorre pelo menos $\lceil t/r\rceil\ge k$ vezes, pois, para $t$ e $k$ inteiros, $\lceil t/r\rceil\ge k\iff t/r>k-1\iff t>r(k-1)$. Construa os vértices correspondentes em $A \coloneqq \{\,v_i:c_i=c\,\}$, com $|A|\ge k$. Tomados quaisquer $v_i,v_j\in A$ com $i<j$, o parágrafo anterior fornece $\chi(v_iv_j)=c_i=c$; portanto, todas as arestas internas a $A$ têm cor $c$, e $A$ induz um $K_k$ monocromático.
+\end{sol}
+
+\begin{problem}{2}
+    Prove que o seguinte teorema é verdadeiro e faça as contas de maneira detalhada.
+    
+    \textbf{Teorema 1} (Erdős, 1947). $R(k) \ge 2^{k/2}$ para $k \ge 5$.
+\end{problem}
+\begin{sol}
+    Chame de ruim uma $2$-coloração de $E(K_n)$ que contenha alguma clique monocromática de tamanho $k$, e de boa qualquer outra. Como $K_n$ tem $\binom{n}{2}$ arestas e cada uma recebe independentemente uma de duas cores, existem $2^{\binom{n}{2}}$ colorações ao todo. Basta portanto provar que, para $n$ qualquer, as ruins são estritamente menor que esse total, pois nesse caso alguma coloração boa necessariamente sobra.
+
+    Fixe $S \subseteq V(K_n)$ com $|S| = k$ e conte as colorações que tornam $S$ monocromática. A cor de $S$ pode ser escolhida de duas maneiras e isso já fixa as $\binom{k}{2}$ arestas internas a $S$, ao passo que as demais $\binom{n}{2} - \binom{k}{2}$ permanecem livres, o que dá exatamente $2\cdot2^{\binom{n}{2} - \binom{k}{2}} = 2^{\binom{n}{2} - \binom{k}{2} + 1}$ colorações ao todo. Como uma coloração é ruim precisamente quando algum dos $\binom{n}{k}$ clique (subconjunto) de $k$ vértices é monocromático, e a cardinalidade de uma união nunca excede a soma das cardinalidades (cota da união), obtem-se que
+    \[
+        \#\{\text{ruins}\}\ \le\ \binom{n}{k}\,2^{\binom{n}{2} - \binom{k}{2}+1} < 2^{\binom{n}{2}}
+    \]
+
+    Dividindo por $2^{\binom{n}{2}}$, a desigualdade desejada assume a forma $\binom{n}{k}\,2^{\,1 -\binom{k}{2}} < 1$.
+    \newpage
+    Estime $\binom{n}{k}\le\bigl(\tfrac{en}{k}\bigr)^k$, o que decorre de $\binom{n}{k} \le n^k/k!$ junto com $k!\ge(k/e)^k$, e suponha $n \le 2^{k/2}$, obtendo $\binom{n}{k} \le \bigl(\tfrac{e}{k}\bigr)^k\,2^{\,k^2/2}$. Multiplicando por $2^{\,1-k(k-1)}$ e somando os expoentes de base dois, que resultam em $1+\tfrac{k}{2}$, conclua que
+    \[
+        \binom{n}{k}\,2^{\,1-\binom{k}{2}}\ \le\ \Bigl( \frac{e}{k} \Bigr)^k \, 2^{\, 1+k/2} \ = \ 2\Bigl(\frac{e\sqrt{2}}{k}\Bigr)^k.
+    \]
+
+    Verifique que essa quantidade é menor que $1$ quando $k \ge 5$. Como $e\sqrt{2} \approx 3{,}844 < k$ para todo $k \ge 4$, a base é menor que $1$ e a expressão decresce em $k$, bastando conferir o primeiro caso, no qual ela vale aproximadamente $0{,}537$. Em $k=4$ ela ainda valeria cerca de $1{,}706$, o que mostra que $k \ge 5$ é exatamente o limiar em que a conta fecha.
+
+    Tome enfim $n \coloneqq \lfloor 2^{k/2} \rfloor$, que satisfaz $n \le 2^{k/2}$ e também $n \ge k$ para todo $k \ge 5$. Existe então uma coloração boa de $K_n$, donde $K_n \not\to K_k$, e restrigindo essa coloração a $m \le n$ serve. Portanto $R(k) \ge \lfloor 2^{k/2}\rfloor+1 > 2^{k/2}$
+\end{sol}
+
+\begin{problem}{3}
+    Prove que a seguinte generalização é verdadeira.
+    
+    (Kővári-Sós-Turán)
+    \[
+        \mathrm{ex}(n, K_{s,t}) \le C(s,t) n^{2 - 1/s}.
+    \]
+\end{problem}
+\begin{sol}
+    Seja $G$ um grafo com $n$ vértices e livre do subgrafo $K_{s,t}$.
+    Vamos contar o número de ``$s$-cerejas'' em $G$, que correspondem a cópias do grafo estrela $K_{1,s}$.
+    Para um vértice específico $v \in V(G)$, o número de cópias de $K_{1,s}$ centradas em $v$ é dado exatamente pela combinação $\binom{d_G(v)}{s}$.
+    Assim, o número total de $s$-cerejas presentes em todo o grafo $G$ é expresso pela soma:   
+    \[ 
+        \sum_{v \in V(G)} \binom{d_G(v)}{s}. 
+    \]
+
+    Podemos encontrar um limite superior para essa soma focando na outra extremidade dessas estrelas.
+    Como o grafo é livre de $K_{s,t}$, qualquer subconjunto de $s$ vértices pode ser vizinho em comum de, no máximo, $t-1$ vértices.
+    Dessa forma, o número total dessas $s$-cerejas é limitado superiormente por $(t-1)\binom{n}{s}$.
+    Portanto, temos a desigualdade:   
+    \[ 
+        \sum_{v \in V(G)} \binom{d_G(v)}{s} \le (t-1)\binom{n}{s}. 
+    \]
+
+    Agora, vamos encontrar um limite inferior para a soma dos graus utilizando a propriedade de convexidade.
+    Sabe-se que a função $\binom{x}{s}$ é estritamente convexa para valores de $x > s - 1$.
+    Devido a essa propriedade de convexidade, a soma total atinge o seu valor mínimo quando todos os vértices do grafo possuem graus iguais ao grau médio.
+    Sendo o grau médio $\frac{2|E(G)|}{n}$, a aplicação da convexidade formula a seguinte desigualdade:   
+    \[ 
+        n \binom{\frac{2|E(G)|}{n}}{s} \le \sum_{v \in V(G)} \binom{d_G(v)}{s}. 
+    \]
+
+    Combinando os limites inferior e superior estabelecidos para o número de $s$-cerejas, obtemos:
+    \[ 
+        n \binom{\frac{2|E(G)|}{n}}{s} \le (t-1)\binom{n}{s}. 
+    \]
+
+    Para simplificar essa expressão e extrair o limite do número de arestas, ao expressar os coeficientes binomiais como quocientes de fatoriais, a inequação pode ser simplificada para analisar seu termo dominante.
+    Aproximando $\binom{x}{s} \ge \frac{(x - (s-1))^s}{s!}$ e $\binom{n}{s} \le \frac{n^s}{s!}$, temos que:   
+    \[ 
+        n \left(\frac{2|E(G)|}{n} - (s-1)\right)^s \le (t-1)n^s. 
+    \]
+
+    Resolvendo a inequação para isolar o número de arestas:
+    Dividindo ambos os lados por $n$, obtemos:
+    \[ 
+        \left(\frac{2|E(G)|}{n} - (s-1)\right)^s \le (t-1)n^{s-1}. 
+    \]
+
+    Aplicando a raiz $s$-ésima em ambos os lados, resulta em:
+    \[ 
+        \frac{2|E(G)|}{n} - (s-1) \le (t-1)^{1/s} n^{1 - 1/s}. 
+    \]
+
+    Multiplicando por $n$ e dividindo por $2$, isolamos $|E(G)|$:
+    \[ 
+        |E(G)| \le \frac{1}{2} (t-1)^{1/s} n^{2 - 1/s} + \frac{s-1}{2} n. 
+    \]
+
+    Essa resolução comprova a limitação superior de arestas na ordem de $\mathcal{O}(n^{2 - 1/s})$.
+    Como $\mathrm{ex}(n, K_{s,t})$ é definido como o número máximo de arestas que um grafo com $n$ vértices pode ter sem conter um subgrafo $K_{s,t}$, podemos englobar as constantes na função $C(s,t)$ e concluir a generalização que:   
+    \[ 
+        \mathrm{ex}(n, K_{s,t}) \le C(s,t) n^{2 - 1/s}. 
+    \]
+\end{sol}
+
+\begin{problem}{4}
+    Prove que o seguinte lema é verdadeiro.
+    
+    \textbf{Lema 1} (Pósa, 1962). Todo grafo conexo com $n$ vértices contém um caminho de comprimento
+    \[
+        \ell \ge \min\{2\delta(G), n-1\}.
+    \]
+    Equivalentemente, existe um caminho de comprimento pelo menos $2\delta(G)$, a menos que o grafo seja um caminho Hamiltoniano.
+\end{problem}
+\begin{sol}
+    Vamos provar o lema por contradição. Tome um caminho máximo $P=\{v_0, v_1, \ldots, v_k\}$ em $G=(V,E)$ tal que $P$ possui $k$ arestas e $k+1$ vértices.
+    Suponha que $k < 2\delta(G)$ e $k < n-1$ em que $|V|=n$. Como $P$ é máximo, temos que todos os vizinhos de $v_0$ (conjunto $N(v_0)$) e $v_k$ (conjunto $N(v_k)$) estão em $P$.
+
+    Agora, tome $S=\{v_{i-1}|v_i\in N(v_0)\}$. Por definição, $|S|=|N(v_0)|\geq \delta(G)$.
+    Também é verdade que $|N(v_k)|\geq \delta(G)$. Assim, $|S|+|N(v_k)|\geq 2\delta(G)$.
+    
+    No entanto, tanto $S$ quanto $N(v_k)$ são subconjuntos de $P\setminus{v_k}$.
+    Podemos afirmar isso pois $v_k$ não pode ser vizinho dele próprio e $S$ não pode conter $v_k$ pela definição de $S$,
+    que exigiria que existisse um $v_{k+1}\in N(v_0)$ que não faz parte de $P$ (o que contradiria a maximalidade de $P$).
+    Isso significa que $|S\cup N(v_k)|\leq|P|-1 = k < 2\delta(G)$.
+    Como estabelecemos que $|S|+|N(v_k)|\geq 2\delta(G)$, temos, pelo princípio da casa dos pombos,
+    que $S\cap N(v_k)\neq \emptyset$.
+
+    Assim, sabemos que existe um $v_{i-1}\in S\cup N(v_k)$ tal que $v_{i-1}\in N(v_k)$ e $v_i \in N(v_0)$ (pela construção de $S$).
+
+    Isso significa que podemos construir um ciclo com todos os vértices de $P$ da seguinte forma:
+    $$C=\{v_0,v_1,\ldots,v_{i-1},v_k,v_{k-1},v_{k-2},\ldots,v_i,v_0\}$$
+
+    Nós sabemos que existe um vértice $v\in V\setminus P$ porque $k<n-1$.
+    Como $G$ é conexo, existe um caminho de $v$ para algum vértice em $C$.
+    Seja $v_j$ o vértice no caminho de $v$ para $C$ que é vizinho de algum vértice em $C$.
+
+    Podemos construir um caminho maior que $P$ ligando $v_j$ ao vértice de $C$ que é vizinho de $v_j$ e, em seguida,
+    percorrendo todo o resto do ciclo. Assim, encontramos um caminho maior que $P$, o que contradiz a maximalidade de $P$.
+    Portanto, nossa suposição de que $k < 2\delta(G)$ e $k < n-1$ deve ser falsa, e o lema é verdadeiro.    
+\end{sol}
+
+\begin{problem}{5}
+    Prove que o seguinte teorema é verdadeiro.
+    
+    \textbf{Teorema 2.} Sejam $n, t \in \mathbb{N}$ e seja $G$ um grafo livre de triângulos com $n$ vértices. Se
+    \[
+        e(G) \ge \frac{n^2}{4} - t,
+    \]
+    então $G$ contém um subgrafo bipartido com pelo menos $e(G) - t$ arestas.
+\end{problem}
+\begin{sol}
+    Seja $v_\Delta$ um vértice de grau máximo em $G$.
+    O subgrafo $A$ induzido por $N(v_\Delta)$ é evidentemente um conjunto independente.
+    Nós podemos afirmar isso pois, se houvesse uma aresta $uv\in E(A)$, teríamos um triângulo
+    formado por $u,v$ e $v_\Delta$, o que contradiz a hipótese de que $G$ é livre de triângulos.
+    Por construção, $|V(A)|=\Delta$ (em que $\Delta=\Delta(G)$) e $|E(A)|=0$.
+
+    Seja $B$ o subgrafo induzido por $V(G)\setminus N(v_\Delta)$,
+    temos que $V(B)$ é o complemento de $V(A)$, ou seja, $V(B)=V(G)\setminus N(v_\Delta)$.
+    Assim, $|V(B)|=n-\Delta$.
+
+    Nós temos que $V(A)$ e $V(B)$ formam uma partição de $V(G)$,
+    e que $V(A)$ é independente.
+    Assim, as arestas que impedem que $G$ seja bipartido são apenas as arestas entre vértices de $B$.
+    Vamos mostrar que existem, no máximo, $t$ dessas arestas.
+    Ao fazer isso, poderemos removê-las do grafo $G$ e obter um subgrafo bipartido com pelo menos $e(G)-t$ arestas.
+    
+    Seja $e(A,B)$ as arestas que ligam vértices de $A$ a vértices de $B$ no grafo $G$,
+    temos que $e(G)=e(A,B)+e(B)$, pois $e(A)=0$. Assim, $|e(G)|=|e(A,B)|+|e(B)|$.
+
+    Agora, vamos calcular a soma dos graus dos vértices de $B$. Nessa contagem, contamos as
+    arestas em $e(B)$ duas vezes (uma vez para cada extremidade) e as arestas em $e(A,B)$
+    uma vez (pois apenas uma extremidade está em $B$). Assim:
+    $$k=\sum_{v \in V(B)} d(v) = |e(B)| + |e(B)| + |e(A,B)|$$
+
+    Como $|e(G)|=|e(A,B)|+|e(B)|$, podemos substituir $|e(B)|+e(A,B)|$ na equação acima e obter:
+    $$k = |e(B)| + |e(G)|$$.
+
+    Podemos encontrar um limite superior para $k$ da seguinte forma:
+
+    Sabemos que $d(v)\leq \Delta$ para todo $v\in V(G)$, então:
+    $$k=\sum_{v \in V(B)} d(v) \leq |V(B)|\Delta = (n-\Delta)\Delta$$.
+
+    Pela desigualdade das médias aritmética e geométrica, temos que:
+    $(n-\Delta)\Delta \leq \frac{n^2}{4}$.
+
+    Assim, temos que:
+    $$k \leq (n-\Delta)\Delta \leq \frac{n^2}{4}$$.
+
+    Como $k=|e(B)| + |e(G)|$, temos que:
+    $$|e(B)| + |e(G)| \leq \frac{n^2}{4}$$.
+
+    Pela hipótese do teorema, temos que $|e(G)| \geq \frac{n^2}{4}-t$,
+    que equivale a $t \geq \frac{n^2}{4} - |e(G)|$.
+
+    Substituindo na desigualdade acima, temos que:
+    $t \geq |e(G)| - |e(G)| + |e(B)| = |e(B)|$. 
+
+    Dessa forma, existem no máximo $t$ arestas em $B$,
+    e podemos removê-las do grafo $G$ para obter um subgrafo bipartido com pelo menos
+    $e(G)-t$ arestas.
+
+\end{sol}
+
+\begin{problem}{6}
+    Prove que o seguinte teorema é verdadeiro.
+    
+    \textbf{Teorema 3.} Sejam $n, t \in \mathbb{N}$, e seja $G$ um grafo com $n$ vértices. Se $G$ é $t$-longe de ser bipartido, então há pelo menos
+    \[
+        \frac{n}{6} \left( e(G) + t - \frac{n^2}{4} \right)
+    \]
+    triângulos em $G$.
+\end{problem}
+\begin{sol}
+    Chamaremos de $T(G)$ o número de triângulos em $G$, em que $G$ é um grafo $t$-longe
+    de ser bipartido. Isto é, qualquer subgrafo bipartido de $G$ tem no máximo $e(G) - t$ arestas.
+    Vamos provar que $T(G) \geq \frac{n}{6} \left( e(G) + t - \frac{n^2}{4} \right)$.
+
+    Nossa prova parte do princípio que uma aresta interna na vizinhança de um vértice $v$
+    significa um triângulo em $G$. Como cada triângulo tem três vértices, isso significa que,
+    ao somar as arestas nas vizinhanças de todos os vértices, obtemos exatamente $3T(G)$.
+
+    Primeiramente, para cada vértice $u\in V(G)$, criaremos uma bipartição do conjnto de vértices:
+    $$B_u = N(u)$$
+    $$A_u = V(G)\setminus N(u)$$
+    É trivial que $|B_u| = d(u)$ e $|A_u| = n - d(u)$.
+
+    As arestas do grafo $G$ podem ser divididas em três conjuntos:
+    as arestas entre $A_u$ e $B_u$, as arestas internas a $A_u$ e as arestas internas a $B_u$.
+    $$e(G) = e(A_u)+e(B_u)+e(A_u,B_u)$$
+
+    Isso pode ser reescrito como:
+    $$e(A_u)+e(B_u) = e(G) - e(A_u,B_u)$$
+
+    Por definição, o subgrafo formado pelas arestas entre $A_u$ e $B_u$ é bipartido.
+    Como $G$ é $t$-longe de ser bipartido, temos que $e(A_u,B_u) \leq e(G) - t$. Isso equivale a
+    $$e(G) - e(A_u,B_u) \geq t$$
+    
+    Combinando isso com a igualdade acima, temos que:
+    $$e(A_u)+e(B_u) = e(G) - e(A_u,B_u) \geq t$$
+
+    Portanto, $e(A_u)+e(B_u) \geq t$, o que implica em:
+    $$e(A_u) \geq t - e(B_u)$$
+    
+    Agora, vamos realizar uma contagem dos graus em $A_u$. Cada aresta interna a $A_u$
+    contribui com dois para a soma dos graus, enquanto cada aresta entre $A_u$ e $B_u$
+    contribui com um. Assim, temos:
+    $$\sum_{v\in A_u} d(v) = 2e(A_u) + e(A_u,B_u)$$
+
+    Substituindo $e(A_u,B_u) = e(G) - e(A_u) - e(B_u)$, temos:
+    $$\sum_{v\in A_u} d(v) = 2e(A_u) + e(G) - e(A_u) - e(B_u) = e(G) + e(A_u) - e(B_u)$$
+
+    Aplicando a desigualdade que encontramos logo acima ($e(A_u) \geq t - e(B_u)$), temos:
+    $$\sum_{v\in A_u} d(v) \geq e(G) + (t-e(B_u)) - e(B_u) = e(G) + t - 2e(B_u)$$
+
+    Isolando $2e(B_u)$, temos:
+    $$2e(B_u) \geq e(G) + t - \sum_{v\in A_u} d(v)$$
+
+    Agora vamos somar essa desigualdade para todos os vértices $u\in V(G)$:
+    \begin{equation}
+        \label{ex6_eq1}
+        2\sum_{u\in V(G)} e(B_u) \geq n(e(G)+t) - \sum_{u\in V(G)} \sum_{v\in A_u} d(v)
+    \end{equation}
+
+
+    Para calcular o somatório duplo vamos inverter a ordem do somatório.
+    Ao invés de fixar $u$ e somar os graus de cada vértice $v$ em sua vizinhança,
+    vamos fixar $v$ e somar quantas vezes o grau dele é somado ao total. $d(v)$ é
+    somado uma vez para cada vértice tal que $v\in A_u$. Isto é, para cada vez que $v\notin N(u)$:
+
+    $$\sum_{u\in V(G)} \sum_{v\in A_u} d(v) = \sum_{v\in V(G)} d(v)*|\{\ u\in V(G) : v\notin N(u) \}|$$
+
+    Para cada vértice fixo $v$, o número de vértices que não são seus vizinhos é $n-d(v)$, então:
+    $$\sum_{u\in V(G)} \sum_{v\in A_u} d(v) = \sum_{v\in V(G)} d(v)(n-d(v))$$
+
+    Utilizando a desigualdade das médias que usamos também no exercício 5, temos que:
+    $$d(v)(n-d(v)) \leq \frac{n^2}{4}$$
+
+    Dessa maneira, temos que
+    $$\sum_{u\in V(G)}\sum_{v\in A_u} d(v)=\sum_{v\in V(G)} d(v)(n-d(v)) \leq \sum_{v\in V(G)} \frac{n^2}{4} = n\cdot\frac{n^2}{4}$$
+
+    Logo,
+    $$\sum_{u\in V(G)}\sum_{v\in A_u} d(v) \leq n\cdot\frac{n^2}{4}$$
+
+    Substituindo na desigualdade \ref{ex6_eq1}, onde surge o somatório duplo, temos:
+    $$2 \sum_{u \in V(G)} e(B_u) \ge n(e(G) + t) - n\frac{n^2}{4} = n\left(e(G) + t - \frac{n^2}{4}\right)$$
+
+    Dividindo por 2:
+    $$\sum_{u \in V(G)} e(B_u) \ge \frac{n}{2}\left(e(G) + t - \frac{n^2}{4}\right)$$
+
+    Note que essa é exatamente a soma das arestas internas das vizinhanças de todos os vértices.
+    Estabelecemos lá no início da prova que esse número equivale a $3T(G)$, já que contamos cada
+    triângulo três vezes, uma vez para cada vértice. Entaõ, dividindo por 3, temos:
+    $$T(G) = \sum_{u \in V(G)}e(B_u) \ge \frac{n}{6}\left(e(G) + t - \frac{n^2}{4}\right)$$
+    
+    Assim, atingimos exatamente a cota que buscávamos provar:
+    $$T(G) \ge \frac{n}{6}\left(e(G) + t - \frac{n^2}{4}\right)$$
+
+\end{sol}
+
+\begin{problem}{7}
+    Prove que o seguinte teorema é verdadeiro. Utilize uma prova diferente da apresentada no livro.
+    
+    \textbf{Teorema 4} (Gerencsér-Gyárfás, 1967).
+    \[
+        r(P_k) = \left\lceil \frac{3k}{2} \right\rceil
+    \]
+\end{problem}
+\begin{sol}
+    Para provar que $r(P_k) = \left\lceil \frac{3k}{2} \right\rceil$, deve-se estabelecer o limite inferior e o limite superior separadamente. Lembre-se de que $P_k$ denota um caminho de comprimento $k$, possuindo portanto $k+1$ vértices.
+
+    Comece pelo limite inferior, $r(P_k) \ge \left\lceil \frac{3k}{2} \right\rceil$. Construa uma $2$-coloração (vermelho e azul) das arestas de um grafo completo $K_N$, onde $N = \left\lceil \frac{3k}{2} \right\rceil - 1$, que não contenha nenhum $P_k$ monocromático.
+    
+    Divida os $N$ vértices em dois conjuntos disjuntos, $A$ e $B$, tais que $|A| = k$ e $|B| = \left\lfloor \frac{k-1}{2} \right\rfloor$. Verifique que a soma das cardinalidades exaure $N$, pois $k + \left\lfloor \frac{k-1}{2} \right\rfloor = \left\lceil \frac{3k}{2} \right\rceil - 1 = N$. Colora todas as arestas internas de $A$ e internas de $B$ de vermelho, e todas as arestas entre $A$ e $B$ de azul.
+    
+    Analise os caminhos resultantes dessa construção. Qualquer caminho vermelho estará inteiramente contido em $A$ ou em $B$. Como o maior desses conjuntos é $A$, o número máximo de vértices em um caminho vermelho é $k$. Por outro lado, as arestas azuis formam um grafo bipartido completo entre $A$ e $B$. Um caminho azul deve, portanto, alternar estritamente entre os vértices de ambos os conjuntos. Sendo $|B|$ a menor partição, o caminho pode visitar no máximo todos os $|B|$ vértices de $B$ e, consequentemente, no máximo $|B| + 1$ vértices de $A$. O total de vértices desse caminho azul é no máximo $2|B| + 1 = 2\left\lfloor \frac{k-1}{2} \right\rfloor + 1 \le k$. Como nenhum caminho monocromático alcança $k+1$ vértices, fica provado o limite inferior.
+
+    Passe agora ao limite superior, $r(P_k) \le \left\lceil \frac{3k}{2} \right\rceil$. Tome $N = \left\lceil \frac{3k}{2} \right\rceil$ e suponha, por absurdo, que exista uma $2$-coloração de $K_N$ sem nenhum caminho monocromático de $k+1$ vértices.
+    
+    Pelo Lema de Cobertura de Caminhos (também conhecido como Lema de Gerencsér-Gyárfás), os vértices de qualquer grafo completo com arestas bicolores podem ser particionados em exatamente dois caminhos disjuntos de cores distintas. Seja então $V(K_N)$ coberto por um caminho vermelho $R = (v_1, \dots, v_r)$ e um caminho azul $B = (u_1, \dots, u_b)$, de tal forma que $r + b = N$. Dentre todas as partições válidas, escolha aquela que maximiza o tamanho $r$ do caminho vermelho.
+    
+    Como assumiu-se que não há caminhos monocromáticos de tamanho $k+1$, tem-se obrigatoriamente $r \le k$ e $b \le k$. Disso deduz-se o limite inferior para o tamanho de $B$:
+    \[
+        b = N - r \ \ge \ \left\lceil \frac{3k}{2} \right\rceil - k \ = \ \left\lceil \frac{k}{2} \right\rceil.
+    \]
+    
+    Pela escolha da partição que maximiza $R$, a aresta $v_r u_1$ não pode ser vermelha. Se o fosse, poder-se-ia estender $R$ para $v_1 \dots v_r u_1$ (passando a ter tamanho $r+1$) e reduzir $B$ para $u_2 \dots u_b$, violando a maximalidade de $r$. Assim, $v_r u_1$ deve ser necessariamente azul.
+    
+    Aplicando o mesmo raciocínio ao interior de $R$, não é possível inserir o vértice $u_1$ entre $v_i$ e $v_{i+1}$ usando apenas arestas vermelhas, pois isso também aumentaria o tamanho de $R$. Isso significa que, para cada par de vértices adjacentes em $R$, pelo menos uma das arestas que os liga a $u_1$ é azul. Logo, o vértice $u_1$ do caminho azul incide em pelo menos $\left\lceil \frac{r}{2} \right\rceil$ arestas azuis conectadas ao caminho vermelho $R$. O mesmo argumento vale para o vértice final $u_b$, que também deve ter pelo menos $\left\lceil \frac{r}{2} \right\rceil$ arestas azuis ligadas a $R$.
+    
+    Sendo as arestas de conexão maciçamente azuis nas pontas de $B$, cria-se um ciclo estrutural onde é possível mesclar os vértices de $B$ percorrendo atalhos azuis por dentro de $R$. O caminho azul resultante consegue visitar todos os $b$ vértices de $B$ e saltar por pelo menos $\left\lfloor \frac{r}{2} \right\rfloor + 1$ vértices de $R$. O total de vértices desse novo caminho azul formado será:
+    \[
+        b + \left\lfloor \frac{r}{2} \right\rfloor + 1 \ = \ N - r + \left\lfloor \frac{r}{2} \right\rfloor + 1 \ = \ N - \left\lceil \frac{r}{2} \right\rceil + 1.
+    \]
+    
+    Substituindo $N = k + \left\lceil \frac{k}{2} \right\rceil$, e sabendo que a restrição $r \le k$ implica $\left\lceil \frac{r}{2} \right\rceil \le \left\lceil \frac{k}{2} \right\rceil$, obtém-se o número mínimo de vértices:
+    \[
+        \left(k + \left\lceil \frac{k}{2} \right\rceil\right) - \left\lceil \frac{k}{2} \right\rceil + 1 \ = \ k + 1.
+    \]
+    
+    O grafo formará, inevitavelmente, um caminho azul de tamanho pelo menos $k+1$, o que entra em contradição direta com a premissa inicial de que nenhum caminho monocromático atingia esse comprimento. As duas extremidades provam, com exatidão, que $r(P_k) = \left\lceil \frac{3k}{2} \right\rceil$.
+\end{sol}
+
+\begin{problem}{8}
+    Decida se a seguinte afirmação é verdadeira ou falsa. Se for verdadeira, prove-a; se for falsa, apresente um contraexemplo: quaisquer eventos são mutuamente independentes se, e somente se, são dois a dois independentes.
+\end{problem}
+\begin{sol}
+    Falsa. Faremos um contraexemplo.
+
+    Seja $E$ um experimento em que lançamos duas moedas independentes, e sejam os eventos
+    \begin{itemize}
+        \item $A$ = a primeira moeda dá coroa;
+        \item $B$ = a segunda moeda dá coroa;
+        \item $C$ = as duas moedas dão o mesmo resultado (coroa,coroa ou cara,cara).
+    \end{itemize}
+
+    Os eventos são dois a dois independentes:
+    \begin{itemize}
+        \item $P(A\cap B) = P(\text{coroa,coroa}) = \frac{1}{4} = P(A)\,P(B) = \frac{1}{2}\cdot\frac{1}{2}$;
+        \item $P(A\cap C) = P(\text{coroa,coroa}) = \frac{1}{4} = P(A)\,P(C) = \frac{1}{2}\cdot\frac{1}{2}$;
+        \item $P(B\cap C) = P(\text{coroa,coroa}) = \frac{1}{4} = P(B)\,P(C) = \frac{1}{2}\cdot\frac{1}{2}$.
+    \end{itemize}
+
+    No entanto, eles não são mutuamente independentes, pois
+    \[
+        P(A\cap B\cap C) = P(\text{coroa,coroa}) = \frac{1}{4}
+        \neq \frac{1}{8} = P(A)\,P(B)\,P(C).
+    \]
+\end{sol}
+
+\begin{problem}{9}
+    Prove que a seguinte proposição é verdadeira.
+    
+    \textbf{Proposição 1.} Se $X_1$ e $X_2$ são variáveis aleatórias independentes, então
+    \[
+        \mathbb{E}[X_1 \cdot X_2] = \mathbb{E}[X_1] \cdot \mathbb{E}[X_2].
+    \]
+\end{problem}
+\begin{sol}
+    Sejam $X_1$ e $X_2$ variáveis aleatórias independentes com densidade conjunta $f_{X_1,X_2}$.
+    Então
+    \[
+        \mathbb{E}[X_1 \cdot X_2] = \int_{-\infty}^{\infty}\int_{-\infty}^{\infty} x\cdot y \cdot f_{X_1,X_2}(x,y)\,\mathrm{d}x\,\mathrm{d}y.
+    \]
+    Como $X_1$ e $X_2$ são independentes, $f_{X_1,X_2}(x,y) = f_{X_1}(x)\cdot f_{X_2}(y)$. Logo
+    \[
+        \int_{-\infty}^{\infty}\int_{-\infty}^{\infty} x\cdot y \cdot f_{X_1,X_2}(x,y)\,\mathrm{d}x\,\mathrm{d}y
+        = \left(\int_{-\infty}^{\infty} x\, f_{X_1}(x)\,\mathrm{d}x\right)
+          \left(\int_{-\infty}^{\infty} y\, f_{X_2}(y)\,\mathrm{d}y\right)
+        = \mathbb{E}[X_1]\cdot\mathbb{E}[X_2].
+    \]
+\end{sol}
+
+\begin{problem}{10}
+    Prove que o seguinte teorema é verdadeiro.
+    
+    \textbf{Teorema 5.} Para todo grafo $G$, temos
+    \[
+        \alpha(G) \ge \sum_{v \in V(G)} \frac{1}{1 + d(v)}.
+    \]
+\end{problem}
+\begin{sol}
+    Seja $\sigma: V(G)\rightarrow [n]$ uma ordenação dos $n$ vértices de $G$. Escolha uma dessas ordenações ao acaso, e seja
+    \[
+        A = \{ v\in V(G) \mid \sigma(v) < \min \sigma(N(v)) \},
+    \]
+    o conjunto de todos os vértices $v$ tais que todos os seus vizinhos estão em posições maiores que a de $v$.
+
+    Para deixar mais claro, alinhe os vértices em fila segundo a ordenação $\sigma$, como na Figura~\ref{fig:grafo}. Nesse caso, $A$ é o conjunto dos vértices $v$ que não se conectam a nenhum vértice à sua esquerda.
+
+    \begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[
+      vert/.style={circle, draw, minimum size=8mm, inner sep=0pt, font=\large},
+      emA/.style={vert, fill=blue!25},
+      nA/.style={vert, fill=white},
+      lab/.style={font=\small, below=4pt}
+    ]
+      % Vértices alinhados segundo a ordenação σ
+      \node[emA] (a) at (0,0) {$a$};
+      \node[emA] (b) at (2,0) {$b$};
+      \node[emA] (c) at (4,0) {$c$};
+      \node[nA]  (d) at (6,0) {$d$};
+      \node[nA]  (e) at (8,0) {$e$};
+      \node[nA]  (f) at (10,0) {$f$};
+
+      % Rótulos da ordenação σ
+      \node[lab] at (a.south) {$\sigma(a)=1$};
+      \node[lab] at (b.south) {$\sigma(b)=2$};
+      \node[lab] at (c.south) {$\sigma(c)=3$};
+      \node[lab] at (d.south) {$\sigma(d)=4$};
+      \node[lab] at (e.south) {$\sigma(e)=5$};
+      \node[lab] at (f.south) {$\sigma(f)=6$};
+
+      % Arestas de G
+      \draw[thick] (a) to[bend left=45] (d);
+      \draw[thick] (b) to[bend left=45] (d);
+      \draw[thick] (b) to[bend left=45] (e);
+      \draw[thick] (c) to[bend left=45] (e);
+      \draw[thick] (d) to[bend left=45] (f);
+    \end{tikzpicture}
+    \caption{Grafo $G$ com os vértices alinhados segundo $\sigma$. Os vértices azuis pertencem a $A=\{a,b,c\}$, pois não possuem vizinhos à sua esquerda.}
+    \label{fig:grafo}
+    \end{figure}
+
+    \textbf{$A$ é independente.} Suponha, por absurdo, que exista uma aresta $uv$ com $u,v\in A$. Sem perda de generalidade, $\sigma(u) < \sigma(v)$. Então $u \in N(v)$ e $\sigma(u)<\sigma(v)$, o que contradiz $v\in A$.
+
+    \textbf{Probabilidade de $v\in A$.} Temos $v\in A$ se, e somente se, $v$ é o menor elemento de $N[v] = N(v)\cup\{v\}$ segundo $\sigma$. Como a ordenação é escolhida ao acaso, cada um dos $|N[v]| = d(v)+1$ vértices de $N[v]$ tem a mesma chance de ser o menor. Portanto
+    \[
+        P(v\in A) = \frac{1}{d(v)+1}.
+    \]
+
+    \textbf{Cálculo da esperança.} Considere a variável indicadora $X_v$, que vale $1$ se $v\in A$ e $0$ caso contrário. Então
+    \[
+        |A| = \sum_{v\in V(G)} X_v.
+    \]
+    Pela linearidade da esperança,
+    \[
+        \mathbb{E}[|A|] = \sum_{v\in V(G)} \mathbb{E}[X_v].
+    \]
+    A esperança de uma variável indicadora é
+    \[
+        \mathbb{E}[X_v] = 0\cdot P(v\notin A) + 1\cdot P(v\in A) = \frac{1}{d(v)+1},
+    \]
+    e portanto
+    \[
+        \mathbb{E}[|A|] = \sum_{v\in V(G)} \frac{1}{d(v)+1}.
+    \]
+
+    \textbf{Conclusão.} Como $A$ é independente para qualquer ordenação $\sigma$, temos $\alpha(G)\geq |A|$ sempre. Tomando a esperança dos dois lados,
+    \[
+        \alpha(G) \geq \mathbb{E}[|A|] = \sum_{v\in V(G)} \frac{1}{1+d(v)}.
+    \]
+\end{sol}
+
+\begin{problem}{11}
+    Prove que o seguinte teorema é verdadeiro.
+    
+    \textbf{Teorema 6} (Desigualdade de Jensen). Seja $f \colon \mathbb{R} \to \mathbb{R}$ uma função convexa e $X$ uma variável aleatória finita tomando valores reais. Então
+    \[
+        \mathbb{E}[f(X)] \ge f(\mathbb{E}[X]).
+    \]
+\end{problem}
+\begin{sol}
+    Seja $x_0 = \mathbb{E}[X]$ e suponha, para simplificar, que $f$ é duas vezes diferenciável. Pela fórmula de Taylor com resto de Lagrange, para cada $x\in\mathbb{R}$ existe $\xi$ entre $x$ e $x_0$ tal que
+    \[
+        f(x) = f(x_0) + f'(x_0)(x-x_0) + f''(\xi)\frac{(x-x_0)^2}{2}.
+    \]
+    Como $f$ é convexa, $f''(\xi)\ge 0$. Definindo a reta tangente $L(x) := f(x_0) + f'(x_0)(x-x_0)$, obtemos
+    \[
+        f(x) \ge L(x) \quad \text{para todo } x\in\mathbb{R}.
+    \]
+    Substituindo $x$ por $X$ e aplicando a esperança (que preserva desigualdades), temos
+    \[
+        \mathbb{E}[f(X)] \ge \mathbb{E}[L(X)].
+    \]
+    Como $L$ é afim e a esperança é linear, $\mathbb{E}[L(X)] = f(x_0) + f'(x_0)\bigl(\mathbb{E}[X]-x_0\bigr) = f(x_0)$, pois $x_0 = \mathbb{E}[X]$. Portanto
+    \[
+        \mathbb{E}[f(X)] \ge f(x_0) = f(\mathbb{E}[X]).
+    \]
+    Observação: se $f$ não for duas vezes diferenciável, a mesma conclusão vale trocando $f'(x_0)$ por qualquer subderivada de $f$ em $x_0$, cuja existência decorre da convexidade.
+\end{sol}
+
+\begin{problem}{12}
+    Prove que o seguinte teorema de supersaturação fraca é verdadeiro: se
+    \[
+        e(G) \ge 2 \cdot \mathrm{ex}(n,H)
+    \]
+    então $G$ contém pelo menos $\mathrm{ex}(n,H)$ cópias de $H$.
+\end{problem}
+\begin{sol}
+    A demonstração deste teorema pode ser construída utilizando um argumento por absurdo baseado na remoção de arestas.
+
+    Seja $G$ um grafo com $n$ vértices e número de arestas $e(G) \ge 2 \cdot \mathrm{ex}(n,H)$. Suponha, por contradição, que $G$ contenha um número de cópias de $H$ estritamente menor que $\mathrm{ex}(n,H)$. Seja $k$ o número exato de cópias de $H$ presentes no grafo $G$, de modo que $k < \mathrm{ex}(n,H)$.
+
+    Para transformar $G$ em um grafo totalmente livre de $H$ (ou seja, um grafo $H$-livre), é suficiente remover ao menos uma aresta de cada uma das $k$ cópias de $H$. O número máximo de arestas que precisaremos remover para destruir todas as cópias é exatamente $k$, o que representa o pior cenário onde as cópias de $H$ são totalmente disjuntas em relação às suas arestas.
+
+    Seja $G'$ o subgrafo resultante após a remoção dessas $k$ arestas (ou menos). O número de arestas de $G'$ obedece necessariamente à seguinte desigualdade:
+    \[
+        e(G') \ge e(G) - k
+    \]
+
+    Por construção, $G'$ é um grafo $H$-livre com $n$ vértices. Pela definição clássica do número extremal de um grafo, qualquer grafo $H$-livre com $n$ vértices pode ter, no máximo, $\mathrm{ex}(n,H)$ arestas. Logo, aplica-se o limite superior ao novo grafo:
+    \[
+        e(G') \le \mathrm{ex}(n,H)
+    \]
+
+    Combinando as duas inequações obtidas para $e(G')$, deduz-se que:
+    \[
+        e(G) - k \le \mathrm{ex}(n,H)
+    \]
+
+    Como a premissa inicial do teorema estabelece que $e(G) \ge 2 \cdot \mathrm{ex}(n,H)$, pode-se substituir o limite inferior de $e(G)$ na desigualdade acima:
+    \[
+        2 \cdot \mathrm{ex}(n,H) - k \le \mathrm{ex}(n,H)
+    \]
+
+    Isolando a variável $k$ algebricamente, obtém-se:
+    \[
+        \mathrm{ex}(n,H) \le k
+    \]
+
+    Este resultado entra em contradição direta com a hipótese inicial assumida de que $k < \mathrm{ex}(n,H)$. Como a suposição de que o grafo possui menos de $\mathrm{ex}(n,H)$ cópias de $H$ leva a uma quebra matemática e lógica, a hipótese inicial é obrigatoriamente falsa.
+
+    Portanto, conclui-se que o grafo $G$ deve conter pelo menos $\mathrm{ex}(n,H)$ cópias de $H$, o que encerra a prova.
+\end{sol}
+
+\begin{problem}{13}
+    Utilize o Teorema 5 para provar que o seguinte resultado é verdadeiro (Teorema de Turán): se um grafo $G$ com $n$ vértices é livre de $K_r$ então
+    \[
+        e(G) \le \left( 1 - \frac{1}{r-1} \right) \frac{n^2}{2}.
+    \]
+\end{problem}
+\begin{sol}
+    Para provar o limite máximo de arestas $e(G)$ de um grafo livre de subgrafos completos $K_r$, utiliza-se o Teorema 5 analisando a estrutura do grafo complementar $\overline{G}$.
+    
+    Comece pela propriedade do grafo complementar. Se o grafo $G$ com $n$ vértices é livre de $K_r$, significa que o seu grafo complementar $\overline{G}$ não possui nenhum conjunto independente de tamanho $r$. Consequentemente, o número máximo de vértices mutuamente não adjacentes (o número de independência $\alpha$) em $\overline{G}$ deve ser estritamente menor que $r$. Logo, estabelece-se que:
+    \[
+        \alpha(\overline{G}) \le r - 1.
+    \]
+    
+    Aplique agora o Teorema 5 ao grafo complementar $\overline{G}$. O teorema garante que o número de independência é maior ou igual à soma do inverso dos graus dos vértices acrescidos de 1. Sabendo que o grau de um vértice $v$ no grafo complementar é dado por $\overline{d}(v) = n - 1 - d(v)$, a inequação torna-se:
+    \[
+        \alpha(\overline{G}) \ge \sum_{v \in V(G)} \frac{1}{1 + \overline{d}(v)} \ = \ \sum_{v \in V(G)} \frac{1}{1 + (n - 1 - d(v))} \ = \ \sum_{v \in V(G)} \frac{1}{n - d(v)}.
+    \]
+    
+    Unindo o limite superior de $\alpha(\overline{G})$ com o limite inferior obtido pelo Teorema 5, deduz-se a seguinte relação:
+    \[
+        r - 1 \ge \sum_{v \in V(G)} \frac{1}{n - d(v)}.
+    \]
+    
+    Para relacionar essa soma de frações com o número total de arestas de $G$, aplique a Desigualdade de Cauchy-Schwarz:
+    \[
+        \left( \sum_{v \in V(G)} (n - d(v)) \right) \left( \sum_{v \in V(G)} \frac{1}{n - d(v)} \right) \ge n^2.
+    \]
+    
+    Pela identidade de Euler (Lema do Aperto de Mãos), a soma dos graus de todos os vértices de um grafo é igual ao dobro do número de suas arestas, isto é, $\sum d(v) = 2e(G)$. Portanto, o primeiro termo da desigualdade de Cauchy-Schwarz pode ser reescrito como:
+    \[
+        \sum_{v \in V(G)} (n - d(v)) \ = \ n^2 - \sum_{v \in V(G)} d(v) \ = \ n^2 - 2e(G).
+    \]
+    
+    Substituindo esse valor de volta na desigualdade de Cauchy-Schwarz, isola-se o somatório das frações:
+    \[
+        (n^2 - 2e(G)) \left( \sum_{v \in V(G)} \frac{1}{n - d(v)} \right) \ge n^2 \ \implies \ \sum_{v \in V(G)} \frac{1}{n - d(v)} \ge \frac{n^2}{n^2 - 2e(G)}.
+    \]
+    
+    Por fim, combinando este resultado com a restrição de independência encontrada anteriormente, obtém-se:
+    \[
+        r - 1 \ge \frac{n^2}{n^2 - 2e(G)}.
+    \]
+    
+    Reorganizando algebricamente a desigualdade para isolar $e(G)$:
+    \[
+        (r - 1)(n^2 - 2e(G)) \ge n^2 \ \implies \ n^2 - 2e(G) \ge \frac{n^2}{r - 1} \ \implies \ 2e(G) \le n^2 - \frac{n^2}{r - 1}.
+    \]
+    
+    Ao colocar $n^2$ em evidência e dividir a inequação inteira por 2, a derivação resulta exatamente no limite estabelecido pelo Teorema de Turán, provando a afirmação:
+    \[
+        e(G) \le \left( 1 - \frac{1}{r - 1} \right) \frac{n^2}{2}.
+    \]
+\end{sol}
+
+\begin{problem}{14}
+    Seja $\mathcal{A}$ uma família crescente de grafos. Prove que a função
+    \[
+        f(p) = \Pr(G(n,p) \in \mathcal{A})
+    \]
+    é crescente em $p$.
+\end{problem}
+\begin{sol}
+Como $\mathcal{A}$ é crescente, basta mostrar que, para $0\le p\le p'\le 1$, vale $f(p)\le f(p')$.
+
+Seja $N=\binom{n}{2}$ arestas e considere variáveis independentes $U_e\sim\text{Uniforme}[0,1]$, uma para cada aresta $e$ de $K_n$. Para cada $p\in[0,1]$, defina
+\[
+G_p := \{\, e\in E(K_n) : U_e\le p \,\}.
+\]
+
+
+     Perceba que $G_p$ tem a distribuição de $G(n,p)$. As arestas aparecem independentemente, e cada uma aparece com probabilidade $\mathbb{P}(U_e\le p)=p$. Logo $G_p\sim G(n,p)$, e portanto
+    \[
+    f(p)=\mathbb{P}(G_p\in\mathcal{A}).
+    \]
+
+    Se $p\le p'$, então $U_e\le p$ implica $U_e\le p'$, logo $G_p\subseteq G_{p'}$ para toda realização dos $U_e$.
+
+ Como $\mathcal{A}$ é crescente, se $G_p\in\mathcal{A}$ e $G_p\subseteq G_{p'}$, então $G_{p'}\in\mathcal{A}$. Isso dá a inclusão de eventos
+    \[
+    \{G_p\in\mathcal{A}\}\subseteq\{G_{p'}\in\mathcal{A}\}.
+    \]
+
+    Assim, tomando probabilidades,
+    \[
+    f(p)=\mathbb{P}(G_p\in\mathcal{A})\le\mathbb{P}(G_{p'}\in\mathcal{A})=f(p').
+    \]
+    Logo $f$ é não decrescente em $p$.
+\end{sol}
+
+\begin{problem}{15}
+    Mostre que, para cada $d \in \mathbb{N}$ e qualquer função $\omega(n) \gg 1$ vale que
+    \[
+        \Pr(\delta(G(n,p)) \ge d) \to 
+        \begin{cases}
+            0, & \text{se } p \le \dfrac{\log n + (d-1)\log\log n - \omega(n)}{n}, \\[10pt]
+            1, & \text{se } p \ge \dfrac{\log n + (d-1)\log\log n + \omega(n)}{n},
+        \end{cases}
+    \]
+    quando $n \to \infty$.
+\end{problem}
+\begin{sol}
+    A probabilidade de um vértice específico ter grau $k$ segue uma distribuição binomial. Portanto, o valor esperado de $X_k$ é dado por:
+    \[\mathbb{E}[X_k] = n \binom{n-1}{k} p^k (1-p)^{n-1-k}.\]
+
+    Como $p = o(1)$ e $k$ é uma constante em relação a $n$, podemos aplicar aproximações assintóticas quando $n \to \infty$. 
+    Utilizando $\binom{n-1}{k} \sim \frac{n^k}{k!}$ e o limite $(1-p)^{n-1-k} \sim e^{-np}$, substituímos a forma geral de $p$ dada no teorema:
+    \[p = \frac{\log n + (d-1)\log\log n \pm \omega(n)}{n}.\]
+
+    O que nos dá a aproximação para a exponencial:
+    \[e^{-np} \sim \exp\left(-\log n - (d-1)\log\log n \mp \omega(n)\right) = \frac{e^{\mp \omega(n)}}{n (\log n)^{d-1}}.\]
+
+    Multiplicando os fatores de $\mathbb{E}[X_k]$, obtemos:
+    \[\mathbb{E}[X_k] \sim n \left(\frac{n^k}{k!}\right) \left(\frac{\log n}{n}\right)^k \frac{e^{\mp \omega(n)}}{n (\log n)^{d-1}} = \frac{(\log n)^{k - d + 1}}{k!} e^{\mp \omega(n)}.\]
+
+    Para qualquer $k < d - 1$, o expoente do logaritmo é negativo, fazendo com que $\mathbb{E}[X_k]$ tenda a zero muito mais rapidamente que o termo onde $k = d-1$. 
+    Logo, o número esperado total de vértices com grau menor que $d$ é assintoticamente dominado pelo termo $X_{d-1}$:
+    \[\mathbb{E}[X] \sim \mathbb{E}[X_{d-1}] \sim \frac{1}{(d-1)!} e^{\mp \omega(n)}.\]
+
+    Vamos demonstrar a primeira parte do teorema utilizando o Método do Primeiro Momento. 
+    Suponha que $p \ge \frac{\log n + (d-1)\log\log n + \omega(n)}{n}$. O sinal associado a $\omega(n)$ no expoente é negativo. 
+    Como $\omega(n) \gg 1$, o termo $e^{-\omega(n)} \to 0$. Consequentemente:
+    \[\mathbb{E}[X] \sim \frac{1}{(d-1)!} e^{-\omega(n)} \to 0.\]
+
+    Pela Desigualdade de Markov, a probabilidade do grafo possuir pelo menos um vértice de grau menor que $d$ é limitada por:
+    \[\Pr(X \ge 1) \le \mathbb{E}[X] \to 0.\]
+
+    Logo, subtraindo do evento complementar, temos:
+    \[\Pr(X = 0) = 1 - \Pr(X \ge 1) \to 1.\]
+    Isso prova que $\Pr(\delta(G(n,p)) \ge d) \to 1$.
+
+    Agora, vamos demonstrar a segunda parte utilizando o Método do Segundo Momento
+    Suponha que $p \le \frac{\log n + (d-1)\log\log n - \omega(n)}{n}$. O sinal associado a $\omega(n)$ torna-se positivo, logo:
+    \[\mathbb{E}[X] \sim \frac{1}{(d-1)!} e^{\omega(n)} \to \infty.\]
+
+    Pela Desigualdade de Chebyshev, podemos limitar a probabilidade de $\{X = 0\}$ utilizando a variância:
+    \[\Pr(X = 0) \le \frac{\text{Var}(X)}{(\mathbb{E}[X])^2} = \frac{\mathbb{E}[X^2]}{(\mathbb{E}[X])^2} - 1.\]
+
+    Para calcular $\mathbb{E}[X^2]$, abrimos a soma considerando os indicadores para cada vértice:
+    \[\mathbb{E}[X^2] = \mathbb{E}[X] + \sum_{u \neq v} \Pr(d_G(u) < d \text{ e } d_G(v) < d).\]
+
+    Como a dependência entre os graus de dois vértices distintos se limita à presença de apenas uma possível aresta $\{u,v\}$, os eventos são assintoticamente independentes. 
+    Assim, a soma da probabilidade conjunta converge para:
+    \[\sum_{u \neq v} \Pr(d_G(u) < d \text{ e } d_G(v) < d) \sim n^2 (\Pr(d_G(u) < d))^2 \sim (\mathbb{E}[X])^2.\]
+
+    Substituindo este comportamento na inequação da variância, obtemos:
+    \[\frac{\mathbb{E}[X^2]}{(\mathbb{E}[X])^2} \sim \frac{\mathbb{E}[X] + (\mathbb{E}[X])^2}{(\mathbb{E}[X])^2} = \frac{1}{\mathbb{E}[X]} + 1.\]
+
+    Como já demonstramos que $\mathbb{E}[X] \to \infty$, o termo $\frac{1}{\mathbb{E}[X]} \to 0$. Isso resulta em:
+    \[\Pr(X = 0) \le \frac{1}{\mathbb{E}[X]} \to 0.\]
+
+    Portanto, concluímos que $\Pr(\delta(G(n,p)) \ge d) \to 0$, o que completa a demonstração rigorosa do teorema em ambos os limiares.
+\end{sol}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%Do not alter anything below this line.
+\end{document}

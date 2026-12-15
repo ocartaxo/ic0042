@@ -1,0 +1,492 @@
+% !TEX program = lualatex
+\documentclass[11pt, a4paper]{article}
+
+% --- UNIVERSAL PREAMBLE BLOCK ---
+\usepackage[a4paper, top=2.2cm, bottom=2.2cm, left=2cm, right=2cm]{geometry}
+\usepackage{fontspec}
+
+\usepackage[portuguese, bidi=basic, provide=*]{babel}
+
+\babelfont{rm}{Noto Sans}
+
+\usepackage{enumitem}
+\setlist[itemize]{label=-, topsep=3pt, itemsep=2pt, parsep=0pt}
+\setlist[enumerate]{topsep=3pt, itemsep=2pt, parsep=0pt}
+
+% --- PACOTES COMPLEMENTARES ESTAVEIS ---
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs, array, longtable}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+% --- OPERADORES MATEMATICOS ---
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\Bern}{Bernoulli}
+\DeclareMathOperator{\E}{\mathbb{E}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator*{\argmax}{arg\,max}
+
+% --- PALETA SEMANTICA ALINHADA AOS DOCUMENTOS DA EQUIPE 1 ---
+\definecolor{Primary}{HTML}{16324F}
+\definecolor{PrimaryLight}{HTML}{EBF1F6}
+\definecolor{MakerCol}{HTML}{1B6B3A}
+\definecolor{MakerBg}{HTML}{EAF6EE}
+\definecolor{BreakerCol}{HTML}{C2410C}
+\definecolor{BreakerBg}{HTML}{FDF0EA}
+\definecolor{AccentCol}{HTML}{9A6700}
+\definecolor{AccentBg}{HTML}{FEF8E7}
+\definecolor{MutedCol}{HTML}{5C6B7A}
+\definecolor{TextDark}{HTML}{1F2933}
+
+\color{TextDark}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+
+% --- ESTILOS AUXILIARES ---
+\tcbset{
+  dictbox/.style={
+    colback=PrimaryLight,
+    colframe=Primary,
+    boxrule=0.7pt,
+    arc=3pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+    fonttitle=\bfseries\small
+  }
+}
+
+% Faixa de letra para o glossario alfabetico
+\newcommand{\letra}[1]{%
+  \vspace{8pt}%
+  \noindent\colorbox{PrimaryLight}{%
+    \parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+      \textbf{\color{Primary}\large #1}%
+    }%
+  }%
+  \vspace{3pt}\par%
+}
+
+% Macro padronizada para cada verbete do dicionario
+\newcommand{\verbete}[2]{%
+  \noindent\textbf{\color{Primary}#1:} #2\par\vspace{2pt}%
+}
+
+% --- CABECALHO E RODAPE ---
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{MutedCol} Dicionário de Termos Matemáticos e Abreviações --- Jogos Maker--Breaker}
+\fancyhead[R]{\footnotesize\color{Primary}\bfseries Equipe 1 $\cdot$ IC--UFBA}
+\fancyfoot[C]{\footnotesize\color{MutedCol} Página \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Alinhamento a esquerda em colunas de tabela
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+% ============================================================================
+% CABECALHO DO DOCUMENTO
+% ============================================================================
+\begin{tcolorbox}[
+  colback=Primary, colframe=Primary, colupper=white,
+  arc=4pt, boxrule=0pt, left=12pt, right=12pt, top=10pt, bottom=10pt
+]
+  {\scriptsize\bfseries COMBINATÓRIA EXTREMAL E PROBABILÍSTICA $\cdot$ IC--UFBA}\\[3pt]
+  {\Large\bfseries Dicionário de Termos Matemáticos, Notações e Abreviações}\\[2pt]
+  {\small Referência unificada para a apostila, os slides, o roteiro e o plano narrativo de Jogos Maker--Breaker}\\[5pt]
+  {\footnotesize Equipe 1: Arthur Batzakas $\cdot$ Lucas Borges $\cdot$ Otávio Cartaxo \hfill Seminário 1 e Seminário Final}
+\end{tcolorbox}
+
+\begin{tcolorbox}[dictbox, title={Como Utilizar Este Dicionário}]
+  Este glossário consolidado reúne todos os termos técnicos, notações e siglas empregados nos documentos da Equipe~1 (\texttt{apostila\_seminarios.pdf}, \texttt{seminario\_final.pdf}, \texttt{roteiro\_seminario\_final.pdf} e \texttt{plano\_narrativo.tex}). O material está organizado em quatro partes complementares:
+  \begin{enumerate}
+    \item \textbf{Abreviações e Siglas:} convenções probabilísticas, operacionais e editoriais.
+    \item \textbf{Notação Assintótica e Símbolos Matemáticos Gerais:} operadores lógicos, conjuntos e ordens de crescimento.
+    \item \textbf{Notação Específica de Grafos, Hipergrafos e Jogos Posicionais:} dicionário simbólico unificado (incluindo notas de harmonização entre o Seminário~1 e o Seminário Final).
+    \item \textbf{Glossário Alfabético de Termos Matemáticos (A--Z):} definições conceituais e rigorosas dos teoremas, técnicas e objetos estudados.
+  \end{enumerate}
+\end{tcolorbox}
+
+% ============================================================================
+% SECAO 1: ABREVIACOES E SIGLAS
+% ============================================================================
+\section*{1. Abreviações e Siglas}
+
+\renewcommand{\arraystretch}{1.24}
+\small
+\begin{longtable}{@{}L{2.7cm} L{4.2cm} L{9.0cm}@{}}
+  \toprule
+  \textbf{Abreviação} & \textbf{Forma Extensa} & \textbf{Significado no Contexto dos Documentos} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Abreviação} & \textbf{Forma Extensa} & \textbf{Significado no Contexto dos Documentos} \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{3}{r}{\scriptsize\color{MutedCol}\emph{Continua na próxima página}} \\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+
+  \textbf{a.a.s.} & Assintoticamente quase certamente (\emph{asymptotically almost surely}) &
+    Diz-se que uma sequência de eventos $(\mathcal{P}_n)_{n\ge 1}$ ocorre a.a.s.\ se $\lim_{n\to\infty}\Pr(\mathcal{P}_n) = 1$. \\
+
+  \textbf{$\argmax$} & Argumento do máximo &
+    Elemento (ou conjunto de elementos) do domínio no qual uma função atinge seu valor máximo. Usado na estratégia gulosa: $b_i \in \argmax_{z\text{ livre}} w(z)$. \\
+
+  \textbf{BB / BM} & \emph{BoxBreaker} / \emph{BoxMaker} &
+    Siglas usadas em exemplos passo a passo do \emph{Box Game} para designar o jogador que elimina caixas (BB) e o jogador que tenta preenchê-las (BM). \\
+
+  \textbf{$\Bern(p)$} & Distribuição de Bernoulli &
+    Variável aleatória que assume valor $1$ (sucesso) com probabilidade $p \in [0,1]$ e $0$ (fracasso) com probabilidade $1-p$. \\
+
+  \textbf{$\Bin(m,p)$} & Distribuição Binomial &
+    Distribuição da soma de $m$ variáveis aleatórias independentes $\Bern(p)$; modela o tamanho sobrevivente $|A_p| \sim \Bin(|A|,p)$ e o grau $d(v) \sim \Bin(n-1,p)$ em $G(n,p)$. \\
+
+  \textbf{Cor.\ / Prop.\ / Teo.} & Corolário / Proposição / Teorema &
+    Abreviações padrão para resultados matemáticos ao longo dos slides, tabelas comparativas e roteiro. \\
+
+  \textbf{$\E[\cdot]$} & Esperança (valor esperado) &
+    Média probabilística de uma variável aleatória. Ex.: $\E[|A_p|] = p|A|$. \\
+
+  \textbf{$\exp(x)$} & Função exponencial &
+    Notação funcional para $e^x$, usada para melhorar a legibilidade quando o expoente é fracionário, como em $\exp\!\left(-\frac{\delta^2 p|A|}{2}\right)$. \\
+
+  \textbf{(H1), (H2), (H3)} & Hipóteses 1, 2 e 3 do Teorema~5 &
+    Três condições da transferência probabilística de Stojakovi\'c--Szab\'o (2005): (H1) soma determinística $<1$; (H2) $m_n \to \infty$; (H3) $p > \frac{4\ln 2}{\delta^2 B}$. \\
+
+  \textbf{IC -- UFBA} & Instituto de Computação -- Univ.\ Federal da Bahia &
+    Unidade acadêmica onde a disciplina de Combinatória Extremal e Probabilística e os seminários da Equipe~1 são realizados. \\
+
+  \textbf{$\ln x$} & Logaritmo natural &
+    Logaritmo na base de Euler $e \approx 2{,}71828$. É a base unificada nos slides e na análise probabilística via Chernoff. \\
+
+  \textbf{$\log_2 x$} & Logaritmo na base $2$ &
+    Logaritmo binário, relacionado ao natural por $\log_2 x = \frac{\ln x}{\ln 2}$. Surge naturalmente no potencial de base $2$ de Erd\H{o}s--Selfridge e Beck. \\
+
+  \textbf{prob.\ / tam.} & Probabilidade / tamanho &
+    Abreviações textuais empregadas nos rótulos compactos de slides e caixas de estado (\texttt{\textbackslash gamebar}). \\
+
+  \textbf{$\Pr(\cdot)$} & Probabilidade &
+    Medida de probabilidade de um evento no espaço amostral do grafo aleatório $G(n,p)$ ou do afinamento $X_p$. \\
+
+  \textbf{Q\&A} & \emph{Questions and Answers} &
+    Sessão final de perguntas, respostas e debate com a plateia/banca (7 minutos no cronograma do roteiro). \\
+
+  \textbf{Sem.\ 1} & Seminário 1 &
+    Referência à primeira apresentação da Equipe~1, dedicada ao método do potencial de Erd\H{o}s--Selfridge (1973) em jogos $(1:1)$. \\
+
+  \textbf{$\Var(\cdot)$} & Variância &
+    Medida de dispersão de uma variável aleatória: $\Var(X) = \E[X^2] - (\E[X])^2$. Usada na desigualdade de Chebyshev (Lema~5.3). \\
+\end{longtable}
+
+% ============================================================================
+% SECAO 2: NOTACAO ASSINTOTICA E SIMBOLOS MATEMATICOS GERAIS
+% ============================================================================
+\section*{2. Notação Assintótica e Símbolos Matemáticos Gerais}
+
+\small
+\begin{longtable}{@{}L{3.0cm} L{13.0cm}@{}}
+  \toprule
+  \textbf{Símbolo} & \textbf{Significado e Uso nos Documentos} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Símbolo} & \textbf{Significado e Uso nos Documentos} \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{2}{r}{\scriptsize\color{MutedCol}\emph{Continua na próxima página}} \\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+
+  $O(f(n))$ & \textbf{Notação Grande-$O$ (cota superior assintótica):} escreve-se $g(n) = O(f(n))$ se existem constantes $c > 0$ e $n_0$ tais que $|g(n)| \le c\,f(n)$ para todo $n \ge n_0$. Ex.: árvore de estados $O(|X|!)$. \\
+
+  $\Omega(f(n))$ & \textbf{Notação Grande-$\Omega$ (cota inferior assintótica):} escreve-se $g(n) = \Omega(f(n))$ se existem $c > 0$ e $n_0$ tais que $g(n) \ge c\,f(n)$ para todo $n \ge n_0$. Em $k = n^{\Omega(1)}$, significa $k \ge n^{\alpha}$ para alguma constante $\alpha > 0$. \\
+
+  $\Theta(f(n))$ & \textbf{Notação Grande-$\Theta$ (mesma ordem assintótica):} vale quando $g(n) = O(f(n))$ e $g(n) = \Omega(f(n))$ simultaneamente. Ex.: $b_{\mathcal{T}}^p(n) = \Theta\!\left(\frac{pn}{\ln n}\right)$ significa existência de constantes $c, C' > 0$ limitando $b_{\mathcal{T}}^p(n)$ por baixo e por cima. \\
+
+  $o(f(n))$ e $o(1)$ & \textbf{Notação Pequeno-$o$:} $g(n) = o(f(n))$ indica $\lim_{n\to\infty}\frac{g(n)}{f(n)} = 0$. Em particular, $o(1)$ representa uma quantidade que tende a $0$ quando $n\to\infty$, como em $(1+o(1))\frac{n}{\ln n}$. \\
+
+  $\omega(f(n))$ & \textbf{Notação Pequeno-$\omega$:} $g(n) = \omega(f(n))$ indica $\lim_{n\to\infty}\frac{g(n)}{f(n)} = \infty$. Ex.: $p = \omega\!\left(\frac{\ln n}{n}\right)$ significa que $\frac{pn}{\ln n} \to \infty$. \\
+
+  $\lesssim$ & \textbf{Menor ou igual aproximado/assintótico:} usado em heurísticas para indicar desigualdade a menos de constantes multiplicativas ou termos de ordem inferior (ex.: $b \lesssim \frac{pn}{\ln n}$). \\
+
+  $\gg$ e $\ll$ & \textbf{Muito maior / muito menor:} indica que a razão entre duas quantidades diverge ou tende a zero assintoticamente (ou que uma domina amplamente a outra), como em $b \gg 1$ ou $2k \ll n$. \\
+
+  $:=$ e $=:$ & \textbf{Igualdade por definição:} o lado adjacente aos dois-pontos está sendo definido pela expressão do outro lado. Ex.: $B' := (1-\delta)pB$ ou $\frac{4}{\delta^2(1-\epsilon)}\frac{\ln n}{n} =: C\frac{\ln n}{n}$. \\
+
+  $\Longrightarrow$, $\Longleftarrow$, $\Longleftrightarrow$ & \textbf{Conectivos de implicação:} ``implica'' ($\Rightarrow$), ``é implicado por / condição suficiente'' ($\Longleftarrow$, crucial no fechamento do Teorema~8) e ``se, e somente se'' ($\iff$). \\
+
+  $\mathbb{N}$, $\mathbb{Z}_{\ge 1}$, $\mathbb{R}$ & \textbf{Conjuntos numéricos:} inteiros positivos (naturais não nulos no contexto de vieses $a, b \in \mathbb{N}$ ou $\mathbb{Z}_{\ge 1}$) e números reais ($\mathbb{R}$). \\
+
+  $2^X$ & \textbf{Conjunto das partes de $X$:} família de todos os subconjuntos de $X$. Escreve-se $\mathcal{F} \subseteq 2^X$ para indicar que $\mathcal{F}$ é uma família de subconjuntos de $X$. \\
+
+  $[a]$ & \textbf{Intervalo discreto inicial:} conjunto dos primeiros $a$ inteiros positivos, $[a] := \{1, 2, \dots, a\}$. \\
+
+  $\binom{n}{k}$ & \textbf{Coeficiente binomial:} número de subconjuntos de tamanho $k$ escolhidos dentre $n$ elementos, $\binom{n}{k} = \frac{n!}{k!(n-k)!}$, limitado superiormente por $\left(\frac{en}{k}\right)^k$ (Lema~1.5). \\
+
+  $\lfloor x \rfloor$ e $\lceil x \rceil$ & \textbf{Funções piso e teto:} respectivamente, o maior inteiro $\le x$ e o menor inteiro $\ge x$. \\
+
+  $\setminus$ e $\subsetneq$ & \textbf{Operações de conjuntos:} $A \setminus M$ é o conjunto dos elementos de $A$ que não estão em $M$; $S \subsetneq V$ indica subconjunto próprio ($S \subseteq V$ e $S \neq V$). \\
+
+  $\mathbf{1}_{E}$ & \textbf{Variável indicadora do evento $E$:} assume valor $1$ se o evento $E$ ocorre e $0$ caso contrário. Ex.: $|A_p| = \sum_{x\in A} \mathbf{1}_{x\in X_p}$. \\
+
+  $\mathcal{E}$ e $\mathcal{E}^c$ & \textbf{Evento ruim e evento complementar (bom):} na prova do Teorema~5, $\mathcal{E} := \{\exists A \in \mathcal{F}_n : |A_p| \le (1-\delta)p|A|\}$, e $\mathcal{E}^c$ é o evento em que todos os conjuntos se concentram acima de $(1-\delta)p|A|$. \\
+
+  $\gamma$ & \textbf{Constante de Euler--Mascheroni:} constante real $\gamma \approx 0{,}57721566\dots$ que aparece na aproximação assintótica dos números harmônicos: $H_t = \ln t + \gamma + o(1)$. \\
+
+  $\blacksquare$ & \textbf{Fim de demonstração:} símbolo gráfico equivalente a Q.E.D.\ (\emph{quod erat demonstrandum}). \\
+\end{longtable}
+
+% ============================================================================
+% SECAO 3: NOTACAO ESPECIFICA DE GRAFOS, HIPERGRAFOS E JOGOS POSICIONAIS
+% ============================================================================
+\section*{3. Notação Específica de Grafos, Hipergrafos e Jogos}
+
+\small
+\begin{longtable}{@{}L{3.2cm} L{12.8cm}@{}}
+  \toprule
+  \textbf{Notação} & \textbf{Significado Técnico} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Notação} & \textbf{Significado Técnico} \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{2}{r}{\scriptsize\color{MutedCol}\emph{Continua na próxima página}} \\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+
+  $(X, \mathcal{F})$ ou $(X_n, \mathcal{F}_n)$ & \textbf{Hipergrafo finito (ou sequência de hipergrafos):} $X$ é o tabuleiro finito de elementos e $\mathcal{F} \subseteq 2^X$ é a família de hiperarestas (conjuntos vencedores). \\
+
+  $(a:b)$ & \textbf{Regime de viés:} indica que o primeiro papel (Maker) reivindica $a$ elementos por turno e o segundo papel (Breaker) reivindica $b$ elementos por turno. Quando $a=b=1$, o jogo é não enviesado; em conectividade usa-se $(1:b)$. \\
+
+  $a_{\mathrm{aux}}, b_{\mathrm{aux}}$ & \textbf{Vieses no jogo auxiliar dual de cortes:} na inversão da conectividade $(1:b)$ para o jogo sobre $\mathcal{C}$, tem-se $a_{\mathrm{aux}} = b$ (para Cut-Maker = Breaker original) e $b_{\mathrm{aux}} = 1$ (para Cut-Breaker = Maker original). \\
+
+  $(M, B)$ & \textbf{Estado do tabuleiro:} par de subconjuntos disjuntos de $X$ ($M \cap B = \emptyset$), onde $M$ contém os elementos já reivindicados por Maker e $B$ os já reivindicados por Breaker. \\
+
+  $\Phi(M, B)$ e $\Phi_0$ & \textbf{Função potencial e potencial inicial:} mede o ``perigo global'' de Maker completar um conjunto. Em Erd\H{o}s--Selfridge $(1:1)$, $\Phi(M,B) = \sum_{A\in\mathcal{F},\,A\cap B=\emptyset} 2^{-|A\setminus M|}$; em Beck $(a:b)$, $\Phi(M,B) = \sum_{A\in\mathcal{F},\,A\cap B=\emptyset} (1+b)^{-|A\setminus M|/a}$, com $\Phi_0 := \Phi(\emptyset,\emptyset)$. \\
+
+  $w_{M,B}(z)$, $w(z)$ e $w(x,y)$ & \textbf{Peso local e peso de par:} $w_{M,B}(z)$ é a soma dos pesos de todos os conjuntos ativos ($A\cap B=\emptyset$) que contêm o elemento livre $z$; $w(x,y)$ soma sobre os conjuntos ativos que contêm simultaneamente $x$ e $y$. \\
+
+  $\Delta\Phi$, $\Delta_B$, $\Delta_M$ & \textbf{Variações do potencial:} $\Delta\Phi$ é a mudança líquida de $\Phi$ em uma rodada; $\Delta_B \ge 0$ é a redução produzida pelos $b$ lances de Breaker e $\Delta_M \ge 0$ o acréscimo gerado pelos $a$ lances de Maker. \\
+
+  $\lambda$ & \textbf{Base por elemento no critério de Beck:} definida por $\lambda := (1+b)^{1/a} > 1$, satisfazendo $\lambda^a = 1+b$ e $\lambda^a - 1 = b$. \\
+
+  $m^*(r)$ & \textbf{Número extremal uniforme:} menor quantidade $|\mathcal{F}|$ de hiperarestas de um hipergrafo $r$-uniforme em que Maker (jogando primeiro em $(1:1)$) possui estratégia vencedora. Pelo Teorema~2.3, $m^*(r) = 2^{r-1}$. \\
+
+  $\mathcal{H}_r$ & \textbf{Hipergrafo extremal $r$-uniforme:} família de $2^{r-1}$ conjuntos construída indutivamente como árvore binária (acoplando duas cópias disjuntas de $\mathcal{H}_{r-1}$ a uma raiz $x_0$) que realiza $m^*(r) = 2^{r-1}$. \\
+
+  $K_n$ ($K_N$) e $K_r$ ($K_q$) & \textbf{Grafo completo e clique:} $K_n$ possui $n$ vértices e todas as $\binom{n}{2}$ arestas possíveis; $K_r$ é um subgrafo completo em $r$ vértices. \emph{Nota de harmonização:} o Seminário~1 usou $(K_N, K_q)$ no jogo de cliques, unificado para $(K_n, K_r)$ no Seminário Final. \\
+
+  $V(G)$ e $E(G)$ & \textbf{Vértices e arestas de um grafo $G$:} conjunto de vértices e conjunto de pares não ordenados (arestas) de $G$. \\
+
+  $G[I]$ e $E(G[I])$ & \textbf{Subgrafo induzido por $I$:} subgrafo formado pelos vértices de $I \subseteq V(G)$ juntamente com todas as arestas de $G$ que têm ambos os extremos em $I$ (denotadas por $E(G[I])$). \\
+
+  $d(v)$ e $\Delta(G)$ & \textbf{Grau e grau máximo:} $d(v)$ é o número de arestas incidentes ao vértice $v$ em $G$; $\Delta(G) := \max_{v\in V(G)} d(v)$ é o maior grau do grafo. \\
+
+  $\delta(S)$ ou $\delta_G(S)$ & \textbf{Corte associado a $S$:} para $\emptyset \neq S \subsetneq V(G)$, é o conjunto das arestas de $G$ com exatamente um extremo em $S$ e o outro em $V(G)\setminus S$. Em $K_n$, $|\delta(S)| = |S|(n-|S|)$. \\
+
+  $\mathcal{C}$ ou $\mathcal{C}(G)$ & \textbf{Família de cortes não triviais:} conjunto de todos os cortes $\delta_G(S)$ com $\emptyset \neq S \subsetneq V(G)$. Como $\delta(S) = \delta(V\setminus S)$, cada corte distinto pode ser indexado por $1 \le |S| \le \lfloor n/2 \rfloor$. \\
+
+  $\mathcal{T}$ ou $\mathcal{T}_n$ & \textbf{Família de árvores geradoras:} família de todos os subgrafos geradores conexos minimais (árvores com $n$ vértices e $n-1$ arestas) de $K_n$. \\
+
+  $\mathcal{K}_q$ & \textbf{Família de cliques $K_q$:} família dos conjuntos de arestas de todos os subgrafos completos $K_q$ contidos em $K_N$, com $|\mathcal{K}_q| = \binom{N}{q}$ e uniformidade $\binom{q}{2}$. \\
+
+  $b_{\mathcal{F}}$, $b^*(n)$, $b_{\mathcal{T}}(n)$ & \textbf{Viés crítico determinístico:} ponto de transição do jogo $(1:b)$ sobre um tabuleiro fixo. \emph{Nota de convenção:} a apostila define $b_{\mathcal{F}}$ como o menor $b \ge 1$ com vitória de Breaker; os slides definem o maior $b$ com vitória de Maker (os dois diferem exatamente por $1$, sem impacto assintótico). \\
+
+  $b_{\mathcal{T}}^p(n)$ & \textbf{Viés crítico aleatório da conectividade em $G(n,p)$:} variável aleatória que associa a cada realização de $G(n,p)$ o limiar de viés do jogo $(1:b)$ de conectividade em $E(G(n,p))$. \\
+
+  $G(n,p)$ & \textbf{Grafo aleatório binomial (Erd\H{o}s--R\'enyi):} grafo sobre $n$ vértices no qual cada uma das $\binom{n}{2}$ arestas de $K_n$ é incluída independentemente com probabilidade $p = p(n) \in [0,1]$. \\
+
+  $X_p$ ($X_{n,p}$) e $A_p$ & \textbf{Subtabuleiro afinado e conjunto sobrevivente:} $X_p \subseteq X$ é obtido retendo cada elemento de $X$ independentemente com probabilidade $p$; para $A \in \mathcal{F}$, define-se $A_p := A \cap X_p$. \\
+
+  $\mathcal{F}_p$ vs.\ $\mathcal{F}_p^{\cap}$ ($\mathcal{C}_p$ vs.\ $\mathcal{C}_p^{\cap}$) & \textbf{Conjuntos intactos vs.\ família traço (induzida):} na apostila, $\mathcal{F}_p := \{A\in\mathcal{F}: A \subseteq X_p\}$ retém apenas conjuntos inteiros (como árvores $\mathcal{T}_p$), enquanto $\mathcal{F}_p^{\cap} := \{A \cap X_p : A \in \mathcal{F}\}$ é a família induzida (traço) usada para cortes $\mathcal{C}_p^{\cap}$. Nos slides, quando o foco é exclusivamente o jogo dual de cortes, escreve-se $\mathcal{F}_p$ e $\mathcal{C}_p$ para o traço. \\
+
+  $B$ e $B'$ & \textbf{Parâmetro auxiliar e parâmetro reescalado:} em Beck em $K_n$, $B := (1-\epsilon)\ln 2 \cdot \frac{n}{\ln n} = (1-\epsilon)\frac{n}{\log_2 n}$; no Teorema~5, após o afinamento por $p$, o novo teto de viés é $B' := (1-\delta)pB$. \\
+
+  $m_n$ & \textbf{Tamanho mínimo relativo (hipótese H2):} definido por $m_n := \min_{A\in\mathcal{F}_n}\frac{|A|}{B}$, mede quão grande é o menor conjunto da família frente à escala $B$. \\
+
+  $H_t$ e $H_{k-1}$ & \textbf{Número harmônico:} soma dos inversos dos primeiros $t$ inteiros positivos, $H_t := \sum_{i=1}^{t}\frac{1}{i}$. Aparece no critério do \emph{Box Game}: $s \le (b-1)H_{k-1}$. \\
+
+  $S_m$ e $\mu_m$ ($\bar{r}_j$) & \textbf{Soma e média nas caixas ativas:} no \emph{Box Game} com $m$ caixas restantes contendo $x_1, \dots, x_m$ elementos livres, $S_m := \sum_{i=1}^{m} x_i$ e $\mu_m := S_m / m$ (no roteiro, $\bar{r}_j$). \\
+
+  $s_{\max}$ & \textbf{Tamanho uniforme de caixa no \emph{padding}:} cota superior uniforme atribuída às estrelas no Estágio~2 do Teorema~8 ($s_{\max} = \lfloor 2pn \rfloor$ nos slides ou $\lfloor 4pn \rfloor$ na apostila). \\
+\end{longtable}
+
+% ============================================================================
+% SECAO 4: GLOSSARIO ALFABETICO DE TERMOS MATEMATICOS (A-Z)
+% ============================================================================
+\section*{4. Glossário Alfabético de Termos Matemáticos}
+
+\letra{A}
+
+\verbete{Acoplamento monótono}{Técnica probabilística que compara duas realizações de grafos aleatórios $G(n,p_1)$ e $G(n,p_2)$ com $p_1 \le p_2$ no mesmo espaço amostral de modo que $G(n,p_1) \subseteq G(n,p_2)$ sempre. Permite reduzir a verificação de uma propriedade monótona (como ter vértice isolado no Lema~5.3) ao valor extremo da faixa de $p$.}
+
+\verbete{Afinamento aleatório (\emph{random thinning})}{Processo de formar um subtabuleiro aleatório $X_p \subseteq X$ retendo cada elemento de $X$ independentemente com probabilidade $p$. Quando $X = E(K_n)$, o afinamento aleatório produz exatamente o grafo $G(n,p)$.}
+
+\verbete{Algoritmo da divisão}{Identidade aritmética usada na prova do \emph{Box Game}: para inteiros $S'_m \ge 0$ e $m \ge 1$, existem únicos inteiros $q$ (quociente) e $r$ (resto) tais que $S'_m = qm + r$ com $0 \le r \le m-1$.}
+
+\verbete{Árvore geradora (\emph{spanning tree})}{Subgrafo conexo e acíclico que contém todos os $n$ vértices do grafo ambiente (possuindo exatamente $n-1$ arestas). Um grafo é conexo se, e somente se, contém ao menos uma árvore geradora.}
+
+\verbete{Assintoticamente quase certamente (a.a.s.)}{Qualificador probabilístico que indica que a probabilidade de um evento $\mathcal{P}_n$ tende a $1$ quando o tamanho do grafo $n \to \infty$. É indispensável para enunciar propriedades de $G(n,p)$ e da variável aleatória $b_{\mathcal{T}}^p(n)$.}
+
+\letra{B}
+
+\verbete{\emph{Box Game} (Jogo das Caixas)}{Jogo Maker--Breaker enviesado $(b:1)$ introduzido por Chv\'atal e Erd\H{o}s (1978), disputado sobre $k$ conjuntos disjuntos dois a dois (as ``caixas''). \textbf{BoxMaker} reivindica $b$ elementos por turno e vence se completar uma caixa inteira; \textbf{BoxBreaker} reivindica $1$ elemento por turno, inutilizando a caixa tocada.}
+
+\letra{C}
+
+\verbete{Caos combinatório}{Explosão exponencial da árvore de estados de jogos posicionais (da ordem de $O(|X|!)$ posições possíveis), que inviabiliza análises por busca exaustiva e motiva critérios analíticos globais como o método do potencial.}
+
+\verbete{Cauda inferior e cauda superior}{Regiões extremas da distribuição de uma variável aleatória $Z$ de média $\mu$: a cauda inferior corresponde ao evento $\{Z \le (1-\delta)\mu\}$ (usada no Teorema~5 para impedir cortes pequenos demais) e a cauda superior ao evento $\{Z \ge c\mu\}$ ou $\{Z \ge (1+\delta)\mu\}$ (usada no Lema~5.4 para limitar o grau máximo $\Delta(G(n,p))$).}
+
+\verbete{Ciclo hamiltoniano e Hamiltonicidade}{Um ciclo que visita cada vértice do grafo exatamente uma vez. Um grafo é hamiltoniano se contém um ciclo hamiltoniano. O jogo de Hamiltonicidade é uma extensão natural e mais exigente do jogo de conectividade (Krivelevich, 2011).}
+
+\verbete{Clique e \emph{Clique Game}}{Uma clique $K_r$ é um subgrafo completo em $r$ vértices (todos os pares ligados por arestas). No \emph{Clique Game} $(1:1)$ em $E(K_n)$, Maker tenta construir uma cópia de $K_r$ enquanto Breaker tenta impedi-lo; o critério de Erd\H{o}s--Selfridge garante vitória de Breaker para $r \ge 2\log_2 n$.}
+
+\verbete{Componente conexa}{Subgrafo conexo maximal de um grafo $G$. Um grafo é conexo se possui exatamente uma componente conexa; caso contrário, é desconexo.}
+
+\verbete{Concentração simultânea (ou uniforme)}{Propriedade probabilística em que uma cota de concentração (como $|A_p| > (1-\delta)p|A|$ ou $d(v) \le 2pn$) vale \emph{ao mesmo tempo} para todos os objetos de uma família $\mathcal{F}$ ou todos os vértices $v \in V$, geralmente provada combinando Chernoff com o princípio da união.}
+
+\verbete{Conjunto ativo (sobrevivente) e conjunto bloqueado}{Em um estado $(M,B)$ de um jogo Maker--Breaker, um conjunto vencedor $A \in \mathcal{F}$ é \textbf{ativo} (ou sobrevivente) se $A \cap B = \emptyset$ (ainda pode ser completado por Maker) e \textbf{bloqueado} (ou morto) se $A \cap B \neq \emptyset$ (contribui com peso $0$ no potencial).}
+
+\verbete{Conjunto independente}{Subconjunto de vértices $I \subseteq V(G)$ tal que nenhuma aresta de $G$ liga dois vértices de $I$ (isto é, $E(G[I]) = \emptyset$). Todo grafo $G$ admite, via algoritmo guloso, um conjunto independente de tamanho ao menos $\frac{|V(G)|}{\Delta(G)+1}$.}
+
+\verbete{Conjunto vencedor (\emph{winning set})}{Cada elemento $A \in \mathcal{F}$ da família alvo de um jogo Maker--Breaker. Maker vence se ocupar integralmente ao menos um conjunto vencedor ($A \subseteq M$).}
+
+\verbete{Constante de Euler--Mascheroni ($\gamma$)}{Constante matemática definida por $\gamma := \lim_{t\to\infty}(H_t - \ln t) \approx 0{,}5772$.}
+
+\verbete{Construção extremal}{Exemplo explícito que atinge exatamente o limite teórico de um teorema, demonstrando que a cota não pode ser melhorada. Exemplo central: o hipergrafo binário $\mathcal{H}_r$ com $2^{r-1}$ conjuntos que prova a otimalidade de Erd\H{o}s--Selfridge ($m^*(r) = 2^{r-1}$).}
+
+\verbete{Convexidade (e desigualdade da secante)}{Uma função $f:[0,a]\to\mathbb{R}$ é convexa se seu gráfico permanece abaixo da reta secante entre os extremos: $f(t) \le \left(1-\frac{t}{a}\right)f(0) + \frac{t}{a}f(a)$. Aplicada a $t \mapsto (1+b)^{t/a} - 1$, fornece $(1+b)^{k/a} - 1 \le \frac{b}{a}k$, peça analítica da demonstração do Critério Enviesado de Beck.}
+
+\verbete{Corte não trivial e Dualidade de Cortes}{Para um grafo $G=(V,E)$ e $\emptyset \neq S \subsetneq V$, o corte $\delta_G(S)$ reúne as arestas entre $S$ e $V\setminus S$. Pela \textbf{dualidade de cortes} (Lema~3.2), um subgrafo gerador é conexo se, e somente se, intercepta todo corte não trivial. Isso inverte ``construir árvore'' em ``bloquear cortes'' (\emph{building via blocking}), trocando os papéis para \textbf{Cut-Breaker} (= Maker original) e \textbf{Cut-Maker} (= Breaker original).}
+
+\verbete{Critério de Erd\H{o}s--Selfridge (1973)}{Teorema fundamental para jogos Maker--Breaker $(1:1)$: se $\sum_{A\in\mathcal{F}} 2^{-|A|} < \frac{1}{2}$ (Maker começando) ou $< 1$ (Breaker começando), então Breaker possui estratégia vencedora gulosa explícita em tempo polinomial.}
+
+\verbete{Critério Enviesado de Beck (1982)}{Generalização de Erd\H{o}s--Selfridge para jogos $(a:b)$: se $\sum_{A\in\mathcal{F}} (1+b)^{-|A|/a} < \frac{1}{1+b}$ (Maker começando) ou $< 1$ (Breaker começando), então Breaker possui estratégia vencedora gulosa.}
+
+\letra{D}
+
+\verbete{Desaleatorização (Método das Probabilidades Condicionais)}{Técnica que converte um argumento probabilístico de existência em um algoritmo determinístico explícito, escolhendo a cada passo a jogada que mantém a esperança condicional (a função potencial) estritamente abaixo do limiar de falha ($< 1$).}
+
+\verbete{Desigualdade de Chebyshev e Método do Segundo Momento}{Para qualquer variável aleatória $X$ com $\E[X] > 0$, vale $\Pr(X = 0) \le \frac{\Var(X)}{(\E[X])^2}$. Usada no Lema~5.3 para provar que $G(n,p)$ contém vértices isolados a.a.s.\ quando $p \le \frac{\ln n}{2n}$.}
+
+\verbete{Desigualdade de Markov}{Para qualquer variável aleatória não negativa $Y \ge 0$ e constante $t > 0$, vale $\Pr(Y \ge t) \le \frac{\E[Y]}{t}$. Aplicada à função geradora de momentos $e^{\pm tZ}$, fundamenta a demonstração das desigualdades de Chernoff.}
+
+\verbete{Desigualdades Multiplicativas de Chernoff}{Cotas exponenciais rigorosas para desvios de somas de variáveis aleatórias independentes de Bernoulli em torno da média $\mu$. Na apostila, usam-se $\Pr(Z \le (1-\delta)\mu) \le e^{-\delta^2\mu/2}$ (cauda inferior) e $\Pr(Z \ge c\mu) \le \left(\frac{e^{c-1}}{c^c}\right)^\mu$ ou $\Pr(Z \ge (1+\delta)\mu) \le e^{-\delta^2\mu/3}$ (cauda superior).}
+
+\letra{E}
+
+\verbete{Emparelhamento perfeito (\emph{perfect matching})}{Conjunto de arestas sem vértices em comum que cobre todos os vértices do grafo (exigindo $n$ par). Mencionado entre as fronteiras abertas de jogos posicionais em $G(n,p)$.}
+
+\verbete{Estratégia equilibrada (\emph{balanced strategy})}{Estratégia de BoxMaker no \emph{Box Game}: em cada sublance, marca um elemento de uma caixa ativa com o maior número atual de elementos livres, preservando o invariante de que os tamanhos livres das caixas ativas diferem por no máximo $1$.}
+
+\verbete{Estratégia gulosa (\emph{greedy strategy})}{Estratégia determinística em que Breaker, a cada lance, escolhe o elemento livre que maximiza o peso local $w_{M,B}(z)$, causando a maior queda instantânea possível na função potencial $\Phi(M,B)$.}
+
+\verbete{Estratégia vencedora}{Regra determinística completa de decisão que garante a um jogador vencer a partida independentemente de todas as respostas legais do adversário.}
+
+\verbete{Estrela (e estrelas aresta-disjuntas)}{Para um vértice $v \in I$, sua estrela residual em direção a $V\setminus I$ é o conjunto de arestas livres que ligam $v$ a vértices de $V\setminus I$. Quando $I$ não contém arestas livres internas, as estrelas dos vértices de $I$ são duas a duas aresta-disjuntas e formam as caixas do \emph{Box Game}.}
+
+\verbete{Expansores aleatórios e Rotação de P\'osa}{Ferramentas combinatórias avançadas (em que conjuntos de vértices possuem vizinhanças proporcionalmente grandes e caminhos longos são alongados por trocas de arestas) empregadas para provar o viés crítico da Hamiltonicidade (Krivelevich, 2011), onde a dualidade simples de cortes não se aplica.}
+
+\verbete{\emph{Extra Set Paradox}}{Fenômeno típico de \emph{Strong Games} em que adicionar novos conjuntos vencedores à família $\mathcal{F}$ pode, paradoxalmente, transformar uma vitória do primeiro jogador em empate. Esse paradoxo não existe em jogos Maker--Breaker devido à monotonicidade.}
+
+\letra{F}
+
+\verbete{\emph{Fake Probabilistic Method} (Método Quase-Probabilístico)}{Expressão cunhada por J\'ozsef Beck para o método do potencial de Erd\H{o}s--Selfridge e seus sucessores: uma metáfora probabilística (coloração aleatória de elementos livres) motiva a escolha dos pesos do potencial, mas a demonstração e a estratégia final são 100\% determinísticas sobre um tabuleiro fixo.}
+
+\verbete{Família induzida (traço) vs.\ Conjuntos intactos}{Dado um subtabuleiro $X_p \subseteq X$, os \textbf{conjuntos intactos} formam $\{A\in\mathcal{F}: A \subseteq X_p\}$ (usados quando Maker precisa de um objeto inteiro em $G(n,p)$, como uma árvore ou clique), ao passo que a \textbf{família induzida (traço)} é $\{A \cap X_p : A \in \mathcal{F}\}$ (usada no jogo dual de cortes, pois um corte que perde arestas continua existindo na forma reduzida $A_p = A \cap X_p$).}
+
+\verbete{Floresta}{Grafo acíclico (união disjunta de árvores). Na Proposição~2.5, Maker mantém uma floresta crescente que se torna uma árvore geradora em exatamente $n-1$ lances.}
+
+\verbete{Função potencial (ponderada / dinâmica)}{Função real $\Phi(M,B)$ associada a cada posição do jogo que sintetiza globalmente a ameaça de todos os conjuntos ativos simultaneamente. Mantendo $\Phi(M,B) < 1$ até o fim da partida, prova-se por contradição que nenhum conjunto atinge peso $1$ (logo Maker não vence).}
+
+\letra{G}
+
+\verbete{Grafo aleatório binomial $G(n,p)$}{Modelo clássico de Erd\H{o}s--R\'enyi (Gilbert) com $n$ vértices em que cada par de vértices forma uma aresta independentemente com probabilidade $p = p(n) \in [0,1]$.}
+
+\verbete{Grafo completo $K_n$}{Grafo simples com $n$ vértices no qual todos os $\binom{n}{2} = \frac{n(n-1)}{2}$ pares distintos de vértices estão conectados por uma aresta. Corresponde ao caso $p=1$ de $G(n,p)$.}
+
+\verbete{Grau e Grau máximo ($\Delta(G)$)}{O grau $d(v)$ de um vértice $v$ é o número de arestas incidentes a $v$; o grau máximo é $\Delta(G) = \max_{v\in V(G)} d(v)$. Em $G(n,p)$ com $p > C\frac{\ln n}{n}$ ($C > 3$), tem-se $\Delta(G(n,p)) \le 2pn$ a.a.s.\ (e $\Delta \le 4pn$ a.a.s.\ já para $p > \frac{\ln n}{2n}$).}
+
+\letra{H}
+
+\verbete{Heurística do Jogador Aleatório (\emph{Random Graph Intuition})}{Experimento mental em que Maker e Breaker escolhem arestas uniformemente ao acaso em $G(n,p)$. Maker termina com um grafo aleatório de densidade efetiva $\frac{p}{b+1}$, cujo limiar de conectividade de Erd\H{o}s--R\'enyi prevê a escala $b \approx \frac{pn}{\ln n}$.}
+
+\verbete{Hipergrafo e Hipergrafo $r$-uniforme}{Um hipergrafo $(X, \mathcal{F})$ generaliza um grafo permitindo que cada hiperaresta $A \in \mathcal{F}$ contenha qualquer quantidade de elementos de $X$. Diz-se \textbf{$r$-uniforme} se $|A| = r$ para todo $A \in \mathcal{F}$.}
+
+\letra{I}
+
+\verbete{Informação perfeita}{Característica de jogos combinatórios nos quais ambos os jogadores conhecem integralmente o estado atual do tabuleiro e todo o histórico de jogadas, sem elementos ocultos nem aleatoriedade durante os lances.}
+
+\verbete{Invariante}{Propriedade mantida verdadeira ao longo de todas as rodadas de uma partida pela estratégia adotada. Exemplos: $\Phi(M,B) < 1$ (invariante do potencial) e diferença máxima de $1$ entre tamanhos das caixas vivas (invariante de equilíbrio no \emph{Box Game}).}
+
+\verbete{Isolamento de vértice (em dois estágios)}{Estratégia local de Breaker para desconectar o grafo de Maker: no \textbf{Estágio~1}, constrói-se um conjunto $I$ de $k$ vértices sem arestas de Maker e com todas as arestas internas $E(G[I])$ ocupadas por Breaker (ou vazias, se $I$ for independente); no \textbf{Estágio~2}, joga-se um \emph{Box Game} sobre as $k$ estrelas disjuntas entre $I$ e $V\setminus I$.}
+
+\letra{J}
+
+\verbete{Jogo de Conectividade}{Jogo Maker--Breaker $(1:b)$ sobre o conjunto de arestas $E(G)$ de um grafo $G$ (como $K_n$ ou $G(n,p)$), no qual Maker vence se o subgrafo formado por suas arestas for gerador e conexo (contiver alguma árvore $T \in \mathcal{T}$).}
+
+\verbete{Jogo Maker--Breaker}{Jogo posicional finito, determinístico, de informação perfeita, sem empates e monótono sobre $(X,\mathcal{F})$, no qual Maker tenta ocupar integralmente algum $A \in \mathcal{F}$ e Breaker tenta ocupar ao menos um elemento de todo $A \in \mathcal{F}$.}
+
+\verbete{Jogos \emph{Nim-like} (Teoria Aditiva)}{Classe de jogos combinatórios estudada pela teoria de Conway--Sprague--Grundy que se decompõem em somas disjuntas de subjogos independentes, em contraste com a sobreposição densa de hiperarestas nos jogos posicionais.}
+
+\letra{L}
+
+\verbete{Limiar de conectividade de Erd\H{o}s--R\'enyi (1959)}{Resultado clássico da teoria de grafos aleatórios segundo o qual $p = \frac{\ln n}{n}$ é o limiar afiado para $G(n,p)$ ser conexo (e deixar de ter vértices isolados): abaixo de $(1-\epsilon)\frac{\ln n}{n}$ é desconexo a.a.s.; acima de $(1+\epsilon)\frac{\ln n}{n}$ é conexo a.a.s.}
+
+\letra{M}
+
+\verbete{Monotonicidade (do viés e dos conjuntos vencedores)}{Propriedade estrutural dos jogos Maker--Breaker (Proposição~1.2): receber lances extras ou encolher conjuntos vencedores nunca prejudica Maker (e, dualmente, dar menos lances a Maker ou aumentar os conjuntos nunca prejudica Breaker). Garante que o viés crítico é um limiar único.}
+
+\letra{N}
+
+\verbete{Número harmônico ($H_t$)}{Soma parcial da série harmônica, $H_t := \sum_{i=1}^{t}\frac{1}{i}$, satisfazendo $\ln(t+1) \le H_t \le 1 + \ln t$ (Lema~1.6). Explica o aparecimento natural do fator $\ln n$ no critério do \emph{Box Game}.}
+
+\letra{P}
+
+\verbete{\emph{Padding} (preenchimento com elementos fictícios)}{Aplicação da monotonicidade dos conjuntos vencedores que adiciona elementos fictícios às caixas menores do \emph{Box Game} até que todas tenham o mesmo tamanho uniforme $s_{\max}$ (ex.: $\lfloor 2pn \rfloor$), reduzindo o caso heterogêneo ao caso uniforme sem favorecer BoxMaker.}
+
+\verbete{Pareamento guloso $(b_i, m_{i+1})$}{Ordem rigorosa de agrupamento dos lances na prova de Erd\H{o}s--Selfridge: após o primeiro lance $m_1$ de Maker (absorvido no fator $2$), pareia-se cada lance guloso $b_i$ de Breaker com o lance \emph{seguinte} $m_{i+1}$ de Maker, garantindo $\Delta\Phi = -w(b_i) + w(m_{i+1}) - w(b_i, m_{i+1}) \le 0$.}
+
+\verbete{Princípio da união (\emph{union bound})}{Desigualdade elementar da probabilidade: para qualquer família finita (ou enumerável) de eventos $\{E_i\}$, vale $\Pr\!\left(\bigcup_i E_i\right) \le \sum_i \Pr(E_i)$. Combinado a Chernoff, controla simultaneamente todos os cortes no Teorema~5 e todos os graus no Lema~5.4.}
+
+\verbete{Propriedade monótona de grafos}{Propriedade preservada pela adição de arestas (crescente, como conectividade) ou pela remoção de arestas (decrescente, como possuir um vértice isolado).}
+
+\letra{S}
+
+\verbete{Soma telescópica}{Soma em que termos consecutivos se cancelam mutuamente, restando apenas o primeiro e o último termo. Aparece duas vezes nas demonstrações centrais: no acréscimo de Maker em Beck ($\sum_{k=1}^{a'}(\lambda-1)\lambda^{k-1} = \lambda^{a'}-1$) e no decaimento da média $\mu_m$ no \emph{Box Game}.}
+
+\verbete{\emph{Strategy Stealing} (Roubo de Estratégia)}{Argumento não construtivo por contradição em jogos simétricos (\emph{Strong Games}) que prova que o segundo jogador nunca possui estratégia vencedora (pois o primeiro jogador poderia ``roubá-la'' aproveitando um lance extra arbitrário).}
+
+\verbete{\emph{Strong Game}}{Jogo posicional simétrico (como o jogo da velha generalizado) no qual ambos os jogadores tentam ser o primeiro a ocupar integralmente um conjunto de $\mathcal{F}$, admitindo empates.}
+
+\verbete{Subgrafo gerador e Subgrafo induzido}{Um \textbf{subgrafo gerador} de $G$ possui o mesmo conjunto de vértices $V(G)$ e um subconjunto das arestas de $G$. Um \textbf{subgrafo induzido} $G[I]$ possui vértices $I \subseteq V(G)$ e \emph{todas} as arestas de $G$ com ambos os extremos em $I$.}
+
+\letra{T}
+
+\verbete{Teorema de Lehman / Nash-Williams--Tutte}{Teoremas estruturais que garantem, respectivamente, que $K_n$ ($n \ge 4$) admite duas árvores geradoras aresta-disjuntas (Nash-Williams/Tutte) e que a existência de duas bases disjuntas em um matroide gráfico garante vitória imediata de Maker no jogo $(1:1)$ de conectividade (Lehman, 1964).}
+
+\verbete{Teorema de Zermelo}{Teorema clássico da Teoria dos Jogos: em todo jogo finito, determinístico, de informação perfeita e sem empates, exatamente um dos dois jogadores possui uma estratégia vencedora.}
+
+\verbete{Transferência probabilística (\emph{transference} --- Teorema~5)}{Metateorema de Stojakovi\'c e Szab\'o (2005) que converte um critério de potencial determinístico em um hipergrafo $(X_n, \mathcal{F}_n)$ em uma vitória assintótica a.a.s.\ sobre o traço afinado $(X_{n,p}, \mathcal{F}_{n,p}^{\cap})$, separando a aleatoriedade (Ato~I: sorteio e concentração) da estratégia determinística (Ato~II: Beck com $B' = (1-\delta)pB$).}
+
+\verbete{Transição de fase}{Mudança abrupta de comportamento global do jogo ao cruzar o limiar crítico de um parâmetro: na conectividade em $G(n,p)$ ($p > C\frac{\ln n}{n}$), abaixo de $c\frac{pn}{\ln n}$ Maker vence a.a.s.\ (Teorema~9) e acima de $C'\frac{pn}{\ln n}$ Breaker vence a.a.s.\ (Teorema~8).}
+
+\letra{V}
+
+\verbete{Vértice isolado}{Vértice de grau $0$ (sem nenhuma aresta incidente). No grafo de Maker, basta Breaker isolar um único vértice para garantir que Maker não forme um subgrafo gerador conexo.}
+
+\verbete{Viés ($a, b$) e Viés crítico (\emph{threshold bias})}{Os inteiros $a, b \ge 1$ medem quantos elementos cada jogador marca por turno. O \textbf{viés crítico} $b_{\mathcal{F}}$ (ou $b_{\mathcal{T}}^p(n)$ em $G(n,p)$) é o ponto de transição único no jogo $(1:b)$ que separa o regime de vitória de Maker do regime de vitória de Breaker.}
+
+\end{document}

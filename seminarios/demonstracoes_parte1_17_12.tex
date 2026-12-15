@@ -1,0 +1,719 @@
+% !TEX program = lualatex
+\documentclass[11pt, a4paper]{article}
+
+% --- UNIVERSAL PREAMBLE BLOCK ---
+\usepackage[a4paper, top=2.3cm, bottom=2.3cm, left=2cm, right=2cm]{geometry}
+\usepackage{fontspec}
+
+\usepackage[portuguese, bidi=basic, provide=*]{babel}
+
+
+\babelfont{rm}{Noto Sans}
+
+\usepackage{enumitem}
+\setlist[itemize]{label=-, topsep=3pt, itemsep=2pt, parsep=0pt}
+\setlist[enumerate]{topsep=3pt, itemsep=2pt, parsep=0pt}
+
+% --- PACOTES COMPLEMENTARES ESTAVEIS ---
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{booktabs, array, tabularx}
+\usepackage{xcolor}
+\usepackage[skins, breakable]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+% --- OPERADORES E MACROS MATEMATICAS ---
+\DeclareMathOperator*{\argmax}{arg\,max}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\Zpos}{\mathbb{Z}_{\ge 1}}
+
+% --- PALETA SEMANTICA ALINHADA AOS SLIDES E ROTEIRO DA EQUIPE 1 ---
+\definecolor{Primary}{HTML}{16324F}
+\definecolor{PrimaryLight}{HTML}{EEF3F8}
+\definecolor{MakerCol}{HTML}{1B6B3A}
+\definecolor{MakerBg}{HTML}{EEF8F2}
+\definecolor{BreakerCol}{HTML}{C2410C}
+\definecolor{BreakerBg}{HTML}{FDF2EC}
+\definecolor{AccentCol}{HTML}{9A6700}
+\definecolor{AccentBg}{HTML}{FEF9EA}
+\definecolor{MutedCol}{HTML}{5C6B7A}
+\definecolor{TextDark}{HTML}{1E293B}
+
+\color{TextDark}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+% --- AMBIENTES DE DEMONSTRACAO ---
+\renewcommand{\qedsymbol}{$\blacksquare$}
+\renewenvironment{proof}[1][Demonstração]{%
+  \par\noindent\textbf{\color{Primary}#1.}\enspace\ignorespaces
+}{%
+  \hfill\qedsymbol\par\vspace{5pt}
+}
+
+% --- CAIXAS SEMANTICAS QUEBRAVEIS ---
+\tcbset{
+  basebox/.style={
+    enhanced, breakable,
+    arc=3pt, boxrule=0.65pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    toptitle=3pt, bottomtitle=3pt,
+    before skip=5pt, after skip=5pt,
+    fonttitle=\bfseries\small
+  }
+}
+
+\newtcolorbox{defbox}[1]{%
+  basebox, colback=PrimaryLight, colframe=Primary,
+  coltitle=white, title={#1}
+}
+
+\newtcolorbox{thmbox}[1]{%
+  basebox, colback=MakerBg, colframe=MakerCol,
+  coltitle=white, title={#1}
+}
+
+\newtcolorbox{breakbox}[1]{%
+  basebox, colback=BreakerBg, colframe=BreakerCol,
+  coltitle=white, title={#1}
+}
+
+\newtcolorbox{notebox}[1]{%
+  basebox, colback=AccentBg, colframe=AccentCol,
+  coltitle=AccentCol, colbacktitle=AccentCol!16,
+  borderline west={3pt}{0pt}{AccentCol}, title={#1}
+}
+
+% Faixa de abertura de cada Bloco / Parte
+\newcommand{\blockheader}[4]{%
+  \vspace{8pt}
+  \begin{tcolorbox}[
+    enhanced, colback=PrimaryLight, colframe=Primary,
+    borderline north={3pt}{0pt}{Primary},
+    arc=3pt, boxrule=0.6pt, left=10pt, right=10pt, top=7pt, bottom=7pt,
+    before skip=6pt, after skip=6pt
+  ]
+    {\scriptsize\bfseries\color{MutedCol}#1}\\[2pt]
+    {\large\bfseries\color{Primary}#2}\\[2pt]
+    {\footnotesize\bfseries\color{MakerCol}#3}\\[3pt]
+    {\small\color{TextDark}#4}
+  \end{tcolorbox}
+}
+
+% --- CABECALHO E RODAPE ---
+\setlength{\headheight}{16pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{MutedCol}\textbf{Equipe 1 (IC--UFBA)} \;\textbar\; Demonstrações Formais --- Parte 1 (17/12/2026)}
+\fancyhead[R]{\footnotesize\color{Primary}\bfseries Combinatória Extremal e Probabilística}
+\fancyfoot[C]{\footnotesize\color{MutedCol}Página \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Primary!25}\leaders\hrule height \headrulewidth\hfill}}
+
+% --- TIPOS DE COLUNA ---
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+% ============================================================================
+% CABECALHO PRINCIPAL DO DOCUMENTO
+% ============================================================================
+\begin{tcolorbox}[
+  enhanced, colback=Primary, colframe=Primary, colupper=white,
+  arc=4pt, boxrule=0pt, left=14pt, right=14pt, top=12pt, bottom=12pt
+]
+  {\scriptsize\bfseries COMBINATÓRIA EXTREMAL E PROBABILÍSTICA $\cdot$ IC--UFBA $\cdot$ EQUIPE 1}\\[4pt]
+  {\LARGE\bfseries Caderno de Demonstrações Formais --- Parte 1}\\[3pt]
+  {\large O Mundo Determinístico em $K_n$: Potenciais Enviesados (Beck, 1982) e \emph{Box Games} (Chv\'atal--Erd\H{o}s, 1978)}\\[8pt]
+  {\footnotesize\textbf{Apresentação:} 17 de dezembro de 2026 (43 min de fala + 7 min Q\&A) \;\textbullet\; \textbf{Alinhado à Reestruturação de 18 Frames} \;\textbullet\; Arthur, Lucas e Otávio}
+\end{tcolorbox}
+
+% ============================================================================
+% RESUMO DA REESTRUTURACAO E CRONOGRAMA SINCRONIZADO
+% ============================================================================
+\section*{Estrutura Reorganizada e Mapa de Demonstrações (17/12/2026)}
+
+Este documento reúne, em formato rigoroso e autocontido, todas as definições, lemas, proposições, teoremas e demonstrações da \textbf{Parte 1 do Seminário Final} (\texttt{seminario\_final\_parte1\_17\_12.tex}), organizados rigorosamente conforme a \textbf{divisão reestruturada em três blocos por assunto} (Arthur: Slides~1--10; Lucas: Slides~11--13; Otávio: Slides~14--17; Debate conjunto: Slide~18).
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\textwidth}{L{1.45cm} L{1.55cm} L{1.65cm} L{2.4cm} Y}
+  \toprule
+  \textbf{Bloco} & \textbf{Frames} & \textbf{Apres.} & \textbf{Tempo} & \textbf{Escopo Formal e Demonstrações Cobertas} \\
+  \midrule
+  \textbf{Bloco 1} \newline (Parte A) & 1--5 & Arthur & 0:00--14:00 \newline (14 min) &
+    Formalismo $(a:b)$, Enigma em $K_n$, Teo.~2.2 (Erd\H{o}s--Selfridge com pareamento $(b_i,m_{i+1})$), Teos.~2.3--2.4 ($m^*(r)$ e Cliques), Prop.~2.5 ($(1:1)$ trivial) e Lema~3.2 / Cor.~3.3 (Dualidade de cortes). \\
+  \textbf{Bloco 1} \newline (Parte B) & 6--10 & Arthur & 14:00--29:00 \newline (15 min) &
+    Teo.~3.1 (Critério Enviesado de Beck: $\Delta_B \ge bW^* \ge \Delta_M$ via soma telescópica e via convexidade), Lema~1.5, Teo.~3.4 (cortes de $K_n$ em duas faixas) e diagnóstico do gargalo $s=1$. \\
+  \textbf{Bloco 2} & 11--13 & Lucas & 29:00--36:30 \newline (7,5 min) &
+    Prop.~1.2 (monotonicidade/\emph{padding}), Lema~1.6 ($H_t$), Teo.~5.1 (Critério do \emph{Box Game}: invariante de equilíbrio, recorrência da média $\mu_m$, origem de $b-1$, telescopagem e exemplo $k=4,s=5,b=4$). \\
+  \textbf{Bloco 3} & 14--17 & Otávio & 36:30--43:00 \newline (6,5 min) &
+    Teo.~5.2 (Isolamento em 2 estágios em $K_n$: Estágio~I de clique de Breaker e Estágio~II via \emph{Box Game}), síntese $b_{\cT}(n)=\Theta(n/\ln n)$, nota técnica de Gebauer--Szab\'o (2009) e ponte para $G(n,p)$ (18/12). \\
+  \textbf{Q\&A} & 18 & Trio & 43:00--50:00 \newline (7 min) &
+    Debate final: Q1--Q3 (Arthur), Q4 (Lucas), Q5 (Otávio) e Q6 (Otávio, com apoio de Arthur). \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{notebox}{Pontos de Controle de Horário, Perguntas Estratégicas e Slides Comprimíveis}
+  \begin{itemize}
+    \item \textbf{Checkpoints obrigatórios (Arthur --- bloco de 29 min):} abrir o Slide~5 aos \textbf{10:30}, virar internamente para a Parte~B no Slide~6 aos \textbf{14:00} (sem troca de apresentador), abrir o Slide~9 aos \textbf{24:00} e entregar a palavra ao Lucas no fim do Slide~10 exatamente aos \textbf{29:00}. Os blocos curtos de Lucas (7,5~min) e Otávio (6,5~min) não dispõem de folga para absorver atraso.
+    \item \textbf{Limite de tempo no Bloco 2 (Lucas):} se o relógio atingir \textbf{35:45} no Slide~13, comprimir o exemplo numérico $k=4,s=5,b=4$ em uma frase para proteger a telescopagem até $\mu_1 \le b$ e entregar ao Otávio em \textbf{36:30}.
+    \item \textbf{Perguntas estratégicas (pausa de 2--3~s):} Slide~5 (Arthur: construção $\to$ bloqueio), Slide~10 (Arthur: $\ln n$ é artefato ou barreira local?) e Slide~12 (Lucas: aceleração harmônica no \emph{Box Game}).
+    \item \textbf{Slides comprimíveis:} Slides~4 e~10 (Arthur) e Slide~17 (Otávio).
+  \end{itemize}
+\end{notebox}
+
+% ============================================================================
+% BLOCO 1 — ARTHUR (FRAMES 1 A 10)
+% ============================================================================
+\newpage
+\blockheader{BLOCO 1 (PARTE A) \textemdash{} FRAMES 1 A 5}{Arthur Batzakas: Fundamentos, Retomada de Erd\H{o}s--Selfridge e Dualidade de Cortes}{Minutagem: 0:00--14:00 (14 min de 29 min) \;\textbar\; Checkpoint Slide 5: 10:30 \;\textbar\; Virada Interna Slide 6: 14:00}{Formalização do jogo Maker--Breaker enviesado $(a:b)$, definição do viés crítico $b_{\cT}(n)$, retomada rigorosa de Erd\H{o}s--Selfridge (1973) com o pareamento $(b_i, m_{i+1})$, aplicações $(1:1)$, prova da vitória trivial de Maker na conectividade $(1:1)$ e demonstração da dualidade de cortes.}
+
+\subsection*{1.1. Formalismo Maker--Breaker Enviesado e Viés Crítico (Slides 1--2)}
+
+\begin{defbox}{Definição 1.1 --- Jogo Maker--Breaker Enviesado $(a:b)$}
+  Sejam $X$ um conjunto finito não vazio (\emph{tabuleiro}), $\cF \subseteq 2^X$ uma família de subconjuntos de $X$ (\emph{conjuntos vencedores}) e $a, b \in \Zpos$ inteiros positivos (\emph{vieses} de Maker e Breaker). No jogo Maker--Breaker $(a:b)$ sobre o hipergrafo $(X, \cF)$:
+  \begin{enumerate}
+    \item Os jogadores alternam turnos reivindicando elementos livres de $X$: em cada turno, Maker marca $a$ elementos livres e Breaker marca $b$ elementos livres (caso restem menos elementos livres que o viés do jogador da vez no último turno, ele marca todos os restantes).
+    \item A partida termina quando todos os elementos de $X$ forem reivindicados, gerando uma partição $X = M \sqcup B$.
+    \item \textbf{Condição de vitória:} Maker vence se existir algum $A \in \cF$ tal que $A \subseteq M$. Caso contrário ($A \cap B \neq \emptyset$ para todo $A \in \cF$), Breaker vence.
+  \end{enumerate}
+  Salvo menção explícita em contrário, Maker realiza o primeiro lance. Como o jogo é finito, determinístico, de informação perfeita e sem empates, pelo \textbf{Teorema de Zermelo} exatamente um dos dois jogadores possui estratégia vencedora.
+\end{defbox}
+
+\begin{defbox}{Definição 1.2 --- Jogo de Conectividade e Viés Crítico $b_{\cT}(n)$ em $K_n$}
+  No jogo de conectividade $(1:b)$ sobre $X = E(K_n)$, a família vencedora é $\cT_n$, o conjunto de todas as árvores geradoras de $K_n$ (equivalentemente, Maker vence se o subgrafo gerador $(V(K_n), M)$ for conexo). Pela monotonicidade do viés (Proposição~2.1 no Bloco~2), o \textbf{viés crítico} de conectividade em $K_n$ é bem definido como
+  \[
+    b_{\cT}(n) \;:=\; \max\bigl\{b \in \Zpos : \text{Maker vence o jogo } (1:b) \text{ de conectividade em } E(K_n)\bigr\}
+  \]
+  (com $b_{\cT}(n) = 0$ caso Breaker já vencesse em $(1:1)$). \emph{Nota de convenção:} a apostila define o limiar dual $b_{\cF} := \min\{b \ge 1 : \text{Breaker vence } (1:b)\}$, que satisfaz $b_{\cF} = b_{\cT}(n) + 1$; essa diferença de $1$ unidade é irrelevante para qualquer resultado assintótico.
+\end{defbox}
+
+\begin{notebox}{Fronteira Metodológica (Slide 2): Heurística do Jogador Aleatório vs.\ Demonstração}
+  \textbf{Heurística (não é demonstração):} se Maker e Breaker escolhessem arestas livres uniformemente ao acaso em $E(K_n)$, Maker terminaria com aproximadamente $\frac{1}{b+1}\binom{n}{2}$ arestas, simulando o grafo aleatório $G\!\left(n, \frac{1}{b+1}\right)$. Pelo limiar de conectividade de Erd\H{o}s--R\'enyi (1959) em $q = \frac{\ln n}{n}$, isso prediz conectividade quando $\frac{1}{b+1} \gtrsim \frac{\ln n}{n}$, isto é, $b \lesssim \frac{n}{\ln n}$. O objetivo dos Blocos~1--3 é provar rigorosamente se dois jogadores determinísticos perfeitos obedecem à mesma escala $\Theta\!\left(\frac{n}{\ln n}\right)$.
+\end{notebox}
+
+\subsection*{1.2. Critério de Erd\H{o}s--Selfridge (1973) e o Pareamento $(b_i, m_{i+1})$ (Slide 3)}
+
+Dado um estado $(M, B)$ do jogo $(1:1)$ sobre $(X,\cF)$ ($M \cap B = \emptyset$), um conjunto $A \in \cF$ diz-se \textbf{ativo} (ou sobrevivente) se $A \cap B = \emptyset$. Definimos a \textbf{função potencial}, o \textbf{peso local} de $z \in X \setminus (M \cup B)$ e o \textbf{peso conjunto} de um par livre distinto $\{u,v\} \subseteq X \setminus (M \cup B)$ por:
+\[
+  \Phi(M,B) := \sum_{\substack{A\in\cF \\ A\cap B=\emptyset}} 2^{-|A\setminus M|},
+  \qquad
+  w_{M,B}(z) := \sum_{\substack{A\in\cF,\; z\in A \\ A\cap B=\emptyset}} 2^{-|A\setminus M|},
+  \qquad
+  w_{M,B}(u,v) := \sum_{\substack{A\in\cF,\; \{u,v\}\subseteq A \\ A\cap B=\emptyset}} 2^{-|A\setminus M|}.
+\]
+
+\begin{thmbox}{Teorema 2.2 --- Critério de Erd\H{o}s--Selfridge (1973)}
+  Seja $(X, \cF)$ um hipergrafo finito no jogo Maker--Breaker $(1:1)$. Defina $\Phi_0 := \Phi(\emptyset,\emptyset) = \sum_{A\in\cF} 2^{-|A|}$.
+  \begin{enumerate}
+    \item Se Maker começa e $\Phi_0 < \frac{1}{2}$, então Breaker possui estratégia vencedora gulosa explícita.
+    \item Se Breaker começa e $\Phi_0 < 1$, então Breaker possui estratégia vencedora gulosa explícita.
+  \end{enumerate}
+\end{thmbox}
+
+\begin{proof}
+  Nenhuma das duas hipóteses permite $\emptyset \in \cF$ (pois $2^0 = 1$ violaria ambas). Para qualquer estado $(M,B)$ e elementos livres $z, y \in X \setminus (M \cup B)$:
+  \begin{itemize}
+    \item \emph{Lance de Maker em $z$:} todo conjunto ativo $A \ni z$ reduz $|A\setminus M|$ em $1$, dobrando seu peso (acréscimo $+2^{-|A\setminus M|}$). Logo $\Phi(M \cup \{z\}, B) = \Phi(M,B) + w_{M,B}(z)$.
+    \item \emph{Lance de Breaker em $y$:} todo conjunto ativo $A \ni y$ torna-se bloqueado (peso $0$). Logo $\Phi(M, B \cup \{y\}) = \Phi(M,B) - w_{M,B}(y)$.
+  \end{itemize}
+  \textbf{Estratégia gulosa de Breaker:} em cada turno no estado $(M,B)$, Breaker escolhe
+  \[
+    b_i \in \argmax_{z \in X \setminus (M \cup B)} w_{M,B}(z).
+  \]
+  \textbf{Análise do par consecutivo $(b_i, m_{i+1})$ (Breaker joga $b_i$, depois Maker joga $m_{i+1}$):}
+  Seja $(M,B)$ o estado imediatamente antes do lance $b_i$ de Breaker. Após $b_i$, o potencial cai para $\Phi(M, B \cup \{b_i\}) = \Phi(M,B) - w_{M,B}(b_i)$. Se o tabuleiro não terminou, Maker escolhe algum $m_{i+1} \in X \setminus (M \cup B \cup \{b_i\})$. Os conjuntos que permanecem ativos após $b_i$ e contêm $m_{i+1}$ são exatamente os conjuntos ativos em $(M,B)$ que contêm $m_{i+1}$ mas \emph{não} contêm $b_i$. Portanto:
+  \[
+    w_{M,\, B\cup\{b_i\}}(m_{i+1}) \;=\; w_{M,B}(m_{i+1}) - w_{M,B}(b_i, m_{i+1}).
+  \]
+  Como $m_{i+1}$ já estava livre em $X \setminus (M \cup B)$ quando Breaker maximizou $w_{M,B}$, vale $w_{M,B}(m_{i+1}) \le w_{M,B}(b_i)$. Além disso, $w_{M,B}(b_i, m_{i+1}) \ge 0$. Logo, a variação líquida do par $(b_i, m_{i+1})$ satisfaz:
+  \[
+    \Delta\Phi_i \;:=\; \Phi(M\cup\{m_{i+1}\}, B\cup\{b_i\}) - \Phi(M,B)
+    \;=\; -w_{M,B}(b_i) + w_{M,B}(m_{i+1}) - w_{M,B}(b_i, m_{i+1}) \;\le\; 0.
+  \]
+  \textbf{Fechamento pelos dois casos de abertura:}
+  \begin{itemize}
+    \item \emph{Breaker começa ($\Phi_0 < 1$):} agrupamos a partida inteira em pares $(b_1, m_1), (b_2, m_2), \dots$ (e um eventual último lance isolado de Breaker, que apenas reduz $\Phi$). Assim $\Phi(M,B) \le \Phi_0 < 1$ em todo instante.
+    \item \emph{Maker começa ($\Phi_0 < \frac{1}{2}$):} absorvemos o primeiro lance isolado $m_1$ de Maker observando que $w_{\emptyset,\emptyset}(m_1) \le \Phi_0$, donde
+      \[
+        \Phi(\{m_1\}, \emptyset) \;=\; \Phi_0 + w_{\emptyset,\emptyset}(m_1) \;\le\; 2\Phi_0 \;<\; 1.
+      \]
+      A partir do estado $(\{m_1\}, \emptyset)$, é a vez de Breaker; agrupando o restante em pares $(b_1, m_2), (b_2, m_3), \dots$, mantemos $\Phi(M,B) \le \Phi(\{m_1\},\emptyset) < 1$ até o final da partida.
+  \end{itemize}
+  \textbf{Contradição final:} se Maker completasse algum $A^* \in \cF$, teríamos $A^* \cap B = \emptyset$ e $|A^* \setminus M| = 0$, implicando $\Phi(M,B) \ge 2^{-0} = 1$, contradição. Logo Breaker vence.
+\end{proof}
+
+\begin{notebox}{Por que o Pareamento $(m_i, b_i)$ Falha? (Suporte à Q1 --- Arthur)}
+  Se tentarmos parear o lance $m_i$ de Maker com a resposta $b_i$ de Breaker, assim que Maker joga $m_i$, esse elemento sai do conjunto de livres e deixa de poder ser escolhido por Breaker. Contraexemplo: $\cF = \{\{z\}\}$ ($\Phi_0 = 1/2$). Maker joga $z$, fazendo $\Phi$ saltar para $1$ ($\Delta_M = +1/2$), e não resta elemento ativo para Breaker ($\Delta_B = 0 < \Delta_M$). Por isso é obrigatório absorver $m_1$ no fator $2$ e parear $(b_i, m_{i+1})$.
+\end{notebox}
+
+\subsection*{1.3. Retomada das Aplicações $(1:1)$ e Falha na Conectividade (Slide 4)}
+
+\begin{thmbox}{Teorema 2.3 --- Otimalidade Uniforme ($m^*(r) = 2^{r-1}$)}
+  Para todo inteiro $r \ge 1$, seja $m^*(r)$ o menor número de hiperarestas de um hipergrafo $r$-uniforme $(X,\cF)$ no qual Maker (jogando primeiro em $(1:1)$) possui estratégia vencedora. Então $m^*(r) = 2^{r-1}$.
+\end{thmbox}
+
+\begin{proof}
+  \textbf{Cota inferior ($m^*(r) \ge 2^{r-1}$):} se $(X,\cF)$ é $r$-uniforme com $|\cF| < 2^{r-1}$, então $\sum_{A\in\cF} 2^{-|A|} = |\cF|\cdot 2^{-r} < 2^{r-1}\cdot 2^{-r} = \frac{1}{2}$, logo Breaker vence pelo Teorema~2.2.
+
+  \textbf{Cota superior ($m^*(r) \le 2^{r-1}$):} construímos indutivamente hipergrafos $r$-uniformes $\cH_r = (X_r, \cF_r)$ com $|\cF_r| = 2^{r-1}$ nos quais Maker (começando) vence em $r$ lances. Para $r=1$, tome $X_1 = \{x\}$ e $\cF_1 = \{\{x\}\}$ ($|\cF_1| = 1 = 2^0$). Para $r \ge 2$, tome duas cópias disjuntas $\cH_{r-1}^{(1)} = (X^{(1)},\cF^{(1)})$ e $\cH_{r-1}^{(2)} = (X^{(2)},\cF^{(2)})$ ($X^{(1)}\cap X^{(2)} = \emptyset$) e um vértice raiz novo $x_0 \notin X^{(1)}\cup X^{(2)}$, definindo:
+  \[
+    X_r := \{x_0\} \cup X^{(1)} \cup X^{(2)},
+    \qquad
+    \cF_r := \bigl\{A \cup \{x_0\} : A \in \cF^{(1)} \cup \cF^{(2)}\bigr\}.
+  \]
+  Cada conjunto tem tamanho $r$ e $|\cF_r| = 2^{r-2} + 2^{r-2} = 2^{r-1}$. No 1º lance, Maker toma $x_0$. A resposta $y$ de Breaker toca no máximo uma das cópias disjuntas; Maker então ignora a cópia tocada e joga como primeiro jogador na cópia intacta $\cH_{r-1}^{(j)}$, completando algum $A \in \cF^{(j)}$ pela hipótese de indução e vencendo com $A \cup \{x_0\}$.
+\end{proof}
+
+\begin{thmbox}{Teorema 2.4 --- \emph{Clique Game} $(K_n, K_r)$ [Unificando $(K_N, K_q)$ do Sem.\ 1]}
+  Para todo inteiro $n \ge 8$ e todo inteiro $r \ge 2\log_2 n$, Breaker possui estratégia vencedora no jogo Maker--Breaker $(1:1)$ de cliques $K_r$ sobre $E(K_n)$.
+\end{thmbox}
+
+\begin{proof}
+  A família $\cK_r$ das cópias de $K_r$ em $K_n$ tem $|\cK_r| = \binom{n}{r}$ conjuntos, cada um com $\binom{r}{2} = \frac{r(r-1)}{2}$ arestas. Usando o Lema~1.5 ($\binom{n}{r} \le (en/r)^r$, provado na Seção~1.6) e a hipótese $r \ge 2\log_2 n$ (donde $2^{-r/2} \le n^{-1}$ e $2^{-(r-1)/2} \le \frac{\sqrt{2}}{n}$):
+  \[
+    \sum_{A\in\cK_r} 2^{-|A|}
+    = \binom{n}{r} 2^{-\binom{r}{2}}
+    \le \left(\frac{en}{r}\cdot 2^{-(r-1)/2}\right)^{\!r}
+    \le \left(\frac{e\sqrt{2}}{r}\right)^{\!r}.
+  \]
+  Como $n \ge 8$, vale $r \ge 2\log_2 8 = 6$. Sendo $e\sqrt{2} < 3{,}85$, segue $\frac{e\sqrt{2}}{r} < 0{,}65$ e $(0{,}65)^6 < 0{,}08 < \frac{1}{2}$. Pelo Teorema~2.2, Breaker vence.
+\end{proof}
+
+\begin{thmbox}{Proposição 2.5 --- Vitória Trivial de Maker na Conectividade $(1:1)$ em $K_n$}
+  Para todo $n \ge 2$, Maker (jogando primeiro) vence o jogo de conectividade $(1:1)$ em $E(K_n)$ em exatamente $n-1$ lances.
+\end{thmbox}
+
+\begin{proof}
+  Maker adota a estratégia da floresta: em cada turno $i \in \{1, \dots, n-1\}$, reivindica qualquer aresta livre ligando duas componentes conexas distintas de seu subgrafo atual. Suponha, por absurdo, que no turno $i \le n-1$ não exista tal aresta livre. Como a floresta de Maker ainda tem $n - (i-1) \ge 2$ componentes conexas, escolha uma componente conexa $S$ ($\emptyset \neq S \subsetneq V(K_n)$). Todas as arestas entre $S$ e $V(K_n)\setminus S$ teriam sido reivindicadas por Breaker em seus $i-1$ lances anteriores. Contudo, a função côncava $s \mapsto s(n-s)$ sobre $s \in [1, n-1]$ atinge seu mínimo nos extremos $s=1$ e $s=n-1$, donde
+  \[
+    |\delta(S)| = |S|(n-|S|) \;\ge\; n - 1 \;>\; i - 1,
+  \]
+  uma contradição. Logo Maker completa uma árvore geradora no $(n-1)$-ésimo lance. \emph{(Observação: mesmo se Breaker abrir em $(1:1)$, para $n \ge 4$ o grafo $K_n$ contém $\lfloor n/2\rfloor \ge 2$ árvores geradoras aresta-disjuntas pelo Teorema de Nash-Williams/Tutte, e Maker vence pelo Teorema de Lehman.)}
+\end{proof}
+
+\subsection*{1.4. Dualidade entre Conectividade e Cortes (Slide 5)}
+
+\begin{thmbox}{Lema 3.2 --- Caracterização da Conectividade por Cortes}
+  Seja $G=(V,E)$ um grafo finito e seja $\cC(G) := \{\delta_G(S) : \emptyset \neq S \subsetneq V\}$ a família de todos os cortes não triviais de $G$, onde $\delta_G(S) := \{\{u,v\} \in E : u \in S,\; v \in V \setminus S\}$. Um subgrafo gerador $H=(V, E_H)$ de $G$ é conexo se, e somente se, $E_H \cap \delta_G(S) \neq \emptyset$ para todo $\delta_G(S) \in \cC(G)$.
+\end{thmbox}
+
+\begin{proof}
+  $(\Rightarrow)$ Se $H$ é conexo e $\emptyset \neq S \subsetneq V$, escolha $u \in S$ e $v \in V \setminus S$. Existe um caminho $u = v_0, v_1, \dots, v_\ell = v$ em $H$. Seja $j = \min\{t \ge 1 : v_t \notin S\}$; então $v_{j-1} \in S$ e $v_j \in V \setminus S$, logo $\{v_{j-1}, v_j\} \in E_H \cap \delta_G(S)$.
+
+  $(\Leftarrow)$ Por contraposição, se $H$ é desconexo, tome $S \subsetneq V$ como o conjunto de vértices de uma componente conexa de $H$. Então $\emptyset \neq S \subsetneq V$ e nenhuma aresta de $H$ liga $S$ a $V \setminus S$, logo $E_H \cap \delta_G(S) = \emptyset$.
+\end{proof}
+
+\begin{defbox}{Tradução Formal de Papéis no Jogo Dual de Cortes ($\cC$)}
+  Pelo Lema~3.2, vencer o jogo de conectividade $(1:b)$ em $E(G)$ (com Maker começando) equivale exatamente a atuar como bloqueador no jogo auxiliar $(b:1)$ sobre o hipergrafo $(E(G), \cC(G))$:
+  \begin{itemize}
+    \item \textbf{Maker original ($1$/turno, começa)} $\longleftrightarrow$ \textbf{Cut-Breaker} (bloqueia $\cC(G)$, $b_{\mathrm{aux}} = 1$, \textbf{joga primeiro});
+    \item \textbf{Breaker original ($b$/turno)} $\longleftrightarrow$ \textbf{Cut-Maker} (tenta preencher um corte $\delta_G(S)$, $a_{\mathrm{aux}} = b$).
+  \end{itemize}
+\end{defbox}
+
+% ============================================================================
+% BLOCO 1 (PARTE B) — ARTHUR (FRAMES 6 A 10)
+% ============================================================================
+\newpage
+\blockheader{BLOCO 1 (PARTE B) \textemdash{} FRAMES 6 A 10}{Arthur Batzakas: Prova Formal de Beck (1982), Cortes em $K_n$ e Gargalo $s=1$}{Minutagem: 14:00--29:00 (15 min) \;\textbar\; Checkpoint Slide 9: 24:00 \;\textbar\; Passagem ao Lucas (Slide 10): 29:00}{Demonstração integral do Critério Enviesado de Beck (1982) via escolha gulosa sequencial e soma telescópica (mais equivalência por convexidade), demonstração em duas faixas do Teorema~3.4 sobre os cortes de $K_n$ e formalização do gargalo em $s=1$.}
+
+\subsection*{1.5. Critério Enviesado de Beck (1982): Demonstração Completa (Slides 6--8)}
+
+\begin{thmbox}{Teorema 3.1 --- Critério Enviesado de Beck (1982)}
+  Seja $(X,\cF)$ um hipergrafo finito e $a, b \in \Zpos$. No jogo Maker--Breaker enviesado $(a:b)$ sobre $(X,\cF)$:
+  \begin{enumerate}
+    \item Se Maker começa e $\displaystyle\sum_{A\in\cF} (1+b)^{-|A|/a} < \frac{1}{1+b}$, então Breaker possui estratégia vencedora explícita.
+    \item Se Breaker começa e $\displaystyle\sum_{A\in\cF} (1+b)^{-|A|/a} < 1$, então Breaker possui estratégia vencedora explícita.
+  \end{enumerate}
+\end{thmbox}
+
+\begin{proof}
+  Defina $\lambda := (1+b)^{1/a} > 1$, de modo que $\lambda^a = 1+b$ e $\lambda^a - 1 = b$. Para qualquer estado $(M,B)$ ($M \cap B = \emptyset$) e qualquer elemento livre $z \in X \setminus (M \cup B)$, defina o potencial ponderado e o peso local:
+  \[
+    \Phi(M,B) := \sum_{\substack{A\in\cF \\ A\cap B=\emptyset}} \lambda^{-|A\setminus M|}
+    = \sum_{\substack{A\in\cF \\ A\cap B=\emptyset}} (1+b)^{-|A\setminus M|/a},
+    \qquad
+    w_{M,B}(z) := \sum_{\substack{A\in\cF,\; z\in A \\ A\cap B=\emptyset}} \lambda^{-|A\setminus M|}.
+  \]
+
+  \textbf{Estratégia gulosa sequencial de Breaker (Slide 7):} partindo de $B^{(0)} := B$, Breaker escolhe sequencialmente $b$ elementos livres $y_1, \dots, y_b$, um de cada vez, definindo $B^{(j)} := B^{(j-1)} \cup \{y_j\}$ com
+  \[
+    y_j \in \argmax_{z \in X \setminus (M \cup B^{(j-1)})} w_{M, B^{(j-1)}}(z) \qquad (j = 1, \dots, b).
+  \]
+  (Se o tabuleiro se esgotar durante o turno de Breaker, $\Phi$ apenas decresce e a partida acaba imediatamente.)
+
+  \textbf{Etapa 1 --- Cota inferior para a queda $\Delta_B$ no turno de Breaker:}
+  Ao reivindicar $y_j$, todos os conjuntos ainda ativos em $(M, B^{(j-1)})$ contendo $y_j$ são zerados, logo $\Phi(M, B^{(j-1)}) - \Phi(M, B^{(j)}) = w_{M, B^{(j-1)}}(y_j)$. Somando de $j=1$ até $b$:
+  \[
+    \Delta_B \;:=\; \Phi(M,B) - \Phi(M, B^{(b)}) \;=\; \sum_{j=1}^{b} w_{M, B^{(j-1)}}(y_j).
+  \]
+  Ponha $B' := B^{(b)}$ e defina a barreira pós-turno $W^* := \max_{v \in X \setminus (M \cup B')} w_{M, B'}(v)$ (tomando $W^* = 0$ se não houver elementos livres). Para todo $j \in \{1,\dots,b\}$ e todo $v \in X \setminus (M \cup B')$, como $B^{(j-1)} \subseteq B'$, o elemento $v$ já estava livre antes do sublance $y_j$ e os conjuntos ativos em $(M,B')$ formam um subconjunto dos conjuntos ativos em $(M, B^{(j-1)})$. Logo:
+  \[
+    w_{M, B^{(j-1)}}(y_j) \;\ge\; w_{M, B^{(j-1)}}(v) \;\ge\; w_{M, B'}(v) \qquad \forall v \in X \setminus (M \cup B').
+  \]
+  Tomando o máximo em $v$ e somando nos $b$ sublances, concluímos:
+  \begin{equation}
+    \Delta_B \;=\; \sum_{j=1}^{b} w_{M, B^{(j-1)}}(y_j) \;\ge\; b\,W^*. \label{eq:beck-deltaB}
+  \end{equation}
+
+  \textbf{Etapa 2 --- Cota superior para o acréscimo $\Delta_M$ no turno seguinte de Maker (Slide 8):}
+  Na resposta a partir de $(M, B')$, Maker reivindica $a' \le a$ elementos livres distintos $x_1, \dots, x_{a'} \in X \setminus (M \cup B')$. Defina $M^{(0)} := M$ e $M^{(k)} := M^{(k-1)} \cup \{x_k\}$ ($k=1,\dots,a'$). No $k$-ésimo sublance $x_k$:
+  \begin{itemize}
+    \item Todo conjunto ativo $A$ ($A \cap B' = \emptyset$) contendo $x_k$ tem seu peso multiplicado por $\lambda$, sofrendo um acréscimo exato de $(\lambda - 1)\lambda^{-|A \setminus M^{(k-1)}|}$.
+    \item Como $M^{(k-1)} = M \cup \{x_1, \dots, x_{k-1}\}$ adiciona no máximo $k-1$ elementos além de $M$, vale $|A \setminus M^{(k-1)}| \ge |A \setminus M| - (k-1)$, e portanto $\lambda^{-|A \setminus M^{(k-1)}|} \le \lambda^{k-1}\lambda^{-|A \setminus M|}$.
+  \end{itemize}
+  Somando sobre os conjuntos ativos contendo $x_k$:
+  \[
+    \Delta_M^{(k)} \;:=\; \Phi(M^{(k)}, B') - \Phi(M^{(k-1)}, B')
+    \;\le\; (\lambda - 1)\lambda^{k-1} \sum_{\substack{A\in\cF,\; x_k\in A \\ A\cap B'=\emptyset}} \lambda^{-|A\setminus M|}
+    \;=\; (\lambda - 1)\lambda^{k-1}\,w_{M,B'}(x_k)
+    \;\le\; (\lambda - 1)\lambda^{k-1}\,W^*.
+  \]
+  Somando de $k=1$ até $a'$ (soma telescópica) e lembrando que $a' \le a$ e $\lambda^a = 1 + b$:
+  \begin{equation}
+    \Delta_M \;:=\; \sum_{k=1}^{a'} \Delta_M^{(k)}
+    \;\le\; W^* \sum_{k=1}^{a'} (\lambda - 1)\lambda^{k-1}
+    \;=\; (\lambda^{a'} - 1)W^*
+    \;\le\; (\lambda^a - 1)W^*
+    \;=\; b\,W^*. \label{eq:beck-deltaM}
+  \end{equation}
+  Combinando \eqref{eq:beck-deltaB} e \eqref{eq:beck-deltaM}, temos $\Delta_M \le b\,W^* \le \Delta_B$, donde
+  \[
+    \Phi(M^{(a')}, B') \;=\; \Phi(M,B) - \Delta_B + \Delta_M \;\le\; \Phi(M,B).
+  \]
+
+  \textbf{Etapa 3 --- Fechamento pelos dois casos de abertura e contradição final:}
+  \begin{itemize}
+    \item \emph{Caso 2 (Breaker começa, $\Phi_0 < 1$):} agrupando a partida em rodadas (Breaker seguido de Maker), $\Phi(M,B) \le \Phi_0 < 1$ ao longo de toda a partida.
+    \item \emph{Caso 1 (Maker começa, $\Phi_0 < \frac{1}{1+b}$):} no 1º turno de Maker ($M_1$ com $|M_1| \le a$), cada conjunto tem $|A \setminus M_1| \ge |A| - a$, logo seu peso cresce por no máximo $\lambda^a = 1+b$. Assim:
+      \[
+        \Phi(M_1, \emptyset) \;\le\; (1+b)\Phi_0 \;<\; (1+b)\cdot\frac{1}{1+b} \;=\; 1.
+      \]
+      Daí em diante, agrupando em rodadas (Breaker seguido de Maker), preserva-se $\Phi(M,B) < 1$.
+  \end{itemize}
+  Se Maker completasse algum $A^* \in \cF$, teríamos $\Phi(M,B) \ge \lambda^{-0} = 1$, contradição. Logo Breaker vence.
+\end{proof}
+
+\begin{notebox}{Demonstração Alternativa da Etapa 2 via Convexidade (Suporte à Q2 --- Arthur)}
+  Seja $X_M = \{x_1, \dots, x_{a'}\}$ o turno de Maker e, para cada conjunto ativo $A$ ($A \cap B' = \emptyset$), ponha $t_A := |A \cap X_M| \in \{0, 1, \dots, a\}$. A função $f(t) := (1+b)^{t/a} - 1$ é convexa em $[0,a]$ com $f(0) = 0$ e $f(a) = b$; logo seu gráfico permanece abaixo da secante linear: $(1+b)^{t/a} - 1 \le \frac{b}{a}\,t$. Somando sobre todos os conjuntos ativos e trocando a ordem dos somatórios:
+  \[
+    \Delta_M \;=\; \sum_{\substack{A\in\cF \\ A\cap B'=\emptyset}} \lambda^{-|A\setminus M|}\bigl((1+b)^{t_A/a} - 1\bigr)
+    \;\le\; \frac{b}{a} \sum_{\substack{A\in\cF \\ A\cap B'=\emptyset}} \lambda^{-|A\setminus M|} \sum_{k=1}^{a'} \mathbf{1}_{x_k \in A}
+    \;=\; \frac{b}{a} \sum_{k=1}^{a'} w_{M,B'}(x_k)
+    \;\le\; \frac{a'}{a}\,b\,W^*
+    \;\le\; b\,W^* \;\le\; \Delta_B.
+  \]
+\end{notebox}
+
+Aplicando o Caso~2 do Teorema~3.1 ao jogo dual de cortes $\cC(G)$ com $a_{\mathrm{aux}} = b$ e $b_{\mathrm{aux}} = 1$ (base $1 + b_{\mathrm{aux}} = 2$, Cut-Breaker começando), obtemos imediatamente:
+
+\begin{thmbox}{Corolário 3.3 --- Critério de Cortes para Vitória de Maker}
+  Em qualquer grafo finito $G$, se o viés $b \in \Zpos$ satisfaz $\displaystyle\sum_{A\in\cC(G)} 2^{-|A|/b} < 1$, então Maker (jogando primeiro) possui estratégia vencedora no jogo de conectividade $(1:b)$ em $E(G)$.
+\end{thmbox}
+
+\subsection*{1.6. Aplicação aos Cortes de $K_n$ e Diagnóstico do Gargalo (Slides 9--10)}
+
+\begin{defbox}{Lema 1.5 --- Cota Binomial Clássica}
+  Para quaisquer inteiros $1 \le k \le n$, vale $\displaystyle\binom{n}{k} \le \left(\frac{en}{k}\right)^{\!k}$.
+\end{defbox}
+
+\begin{proof}
+  Da série de Taylor da exponencial, $e^k = \sum_{j=0}^{\infty} \frac{k^j}{j!} > \frac{k^k}{k!}$, de onde $k! > (k/e)^k$. Logo $\binom{n}{k} = \frac{n(n-1)\cdots(n-k+1)}{k!} \le \frac{n^k}{k!} < \frac{n^k}{(k/e)^k} = \left(\frac{en}{k}\right)^k$.
+\end{proof}
+
+\begin{thmbox}{Teorema 3.4 --- Vitória de Maker na Conectividade em $K_n$ (Beck, 1982)}
+  Fixado qualquer $\epsilon \in (0,1)$, para $n$ suficientemente grande e todo parâmetro real $B$ satisfazendo
+  \[
+    0 \;<\; B \;\le\; (1-\epsilon)\frac{n}{\log_2 n} \;=\; (1-\epsilon)\ln 2 \cdot \frac{n}{\ln n},
+  \]
+  a família de cortes não triviais $\cC := \cC(K_n)$ satisfaz $\displaystyle\Sigma_n := \sum_{A\in\cC} 2^{-|A|/B} \longrightarrow 0$ quando $n \to \infty$ (em particular, $\Sigma_n < 1$). Consequentemente, para todo inteiro $b \le (1-\epsilon)\ln 2 \cdot \frac{n}{\ln n}$, Maker vence o jogo $(1:b)$ de conectividade em $E(K_n)$.
+\end{thmbox}
+
+\begin{proof}
+  Como $\delta(S) = \delta(V(K_n) \setminus S)$, todo corte não trivial $A \in \cC$ admite um representante $S \subsetneq V(K_n)$ com $1 \le |S| = s \le \lfloor n/2 \rfloor$. Para cada $s$, existem no máximo $\binom{n}{s}$ cortes distintos (com fator $2$ inofensivo se $n$ for par e $s = n/2$), cada qual de tamanho $|A| = s(n-s)$. Como $x \mapsto 2^{-x}$ é decrescente e pelo Lema~1.5:
+  \[
+    \Sigma_n \;=\; \sum_{A\in\cC} 2^{-|A|/B}
+    \;\le\; \sum_{s=1}^{\lfloor n/2\rfloor} \binom{n}{s} 2^{-s(n-s)/B}
+    \;\le\; \sum_{s=1}^{\lfloor n/2\rfloor} \left(\frac{en}{s}\, 2^{-(n-s)/B}\right)^{\!s}
+    \;=\; \Sigma_n^{(1)} + \Sigma_n^{(2)},
+  \]
+  particionando a soma em torno de $s = \frac{\epsilon}{2}n$:
+
+  \textbf{Faixa 1 --- Cortes pequenos ($1 \le s \le \frac{\epsilon}{2}n$):} temos $n - s \ge \left(1 - \frac{\epsilon}{2}\right)n$. Substituindo $B \le (1-\epsilon)\frac{n}{\log_2 n}$ e definindo $\eta := \frac{\epsilon}{2(1-\epsilon)} > 0$:
+  \[
+    \frac{n-s}{B} \;\ge\; \frac{(1-\epsilon/2)n}{(1-\epsilon)n/\log_2 n} \;=\; \frac{1-\epsilon/2}{1-\epsilon}\log_2 n \;=\; (1+\eta)\log_2 n.
+  \]
+  Portanto $2^{-(n-s)/B} \le 2^{-(1+\eta)\log_2 n} = n^{-(1+\eta)}$. Como $s \ge 1$, o termo entre parênteses satisfaz $\frac{en}{s}2^{-(n-s)/B} \le en\cdot n^{-(1+\eta)} = e\,n^{-\eta}$. Para $n$ suficientemente grande tal que $e\,n^{-\eta} \le \frac{1}{2}$, a série geométrica fornece:
+  \[
+    \Sigma_n^{(1)} \;\le\; \sum_{s=1}^{\infty} (e\,n^{-\eta})^s \;=\; \frac{e\,n^{-\eta}}{1 - e\,n^{-\eta}} \;\le\; 2e\,n^{-\eta} \;\longrightarrow\; 0.
+  \]
+
+  \textbf{Faixa 2 --- Cortes grandes ($\frac{\epsilon}{2}n < s \le \lfloor n/2\rfloor$):} aqui $\frac{en}{s} < \frac{2e}{\epsilon}$ (constante independente de $n$) e $n - s \ge \frac{n}{2}$, logo
+  \[
+    \frac{n-s}{B} \;\ge\; \frac{n/2}{(1-\epsilon)n/\log_2 n} \;=\; \frac{1}{2(1-\epsilon)}\log_2 n
+    \;\Longrightarrow\;
+    2^{-(n-s)/B} \;\le\; n^{-\frac{1}{2(1-\epsilon)}}.
+  \]
+  Assim $\frac{en}{s}2^{-(n-s)/B} \le \frac{2e}{\epsilon}\,n^{-\frac{1}{2(1-\epsilon)}} \to 0$. Para $n$ suficientemente grande tal que essa base seja $\le \frac{1}{2}$:
+  \[
+    \Sigma_n^{(2)} \;\le\; \sum_{s=\lfloor \epsilon n/2\rfloor + 1}^{\lfloor n/2\rfloor} \left(\frac{1}{2}\right)^{\!s}
+    \;\le\; n \cdot \left(\frac{1}{2}\right)^{\!\epsilon n/2} \;\longrightarrow\; 0.
+  \]
+  Logo $\Sigma_n \le \Sigma_n^{(1)} + \Sigma_n^{(2)} \to 0$ (em particular, $\Sigma_n < 1$ para $n$ grande). Tomando $B = b$ no Corolário~3.3, concluímos que Maker vence o jogo $(1:b)$ em $E(K_n)$.
+\end{proof}
+
+\begin{notebox}{Diagnóstico Formal do Gargalo em $s=1$ e Custo $\ln 2$ (Slide 10 / Suporte à Q3 --- Arthur)}
+  Na soma $\sum_{s=1}^{\lfloor n/2\rfloor} \binom{n}{s} 2^{-s(n-s)/b}$, cada parcela exige $b \lesssim \frac{(n-s)\ln 2}{\ln(n/s)}$ para decair:
+  \begin{itemize}
+    \item \textbf{Cortes balanceados ($s = \lfloor n/2\rfloor$):} $\binom{n}{\lfloor n/2\rfloor} \le 2^n$ cortes de tamanho $\approx n^2/4$ impõem $2^n \cdot 2^{-n^2/(4b)} < 1 \iff b \lesssim \frac{n}{4}$ (muito folgado).
+    \item \textbf{Cortes mínimos ($s=1$, isolamento de $1$ vértice):} $n$ cortes de tamanho $n-1$ impõem $n\cdot 2^{-(n-1)/b} < 1 \iff b < \frac{n-1}{\log_2 n} = \ln 2 \cdot \frac{n-1}{\ln n}$ ($\ln 2 \approx 0{,}693$).
+  \end{itemize}
+  Assim, o único gargalo da conta global são as $n$ estrelas individuais ($s=1$), e o fator $\ln 2$ provém diretamente da base fixa $1 + b_{\mathrm{aux}} = 2$ do potencial de Beck. Isso dispara a passagem de bastão ao Lucas (29:00): \emph{Breaker consegue de fato isolar um vértice localmente acima de $\frac{n}{\ln n}$?}
+\end{notebox}
+
+% ============================================================================
+% BLOCO 2 — LUCAS (FRAMES 11 A 13)
+% ============================================================================
+\newpage
+\blockheader{BLOCO 2 \textemdash{} FRAMES 11 A 13}{Lucas Borges: O \emph{Box Game} de Chv\'atal--Erd\H{o}s (1978) --- Enunciado e Prova Formal}{Minutagem: 29:00--36:30 (7,5 min) \;\textbar\; Limite p/ encurtar exemplo (Slide 13): 35:45 \;\textbar\; Passagem ao Otávio: 36:30}{Formalização da monotonicidade (\emph{padding}), da cota de números harmônicos $H_t$, do dicionário de inversão de papéis e da demonstração integral do Critério do \emph{Box Game} via estratégia equilibrada, invariante de diferença $\le 1$ e decaimento da média $\mu_m$.}
+
+\subsection*{2.1. Preliminares Formais: Monotonicidade e Números Harmônicos}
+
+\begin{defbox}{Proposição 1.2 --- Monotonicidade do Viés e dos Conjuntos Vencedores (\emph{Padding})}
+  Considere o jogo Maker--Breaker $(a:b)$ sobre $(X,\cF)$:
+  \begin{enumerate}
+    \item \textbf{Monotonicidade do viés:} se Maker vence $(a:b)$, vence $(a':b')$ para quaisquer $a' \ge a$ e $b' \le b$; equivalentemente, se Breaker vence $(a:b)$, vence $(a':b')$ para quaisquer $a' \le a$ e $b' \ge b$.
+    \item \textbf{Monotonicidade dos conjuntos vencedores:} se $\cF' = \{A'_i\}$ é obtida substituindo cada $A_i \in \cF$ por um superconjunto $A'_i \supseteq A_i$ (possivelmente acrescentando elementos fictícios ao tabuleiro), então toda estratégia vencedora de Maker em $\cF'$ induz uma estratégia vencedora de Maker em $\cF$.
+  \end{enumerate}
+\end{defbox}
+
+\begin{proof}
+  Para (1), dispondo de $b' \ge b$ lances contra $a' \le a$ lances de Maker, Breaker simula sua estratégia vencedora de $(a:b)$ tratando os $a - a'$ lances faltantes de Maker como lances fictícios arbitrários e usando seus $b' - b$ lances extras em elementos livres quaisquer (elementos extras jamais prejudicam Breaker). Para (2), Maker simula sua estratégia vencedora no tabuleiro expandido com $\cF'$: sempre que a estratégia indicar um elemento fictício, Maker joga em um elemento livre arbitrário do tabuleiro real. Ao completar algum $A'_i$ no jogo simulado, terá necessariamente ocupado todo o subconjunto real $A_i \subseteq A'_i$.
+\end{proof}
+
+\begin{defbox}{Lema 1.6 --- Crescimento dos Números Harmônicos}
+  Para todo inteiro $t \ge 1$, o $t$-ésimo número harmônico $H_t := \sum_{i=1}^{t} \frac{1}{i}$ satisfaz
+  \[
+    \ln(t+1) \;\le\; H_t \;\le\; 1 + \ln t.
+  \]
+  Em particular, $H_t = \ln t + \gamma + o(1)$, onde $\gamma \approx 0{,}5772$ é a constante de Euler--Mascheroni.
+\end{defbox}
+
+\begin{proof}
+  Como $f(x) = \frac{1}{x}$ é estritamente decrescente em $(0,\infty)$, comparando a soma de Riemann com a integral obtemos:
+  \[
+    \ln(t+1) \;=\; \int_{1}^{t+1} \frac{dx}{x}
+    \;\le\; \sum_{i=1}^{t} \frac{1}{i}
+    \;\le\; 1 + \int_{1}^{t} \frac{dx}{x}
+    \;=\; 1 + \ln t. \qedhere
+  \]
+\end{proof}
+
+\subsection*{2.2. Critério do \emph{Box Game}: Enunciado, Papéis e Prova Completa (Slides 11--13)}
+
+No \emph{Box Game} $(b:1)$, o tabuleiro é uma união disjunta $X = \bigsqcup_{i=1}^{k} A_i$ de $k \ge 2$ conjuntos dois a dois disjuntos (as \emph{caixas}). \textbf{BoxMaker} reivindica $b$ elementos por turno e vence se completar integralmente ao menos uma caixa $A_i$; \textbf{BoxBreaker} reivindica $1$ elemento por turno, destruindo (inutilizando) definitivamente a caixa tocada.
+
+\begin{notebox}{Dicionário de Inversão de Papéis (Slide 11)}
+  Na redução da conectividade $(1:b)$ ao isolamento de vértice via \emph{Box Game}:
+  \begin{itemize}
+    \item \textbf{Breaker da conectividade ($b$/turno)} $\longleftrightarrow$ \textbf{BoxMaker} (tenta ocupar todas as arestas incidentes a um vértice candidato para isolá-lo).
+    \item \textbf{Maker da conectividade ($1$/turno, abre)} $\longleftrightarrow$ \textbf{BoxBreaker} (uma única aresta ligada ao vértice salva a caixa correspondente).
+  \end{itemize}
+  Embora Chv\'atal e Erd\H{o}s (1978) tenham adotado Breaker como primeiro jogador na conectividade, o teorema abaixo já cobre o pior caso em que \textbf{BoxBreaker começa}.
+\end{notebox}
+
+\begin{breakbox}{Teorema 5.1 --- Critério do \emph{Box Game} (Chv\'atal--Erd\H{o}s, 1978)}
+  Considere o \emph{Box Game} $(b:1)$ sobre $k \ge 2$ caixas disjuntas $A_1, \dots, A_k$ de tamanhos $|A_i| \le s$ (para todo $i \in \{1,\dots,k\}$) e $b \in \Zpos$. Se
+  \[
+    s \;\le\; (b-1)H_{k-1} + 1 \qquad \text{(em particular, se $b \ge 2$ e $s \le (b-1)H_{k-1}$)},
+  \]
+  então \textbf{BoxMaker} possui estratégia vencedora, quer comece jogando quer jogue em segundo.
+\end{breakbox}
+
+\begin{proof}
+  \textbf{Caso degenerado ($b = 1$):} a hipótese fornece $s \le (1-1)H_{k-1} + 1 = 1$. Mesmo se BoxBreaker começar destruindo $1$ caixa, restam ao menos $k-1 \ge 1$ caixas de tamanho $\le 1$, e BoxMaker completa uma delas imediatamente. Assumamos portanto $b \ge 2$.
+
+  \textbf{Redução por monotonicidade e pior caso (Slide 12):} pela Proposição~1.2 (item~2, \emph{padding}), acrescentamos elementos fictícios às caixas menores até que todas as $k$ caixas tenham tamanho exato $s$. Além disso, o pior caso para BoxMaker ocorre quando BoxBreaker realiza o lance inicial (se BoxMaker vencer nesse caso, vence também começando, bastando fazer um 1º lance arbitrário). Suponha então que BoxBreaker comece eliminando $1$ caixa: restam $k-1$ caixas ativas, todas com exatamente $s$ elementos livres.
+
+  Para qualquer instante imediatamente antes de um turno de BoxMaker em que restam $m \ge 1$ caixas ativas com quantidades de elementos livres $x_1, \dots, x_m$, defina a soma e a média:
+  \[
+    S_m := \sum_{i=1}^{m} x_i,
+    \qquad
+    \mu_m := \frac{S_m}{m}.
+  \]
+
+  \textbf{Estratégia equilibrada de BoxMaker e Invariante de Equilíbrio:} em cada um de seus $b$ sublances, BoxMaker reivindica $1$ elemento de uma caixa ativa que possua o \emph{maior} número atual de elementos livres (desempatando arbitrariamente). Afirmamos que, antes de cada turno de BoxMaker (enquanto ele ainda não venceu), vale o \textbf{Invariante de Equilíbrio}:
+  \[
+    \max_{1 \le i \le m} x_i - \min_{1 \le i \le m} x_i \;\le\; 1.
+  \]
+  \emph{Verificação indutiva:} vale inicialmente para $m = k-1$ (todas as caixas têm tamanho $s$). Se vale antes de um sublance, então ou todos os $x_i$ são iguais a um inteiro $c$ (e decrementar um deles gera valores em $\{c-1, c\}$, amplitude $1$), ou os valores pertencem a $\{c, c+1\}$ (e decrementar um máximo $c+1$ transforma-o em $c$, mantendo valores em $\{c, c+1\}$, amplitude $\le 1$). Por indução nos $b$ sublances, a amplitude permanece $\le 1$; e a deleção de qualquer caixa por BoxBreaker nunca aumenta $\max - \min$.
+
+  \textbf{Recorrência da média $\mu_m$ e origem de $(b-1)$ (Slide 13):} considere um turno de BoxMaker com $m \ge 2$ caixas ativas (soma $S_m = m\mu_m$). Supondo que nenhuma caixa tenha sido esvaziada durante os $b$ sublances equilibrados, a nova soma é $S'_m := S_m - b$. Pelo algoritmo da divisão por $m$:
+  \[
+    S'_m \;=\; qm + r, \qquad q \in \Zpos,\quad 0 \le r \le m-1.
+  \]
+  Pelo Invariante de Equilíbrio, existem exatamente $r$ caixas de tamanho $q+1$ e $m-r \ge 1$ caixas de tamanho $q$. (Note que $q \ge 1$: se $q \le 0$, ao menos uma das $m-r \ge 1$ caixas de tamanho $q$ já teria atingido $0$ e BoxMaker já teria vencido.)
+
+  Na resposta, BoxBreaker elimina uma caixa ativa qualquer — cujo tamanho é no mínimo $q$ (o pior caso adversarial ocorre quando ele elimina uma caixa de tamanho $q$, deixando todo o resto $r$ distribuído nas $m-1$ sobreviventes). Assim, a soma $S_{m-1}$ das $m-1$ caixas restantes satisfaz:
+  \[
+    S_{m-1} \;\le\; S'_m - q \;=\; (qm + r) - q \;=\; q(m-1) + r
+    \;\Longrightarrow\;
+    \mu_{m-1} \;=\; \frac{S_{m-1}}{m-1} \;\le\; q + \frac{r}{m-1}.
+  \]
+  Por outro lado, como $S_m = S'_m + b = qm + r + b$, temos $\mu_m = q + \frac{r+b}{m}$. Subtraindo $\mu_m$ de $\mu_{m-1}$ e usando $r \le m-1$:
+  \begin{align}
+    \mu_{m-1} - \mu_m
+    &\;\le\; \frac{r}{m-1} - \frac{r+b}{m}
+     \;=\; \frac{rm - (r+b)(m-1)}{m(m-1)} \nonumber \\
+    &\;=\; \frac{r - b(m-1)}{m(m-1)}
+     \;\le\; \frac{(m-1) - b(m-1)}{m(m-1)}
+     \;=\; -\frac{b-1}{m}. \label{eq:box-recorrencia}
+  \end{align}
+
+  \textbf{Fechamento telescópico:} se BoxMaker ainda não venceu antes de restar $m=1$ caixa, somando \eqref{eq:box-recorrencia} de $m = k-1$ até $m = 2$ (com $\mu_{k-1} = s$):
+  \[
+    \mu_1 \;\le\; \mu_{k-1} - (b-1)\sum_{m=2}^{k-1} \frac{1}{m}
+    \;=\; s - (b-1)(H_{k-1} - 1).
+  \]
+  Usando a hipótese $s \le (b-1)H_{k-1} + 1$:
+  \[
+    \mu_1 \;\le\; \bigl[(b-1)H_{k-1} + 1\bigr] - (b-1)(H_{k-1} - 1) \;=\; (b-1) + 1 \;=\; b.
+  \]
+  No turno seguinte, BoxMaker dispõe de $b$ lances e esvazia completamente essa última caixa (que tem $\mu_1 \le b$ elementos livres), vencendo o jogo.
+\end{proof}
+
+\begin{notebox}{Heurística Contínua vs.\ Prova Discreta e Exemplo Concreto (Suporte à Q4 --- Lucas)}
+  \begin{itemize}
+    \item \textbf{Heurística contínua vs.\ custo $(b-1)$:} se os $b$ lances fossem fracionáveis continuamente, cada caixa avançaria $b/m$ por rodada, acumulando $bH_{k-1} \approx b\ln k$. No jogo discreto, a cota do resto $r \le m-1$ em \eqref{eq:box-recorrencia} subtrai no máximo $\frac{1}{m}$ da queda $\frac{b}{m}$ por rodada, produzindo o fator exato $(b-1)$.
+    \item \textbf{Exemplo ($k=4, s=5, b=4$, BoxBreaker começa):} $(b-1)H_3 = 3(1 + \frac{1}{2} + \frac{1}{3}) = 5{,}5 \ge 5$.
+      BB abre: $(5,5,5,5) \to (5,5,5)$;
+      BM marca $(2,1,1) \to (3,4,4)$ e BB elimina a de $3 \to (4,4)$;
+      BM marca $(2,2) \to (2,2)$ e BB elimina uma $\to (2)$;
+      BM marca os $2 \le 4$ restantes $\to (0)$ e vence!
+  \end{itemize}
+\end{notebox}
+
+% ============================================================================
+% BLOCO 3 — OTAVIO (FRAMES 14 A 18)
+% ============================================================================
+\newpage
+\blockheader{BLOCO 3 \textemdash{} FRAMES 14 A 17 (+ Q\&A NO FRAME 18)}{Otávio Cartaxo: Isolamento em $K_n$, Síntese, Gebauer--Szab\'o (2009) e Ponte para 18/12}{Minutagem: 36:30--43:00 (6,5 min) + 7 min Q\&A (Trio) \;\textbar\; Slide Comprimível: Frame 17}{Demonstração formal do Teorema~5.2 (isolamento em dois estágios em $K_n$), fechamento da transição de fase $b_{\cT}(n) = \Theta(n/\ln n)$, nota rigorosa sobre Gebauer--Szab\'o (2009), empacotamento dos dois motores determinísticos para $G(n,p)$ (18/12) e mapa de defesa Q1--Q6.}
+
+\subsection*{3.1. Isolamento de Vértice em Dois Estágios em $K_n$ (Slides 14--15)}
+
+\begin{breakbox}{Teorema 5.2 --- Vitória de Breaker na Conectividade em $K_n$ (Chv\'atal--Erd\H{o}s, 1978)}
+  Fixado qualquer $\epsilon > 0$, para $n$ suficientemente grande e todo inteiro $b \ge (1+\epsilon)\frac{n}{\ln n}$, Breaker possui estratégia vencedora no jogo $(1:b)$ de conectividade em $E(K_n)$, isolando um vértice no subgrafo de Maker.
+\end{breakbox}
+
+\begin{proof}
+  Pela monotonicidade do viés (Proposição~1.2, item~1), basta provar o teorema para $b = \left\lceil (1+\epsilon)\frac{n}{\ln n} \right\rceil$, com $n$ suficientemente grande para que $b \le n/6$ e $k := \left\lfloor \frac{b-1}{2} \right\rfloor \ge 2$. Dividimos a estratégia de Breaker em dois estágios.
+
+  \textbf{Estágio I --- Construção de um clique de Breaker livre de Maker (Slide 14):}
+  Antes de seu $i$-ésimo turno neste estágio ($i \ge 1$), Breaker mantém um conjunto $C_i \subseteq V(K_n)$ (iniciando com $C_1 = \emptyset$) satisfazendo dois invariantes simultâneos:
+  \begin{enumerate}
+    \item[(i)] Todo vértice $v \in C_i$ é isolado no subgrafo atual de Maker ($d_M(v) = 0$);
+    \item[(ii)] Todas as arestas de $K_n$ com ambos os extremos em $C_i$ já foram reivindicadas por Breaker ($E(K_n[C_i]) \subseteq B$).
+  \end{enumerate}
+  Enquanto $|C_i| < k$, Breaker executa o seguinte passo no seu $i$-ésimo turno ($i \le k$):
+  \begin{itemize}
+    \item \emph{Disponibilidade de dois vértices livres:} mesmo que Maker tenha aberto a partida, até antes do $i$-ésimo turno de Breaker Maker realizou no máximo $i \le k$ lances, tocando no máximo $2i \le 2k$ vértices. Logo, o número de vértices isolados em Maker fora de $C_i$ é ao menos
+      \[
+        n - |C_i| - 2k \;>\; n - 3k \;\ge\; n - \frac{3}{2}b \;\ge\; n - \frac{n}{4} \;=\; \frac{3}{4}n \;\ge\; 2.
+      \]
+      Breaker escolhe dois vértices distintos $u_i, v_i \in V(K_n) \setminus C_i$ isolados em Maker e põe $S_i := \{u_i, v_i\}$.
+    \item \emph{Fechamento de todas as arestas internas:} o número de arestas em $S_i$ e entre $S_i$ e $C_i$ é exatamente
+      \[
+        2|C_i| + 1 \;\le\; 2(k-1) + 1 \;=\; 2k - 1 \;\le\; (b-1) - 1 \;=\; b - 2 \;<\; b.
+      \]
+      Breaker reivindica todas essas arestas livres (completando seus $b$ lances arbitrariamente). Assim $C_i \cup S_i$ satisfaz (i) e (ii).
+    \item \emph{Resposta de Maker e avanço garantido:} na jogada seguinte, Maker reivindica uma aresta livre $e_i = \{x_i, y_i\}$. Como \textbf{todas} as arestas internas de $C_i \cup S_i$ já pertencem a Breaker, $e_i$ não pode ter ambos os extremos em $C_i \cup S_i$; portanto $|(C_i \cup S_i) \cap \{x_i, y_i\}| \le 1$. Definindo $C_{i+1} := (C_i \cup S_i) \setminus \{x_i, y_i\}$, os invariantes (i) e (ii) são preservados e
+      \[
+        |C_{i+1}| \;\ge\; |C_i| + 2 - 1 \;=\; |C_i| + 1.
+      \]
+  \end{itemize}
+  Logo, em no máximo $k$ rodadas, Breaker obtém um conjunto $I \subseteq C_t$ de cardinalidade exata $|I| = k = \left\lfloor \frac{b-1}{2}\right\rfloor$ (se no último passo $|C_t| = k+1$, basta descartar um vértice arbitrário) satisfazendo (i) e (ii).
+
+  \textbf{Estágio II --- Redução ao \emph{Box Game} e fechamento harmônico (Slide 15):}
+  Para cada $v \in I$, defina a caixa
+  \[
+    A_v \;:=\; \bigl\{e \in E(K_n) \text{ livre} : e \text{ liga } v \text{ a } V(K_n) \setminus I\bigr\}.
+  \]
+  Como nenhuma aresta de $A_v$ tem ambos os extremos em $I$, as $k$ caixas $\{A_v : v \in I\}$ são \textbf{duas a duas aresta-disjuntas} ($A_u \cap A_v = \emptyset$ para $u \neq v$), e cada uma tem tamanho $|A_v| \le |V(K_n) \setminus I| = n - k < n$.
+
+  Como $k = \left\lfloor \frac{b-1}{2} \right\rfloor = \Theta\!\left(\frac{n}{\ln n}\right)$, pelo Lema~1.6 temos:
+  \[
+    H_{k-1} \;\ge\; \ln k \;=\; \ln n - \ln\ln n + O(1) \;=\; (1 - o(1))\ln n.
+  \]
+  Multiplicando por $b - 1 \ge (1+\epsilon)\frac{n}{\ln n} - 1$:
+  \[
+    (b - 1)H_{k-1} \;\ge\; \left((1+\epsilon)\frac{n}{\ln n} - 1\right)(1 - o(1))\ln n
+    \;=\; (1 + \epsilon - o(1))n \;>\; n \;>\; |A_v|
+  \]
+  para todo $n$ suficientemente grande. Pelo \textbf{Teorema~5.1} (provado no Bloco~2, válido mesmo com Maker $=$ BoxBreaker jogando primeiro), Breaker ocupa integralmente alguma caixa $A_{v^*}$ antes que Maker marque qualquer aresta em $A_{v^*}$. Como todas as arestas internas de $I$ já pertenciam a Breaker desde o Estágio~I, resulta $d_M(v^*) = 0$: o vértice $v^*$ fica completamente isolado no grafo de Maker, que é portanto desconexo.
+\end{proof}
+
+\begin{notebox}{Por que Ocupar Todas as Arestas Internas $E(K_n[I])$ é Indispensável? (Suporte à Q5 --- Otávio)}
+  Sem $E(K_n[I]) \subseteq B$, a prova quebra nos dois estágios: (1) no Estágio~I, se existisse aresta livre $\{u,v\}$ dentro de $C_i \cup S_i$, Maker poderia jogá-la e contaminar $2$ vértices de uma vez, estagnando $|C_{i+1}| = |C_i|+2-2 = |C_i|$; (2) no Estágio~II, uma aresta livre $\{u,v\}$ pertenceria simultaneamente às estrelas de $u$ e $v$, violando a disjunção das caixas $A_u \cap A_v = \emptyset$ (ou permitindo que Maker ligasse $u$ depois de Breaker preencher $A_u$).
+\end{notebox}
+
+\subsection*{3.2. Síntese da Parte 1, Gebauer--Szab\'o (2009) e Ponte para 18/12 (Slides 16--17)}
+
+Reunindo o Teorema~3.4 (Bloco~1) e o Teorema~5.2 (Bloco~3), resolvemos formalmente o Enigma da Conectividade em $K_n$ lançado no Slide~2:
+
+\begin{thmbox}{Corolário --- Transição de Fase Determinística em $K_n$ (Beck, 1982 + Chv\'atal--Erd\H{o}s, 1978)}
+  Para qualquer $\epsilon \in (0,1)$ e todo $n$ suficientemente grande, o viés crítico $b_{\cT}(n)$ do jogo de conectividade $(1:b)$ em $E(K_n)$ satisfaz:
+  \[
+    (1-\epsilon)\ln 2 \cdot \frac{n}{\ln n} \;\le\; b_{\cT}(n) \;\le\; (1+\epsilon)\frac{n}{\ln n},
+    \qquad\text{logo}\qquad
+    b_{\cT}(n) \;=\; \Theta\!\left(\frac{n}{\ln n}\right).
+  \]
+\end{thmbox}
+
+\begin{notebox}{Constante Assintótica Exata: Gebauer--Szab\'o (2009) (Slide 16 / Suporte à Q6 --- Otávio + Arthur)}
+  Durante quase três décadas ficou em aberto onde exatamente o limiar caía na janela $[\ln 2, 1]\cdot\frac{n}{\ln n} \approx [0{,}693, 1]\cdot\frac{n}{\ln n}$. Em 2009, \textbf{Gebauer e Szab\'o} provaram que
+  \[
+    b_{\cT}(n) \;=\; (1 + o(1))\frac{n}{\ln n},
+  \]
+  confirmando até a constante exata $1$ prevista pela heurística do jogador aleatório e pela barreira local do \emph{Box Game}. A ideia-chave é abandonar a dualidade global de todos os $2^{n-1}-1$ cortes (que forçava a base $2$ e perdia o fator $\ln 2$) e construir diretamente a árvore geradora em duas fases: primeiro mantendo um potencial local sobre o perigo (grau em Breaker) de vértices individuais para garantir grau mínimo alto em Maker, e depois conectando as poucas componentes restantes.
+\end{notebox}
+
+\begin{defbox}{Ponte Formal para a Parte 2 (18/12/2026): Os Dois Motores Determinísticos}
+  Os dois resultados abaixo, demonstrados integralmente na Parte~1, serão acoplados às desigualdades de Chernoff na Parte~2 (Stojakovi\'c--Szab\'o, 2005) para transferir a transição de fase de $K_n$ para o grafo aleatório $G(n,p)$:
+  \begin{enumerate}
+    \item \textbf{Motor Global (Teoremas~3.1 e~3.4 --- Bloco~1):} para $B := (1-\epsilon)\ln 2 \cdot \frac{n}{\ln n}$, vale $\sum_{A\in\cC} 2^{-|A|/B} < 1$ e $\min_{A\in\cC}|A| = n-1$ (alimentará os Teoremas~5 e~9 via cauda inferior de Chernoff).
+    \item \textbf{Motor Local (Teorema~5.1 --- Bloco~2):} em $k \ge 2$ caixas disjuntas de tamanho $\le s$, vale vitória de BoxMaker sempre que $s \le (b-1)H_{k-1}$ mesmo com BoxBreaker começando (alimentará o Teorema~8 via cauda superior de Chernoff $\Delta(G(n,p)) \le 4pn$).
+  \end{enumerate}
+\end{defbox}
+
+% ============================================================================
+% MAPA DE DEFESA PARA O Q&A (SLIDE 18)
+% ============================================================================
+\section*{Mapa de Responsabilidades no Debate Final (Slide 18 --- 43:00 a 50:00)}
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{L{1.1cm} L{2.45cm} Y}
+  \toprule
+  \textbf{Questão} & \textbf{Responsável} & \textbf{Núcleo da Resposta Formalizada neste Documento} \\
+  \midrule
+  \textbf{Q1} & Arthur & Por que o pareamento em Erd\H{o}s--Selfridge é $(b_i, m_{i+1})$ e não $(m_i, b_i)$ (Seção~1.2 e contraexemplo $\cF=\{\{z\}\}$). \\
+  \textbf{Q2} & Arthur & Equivalência entre a soma telescópica em Beck e a cota pela secante convexa $(1+b)^{t/a}-1 \le \frac{b}{a}t$ (Seção~1.5). \\
+  \textbf{Q3} & Arthur & Por que os cortes $s=1$ são o gargalo em $K_n$ e por que a base $2$ impõe exatamente o fator $\ln 2$ (Seção~1.6). \\
+  \textbf{Q4} & Lucas & Origem do fator $(b-1)$ via resto euclidiano $r \le m-1$ em $\mu_{m-1}-\mu_m \le -\frac{b-1}{m}$ e por que o critério já cobre BoxBreaker abrindo (Seção~2.2). \\
+  \textbf{Q5} & Otávio & Por que ocupar todas as arestas internas $E(K_n[I])$ no Estágio~I é indispensável tanto para o avanço $+2-1=+1$ quanto para a disjunção no Estágio~II (Seção~3.1). \\
+  \textbf{Q6} & Otávio \newline (apoio: Arthur) & Como Gebauer--Szab\'o (2009) eliminam o fator $\ln 2$ trocando o hipergrafo global de cortes por um potencial local de graus (Seção~3.2). \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}
