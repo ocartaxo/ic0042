@@ -2,14 +2,14 @@
 \documentclass[11pt, a4paper]{article}
 
 % ============================================================================
-% PREÂMBULO LIMPO (LuaLaTeX + Noto Sans) — ISOLAMENTO DE CLASSE ARTICLE
+% PREÂMBULO UNIVERSAL (XeLaTeX / LuaLaTeX + Noto Sans) — CLASSE ARTICLE
 % ============================================================================
 \usepackage[a4paper, top=2.3cm, bottom=2.3cm, left=2cm, right=2cm, headheight=22pt]{geometry}
 \usepackage{fontspec}
-\usepackage[portuguese, shorthands=off]{babel}
+
+\usepackage[portuguese, bidi=basic, provide=*]{babel}
 
 \babelfont{rm}{Noto Sans}
-\babelfont{sf}{Noto Sans}
 
 \usepackage{enumitem}
 \setlist[itemize]{label=-, leftmargin=1.4em, itemsep=2pt, topsep=2pt}
@@ -34,9 +34,9 @@
 \definecolor{PrimaryLight}{HTML}{EBF1F6} % Fundo azul suave
 \definecolor{MakerCol}{HTML}{1B6B3A}     % Verde escuro (Maker / apoio visual)
 \definecolor{MakerBg}{HTML}{EAF6EE}      % Fundo verde suave
-\definecolor{BreakerCol}{HTML}{C2410C}   % Laranja-vermelho (Breaker / alertas)
+\definecolor{BreakerCol}{HTML}{C2410C}   % Laranja-vermelho (Breaker / alertas críticos)
 \definecolor{BreakerBg}{HTML}{FDF0EA}    % Fundo laranja suave
-\definecolor{AccentCol}{HTML}{9A6700}    % Âmbar escuro (tempo / cuidados)
+\definecolor{AccentCol}{HTML}{9A6700}    % Âmbar escuro (tempo / contingência)
 \definecolor{AccentBg}{HTML}{FEF8E7}     % Fundo âmbar suave
 \definecolor{MathCol}{HTML}{3B4C6B}      % Azul ardósia (apoio matemático)
 \definecolor{MathBg}{HTML}{F5F7FA}       % Fundo neutro frio
@@ -72,7 +72,7 @@
     before skip=8pt, after skip=4pt
   ]
     \color{white}\small
-    \parbox[c]{0.50\linewidth}{\raggedright\textbf{FRAME #1 \textemdash{} #2}}%
+    \parbox[c]{0.53\linewidth}{\raggedright\textbf{FRAME #1 \textemdash{} #2}}%
     \hfill
     {\footnotesize\colorbox{white}{\textcolor{Primary}{\textbf{#4 \;|\; #3}}}}
   \end{tcolorbox}
@@ -125,6 +125,18 @@
   before skip=3pt, after skip=4pt
 }
 
+\newtcolorbox{riskbox}[1][Gargalo de Tempo e Plano de Contingência]{%
+  enhanced, breakable,
+  colback=BreakerBg, colframe=BreakerCol,
+  coltitle=BreakerCol, colbacktitle=BreakerCol!14,
+  borderline west={3pt}{0pt}{BreakerCol},
+  boxrule=0.5pt, arc=2pt,
+  fonttitle=\bfseries\small, title={#1},
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  toptitle=3pt, bottomtitle=3pt,
+  before skip=3pt, after skip=4pt
+}
+
 \newcommand{\blockbanner}[3]{%
   \newpage
   \begin{tcolorbox}[
@@ -164,25 +176,27 @@
   {\footnotesize\color{white!80}\bfseries COMBINATÓRIA EXTREMAL E PROBABILÍSTICA \;|\; IC -- UFBA (EQUIPE 1)}\\[6pt]
   {\LARGE\bfseries\color{white} Roteiro Detalhado de Apresentação --- Parte 1}\\[4pt]
   {\large\color{white!90} O Mundo Determinístico em $K_n$: Potenciais Enviesados (Beck, 1982) e \emph{Box Games} (Chvátal--Erdős, 1978)}\\[10pt]
-  {\small\color{white!85} \textbf{Data:} 17 de dezembro de 2026 \;\textbullet\; \textbf{Duração:} 43 min fala + 7 min Q\&A = 50 min \;\textbullet\; \textbf{18 Frames}}\\[3pt]
-  {\footnotesize\color{white!80} \textbf{Apresentadores:} Arthur Batzakas (Bloco 1: Frames 1--10) \;\textbullet\; Lucas Borges (Bloco 2: Frames 11--13) \;\textbullet\; Otávio Cartaxo (Bloco 3: Frames 14--18)}
+  {\small\color{white!85} \textbf{Data:} 17 de dezembro de 2026 \;\textbullet\; \textbf{Duração:} 43 min fala + 7 min Q\&A = 50 min \;\textbullet\; \textbf{18 Frames (44 telas)}}\\[3pt]
+  {\footnotesize\color{white!80} \textbf{Distribuição equilibrada:} Otávio (1--5: 12 min) \;\textbullet\; Arthur (6--10: 15 min) \;\textbullet\; Lucas (11--15: 13 min) \;\textbullet\; Otávio (16--18: 3 min) \;\textbullet\; Trio (Q\&A: 7 min)}
 \end{tcolorbox}
 
 \vspace{4pt}
 
 % ============================================================================
-% SEÇÃO 1 — VISÃO GERAL, CONTINUIDADE E CRONOGRAMA
+% SEÇÃO 1 — VISÃO GERAL, ARCO EQUILIBRADO E GESTÃO DE TEMPO
 % ============================================================================
-\section*{1. Visão Geral, Continuidade e Cronograma (Dia 1 --- 17/12/2026)}
+\section*{1. Visão Geral, Divisão Equilibrada e Gestão de Tempo (17/12/2026)}
 
-Este roteiro acompanha em \textbf{sincronia 1-para-1} o arquivo \texttt{seminario\_final\_parte1\_17\_12.tex} (\textbf{18 frames}). Nesta primeira apresentação de 50 minutos, cumprimos integralmente a promessa aberta no encerramento do Seminário~1 e resolvemos do início ao fim o jogo de conectividade enviesado $(1:b)$ sobre o tabuleiro determinístico $E(K_n)$, contrapondo a \textbf{estratégia global de bloqueio de cortes} à \textbf{estratégia local de isolamento}:
+Este roteiro acompanha em \textbf{sincronia 1-para-1} o arquivo \texttt{seminario\_final\_parte1\_17\_12.tex} (\textbf{18 frames}, desdobrados em \textbf{44 telas com overlays}). A divisão em quatro blocos equilibra a carga oral entre os três apresentadores (\textbf{Otávio: 15 min}, \textbf{Arthur: 15 min}, \textbf{Lucas: 13 min}) e cria uma moldura narrativa fechada: \textbf{Otávio} abre e fecha o Enigma em $K_n$, \textbf{Arthur} demonstra integralmente o \emph{Motor Global} e \textbf{Lucas} demonstra integralmente o \emph{Motor Local}:
 
 \begin{align*}
-  &\underbrace{\text{Enigma em } K_n + \text{Erdős--Selfridge} + \text{Cortes } \cC + \text{Beck (1982)} + \text{Teorema 3.4}}_{\text{Bloco 1 (Apres.~1): Pareamento } (b_i,m_{i+1}),\; \text{Lema 3.2, Prova Formal em } (a:b) \text{ e Gargalo } s=1} \\
-  &\qquad\longrightarrow\;
-  \underbrace{\text{Chvátal--Erdős (1978)}}_{\text{Bloco 2 (Apres.~2): Prova do \emph{Box Game}}}
+  &\underbrace{\text{Enigma em } K_n + \text{Erdős--Selfridge} + \text{Dualidade } \cC}_{\text{Bloco 1 (Otávio, 1--5 \textbar{} 12 min)}}
   \;\longrightarrow\;
-  \underbrace{\text{Teorema 5.2} + \text{Gebauer--Szabó (2009)}}_{\text{Bloco 3 (Apres.~3): Isolamento e Ponte para } G(n,p)}.
+  \underbrace{\text{Beck (1982)} + \text{Teo.\ 3.4} + \text{Gargalo } s=1}_{\text{Bloco 2 (Arthur, 6--10 \textbar{} 15 min)}} \\
+  &\qquad\longrightarrow\;
+  \underbrace{\text{\emph{Box Game} (Teo.\ 5.1)} + \text{Isolamento (Teo.\ 5.2)}}_{\text{Bloco 3 (Lucas, 11--15 \textbar{} 13 min)}}
+  \;\longrightarrow\;
+  \underbrace{\text{\emph{Callback}} + \text{Gebauer--Szabó} + \text{Ponte 18/12}}_{\text{Bloco 4 (Otávio, 16--18 \textbar{} 3 min + 7 min Q\&A)}}.
 \end{align*}
 
 \begin{mathbox}[Recapitulação Funcional: O que a Plateia já Domina do Seminário 1 (\texttt{seminario\_1.tex})]
@@ -194,701 +208,688 @@ Este roteiro acompanha em \textbf{sincronia 1-para-1} o arquivo \texttt{seminari
   \end{enumerate}
 \end{mathbox}
 
+\newpage
+
 \begin{table}[htbp]
   \centering
   \footnotesize
-  \begin{tabular}{@{}llll>{\raggedright\arraybackslash}p{5.8cm}@{}}
+  \begin{tabular}{@{}llllcl>{\raggedright\arraybackslash}p{4.8cm}@{}}
     \toprule
-    \textbf{Bloco} & \textbf{Frames} & \textbf{Apresentador} & \textbf{Minutagem} & \textbf{Entregas Obrigatórias e Provas Formais} \\
+    \textbf{Bloco} & \textbf{Apres.} & \textbf{Frames} & \textbf{Telas} & \textbf{Alvo} & \textbf{Relógio} & \textbf{Entregas Obrigatórias e Provas} \\
     \midrule
-    Bloco 1 & 1--10 & Apresentador 1 & 0:00--29:00 (29 min) & \textbf{Parte A (1--5, 0:00--14:00):} promessa do Sem.~1, Enigma em $K_n$ (zero \emph{spoiler}), Erdős--Selfridge com pareamento $(b_i,m_{i+1})$, prova trivial de $(1:1)$ e Lema~3.2. \textbf{Parte B (6--10, 14:00--29:00) --- provas globais:} demonstração completa de Beck $(a:b)$ ($\Delta_B \ge bW^* \ge \Delta_M$), prova em 2 faixas dos cortes de $K_n$ (Teo.~3.4) e diagnóstico do gargalo $s=1$. \\
-    Bloco 2 & 11--13 & Apresentador 2 & 29:00--36:30 (7,5 min) & \textbf{Prova local (motor):} enunciado do \emph{Box Game} com inversão de papéis, heurística $b\ln k$ vs.\ prova formal e demonstração completa via média $\mu_m$. \\
-    Bloco 3 & 14--17 & Apresentador 3 & 36:30--43:00 (6,5 min) & \textbf{Prova local (aplicação):} isolamento em 2 estágios em $K_n$ (Teo.~5.2), síntese com Gebauer--Szabó (2009) e \emph{cliffhanger} para 18/12. \\
-    Debate (Q\&A) & 18 & Trio & 43:00--50:00 (7 min) & Perguntas da banca sobre o mundo determinístico e preparação para $G(n,p)$. \\
+    Bloco 1 & Otávio & 1--5 & 14 & 12,0 min & 0:00--12:00 & Promessa Sem.~1, Enigma $K_n$ (sem spoiler), Erdős--Selfridge $(b_i,m_{i+1})$, Prop.~2.5 e Lema~3.2. \\
+    Bloco 2 & Arthur & 6--10 & 13 & 15,0 min & 12:00--27:00 & \textbf{Motor Global:} prova completa de Beck ($\Delta_B \ge bW^* \ge \Delta_M$), Teo.~3.4 (2 faixas) e gargalo $s=1$. \\
+    Bloco 3 & Lucas & 11--15 & 12 & 13,0 min & 27:00--40:00 & \textbf{Motor Local:} \emph{Box Game} (Teo.~5.1, prova $\mu_m$) e Isolamento em 2 estágios em $K_n$ (Teo.~5.2). \\
+    Bloco 4 & Otávio & 16--18 & 5 & 3,0 min & 40:00--43:00 & \emph{Callback} ao Enigma, Gebauer--Szabó (2009), motores + \emph{cliffhanger} para 18/12 e abertura do Q\&A. \\
+    Q\&A & Trio & 18 & --- & 7,0 min & 43:00--50:00 & Debate com a banca (Otávio: Q1, Q6; Arthur: Q2, Q3; Lucas: Q4, Q5). \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\begin{alertbox}[Regras de Ouro, Perguntas Estratégicas e Slides Comprimíveis (Dia 1 --- 17/12)]
+\begin{riskbox}[Diagnóstico dos 4 Gargalos de Tempo e Plano de Contingência (Até 4,25 min Recuperáveis)]
+  Num ritmo solto, as \textbf{44 telas} consomem \textbf{50,5--51,5 min só de fala}, zerando o Q\&A. Para fechar em \textbf{43 min de fala + 7 min de Q\&A}, monitore os \textbf{4 pontos onde o tempo costuma vazar}:
   \begin{enumerate}
-    \item \textbf{Separação oral explícita entre Heurística e Prova Formal:} avise em voz alta quando estiver usando intuição (Frame~2: jogadores aleatórios; Frame~6: balança $+b$ vs.\ $-b$; Frame~12: fluxo contínuo $b\ln k$) e quando iniciar uma demonstração rigorosa.
-    \item \textbf{As 3 perguntas estratégicas com pausa real de 2--3 segundos:}
+    \item \textbf{Recapitulação longa (Frames 3--4, Otávio):} não reexplique definições básicas do Seminário~1 nem a indução completa de $m^*(r)$; foque apenas no pareamento $(b_i, m_{i+1})$ e na Proposição~2.5.
+    \item \textbf{Sequência algébrica pesada (Frames 7--9, Arthur):} são 3 slides seguidos de prova densa ($\Delta_B$, $\Delta_M$ e 2 faixas de cortes). Não abra a derivação paralela da secante convexa no Frame~8 nem faça conta longa de $\eta = \frac{\epsilon}{2(1-\epsilon)}$ no quadro.
+    \item \textbf{Sobrecarga do Frame 13 (Lucas):} combina divisão euclidiana, origem de $(b-1)$, telescopagem e simulação rodada a rodada de $k=4, s=5, b=4$. Ler todas as 4 rodadas do exemplo custa $1$ min extra sobre um slide denso.
+    \item \textbf{Três passagens de bastão (Frames 5, 10 e 15):} cada troca sem frase-deixa combinada custa 20--30 s ($\approx 1{,}5$ min invisível). O próximo apresentador já deve estar posicionado com o controle antes do último clique do colega!
+  \end{enumerate}
+
+  \smallskip
+  \textbf{Os 3 Checkpoints Duros de Relógio:}
+  \textbf{12:00} (Otávio $\to$ Arthur no fim do Frame~5) \;\textbar\;
+  \textbf{27:00} (Arthur $\to$ Lucas no fim do Frame~10) \;\textbar\;
+  \textbf{40:00} (Lucas $\to$ Otávio no fim do Frame~15).
+
+  \smallskip
+  \textbf{Plano de Contingência (acionar se atraso $> 1$ min em qualquer checkpoint --- sem cortar provas!):}
+  \begin{itemize}
+    \item \textbf{C1 --- Frame 4 (Otávio, recupera $\approx 1{,}0$ min):} cite $m^*(r)=2^{r-1}$ e $(K_n,K_r)$ em uma frase e vá direto a $|\delta(S)| \ge n-1 > i-1$ da Proposição~2.5.
+    \item \textbf{C2 --- Frame 8 (Arthur, recupera $\approx 0{,}75$ min):} prove $\Delta_M \le bW^*$ exclusivamente pela soma telescópica e apenas aponte a nota sobre convexidade (guardando a secante para Q2).
+    \item \textbf{C3 --- Frame 10 (Arthur, recupera $\approx 0{,}75$ min):} aponte apenas $s=1 \Rightarrow \frac{n}{\log_2 n}$ contra $s=n/2 \Rightarrow \frac{n}{4}$ no diagrama e lance imediatamente a pergunta de passagem ao Lucas.
+    \item \textbf{C4 --- Frame 13 (Lucas, recupera $\approx 1{,}0$ min):} se chegar aos \textbf{34:15} ao fechar $\mu_1 \le b$, não leia as 4 rodadas do exemplo $k=4,s=5,b=4$ (apenas aponte-o na tela).
+    \item \textbf{C5 --- Frame 17 (Otávio, recupera $\approx 0{,}75$ min):} se abrir depois de \textbf{42:15}, leia apenas as duas linhas do \emph{cliffhanger} para 18/12 sem ler as referências.
+  \end{itemize}
+\end{riskbox}
+
+\begin{alertbox}[Regras de Ouro e as 3 Perguntas Estratégicas (Pausa Real de 2--3 Segundos)]
+  \begin{enumerate}
+    \item \textbf{Separação oral explícita entre Heurística e Prova Formal:} declare em voz alta quando for intuição (Frame~2: jogadores aleatórios; Frame~6: balança $+b$ vs.\ $-b$; Frame~12: fluxo contínuo $b\ln k$) e quando iniciar a prova rigorosa.
+    \item \textbf{As 3 perguntas estratégicas à plateia:}
       \begin{itemize}
-        \item \textbf{Frame 5 (Apres.\ 1):} \emph{``O método do potencial serve para bloquear conjuntos, mas Maker quer construir uma árvore geradora. Como transformar construção em bloqueio?''}
-        \item \textbf{Frame 10 (Apres.\ 1):} \emph{``O gargalo da conta global está em $s=1$ (isolar um vértice). Esse $\ln n$ no denominador é fraqueza do potencial ou Breaker realmente explora esse gargalo localmente?''}
-        \item \textbf{Frame 12 (Apres.\ 2):} \emph{``Se BoxMaker espalha $b$ fichas equilibradamente entre $m$ caixas vivas, como a velocidade por caixa evolui conforme BoxBreaker elimina caixas?''}
+        \item \textbf{Frame 5 (Otávio):} \emph{``O método do potencial serve para bloquear conjuntos, mas Maker quer construir uma árvore geradora. Como transformar construção em bloqueio?''}
+        \item \textbf{Frame 10 (Arthur):} \emph{``O gargalo da conta global está em $s=1$ (isolar um vértice). Esse $\ln n$ no denominador é fraqueza do potencial ou Breaker realmente explora esse gargalo localmente?''}
+        \item \textbf{Frame 12 (Lucas):} \emph{``Se BoxMaker espalha $b$ fichas equilibradamente entre $m$ caixas vivas, como a velocidade por caixa evolui conforme BoxBreaker elimina caixas?''}
       \end{itemize}
-    \item \textbf{Proteção absoluta das provas centrais:} jamais pule passos da prova de Beck (Frames 7--8), das duas faixas de cortes (Frame 9), da recorrência $\mu_m$ do \emph{Box Game} (Frame 13) ou dos Estágios I--II em $K_n$ (Frames 14--15).
-    \item \textbf{Os 3 slides comprimíveis do Dia 1 (reserva de até 2,25 min):}
-      \textbf{(i) Frame 4 --- Apres.~1} (economiza até $1{,}0$ min resumindo $m^*(r)$ e cliques em uma frase),
-      \textbf{(ii) Frame 10 --- Apres.~1} (economiza até $0{,}75$ min indo direto ao contraste $s=1$ vs.\ $s=n/2$), e
-      \textbf{(iii) Frame 17 --- Apres.~3} (economiza até $0{,}5$ min lendo apenas a caixa dos dois motores e o \emph{cliffhanger}).
-    \item \textbf{Bloco longo do Apresentador 1 (29 min, Frames 1--10) --- checkpoints de relógio:} abrir o Frame~5 em \textbf{10:30}, o Frame~6 em \textbf{14:00} (virada interna, \emph{sem} troca de apresentador: ``agora provamos o motor que acabamos de montar''), o Frame~9 em \textbf{24:00} e entregar o bastão ao Apresentador~2 em \textbf{29:00}. Se estiver atrasado mais de 1 min no Frame~6, use as compressões (i) e (ii); os Apresentadores~2 e~3 têm blocos curtos (7,5 e 6,5 min) e \textbf{não} conseguem absorver atraso sem cortar as provas protegidas.
+    \item \textbf{Proteção absoluta das provas centrais:} jamais pule passos da prova de Beck (Frames~7--8), das duas faixas de cortes (Frame~9), da recorrência $\mu_m$ do \emph{Box Game} (Frame~13) ou dos Estágios~I--II em $K_n$ (Frames~14--15).
   \end{enumerate}
 \end{alertbox}
 
 % ============================================================================
-% BLOCO 1 — APRESENTADOR 1 (FRAMES 1 A 5)
+% BLOCO 1 — OTÁVIO (FRAMES 1 A 5 | 0:00 -- 12:00 | 12,0 MIN)
 % ============================================================================
-\blockbanner{BLOCO 1 \textemdash{} FRAMES 1 A 10 \textemdash{} PARTE A (FRAMES 1 A 5)}{Apresentador 1: Continuidade do Seminário 1, Enigma em $K_n$ e Dualidade de Cortes (0:00 -- 14:00 | 14 min de um bloco de 29 min)}{Objetivo da Parte A: retomar a promessa aberta no último slide do Seminário~1, apresentar o plano de dois dias e o Enigma da Conectividade em $K_n$ sem \emph{spoiler}, revisar Erdős--Selfridge corrigindo o pareamento para $(b_i, m_{i+1})$, provar a vitória trivial de Maker em $(1:1)$ e demonstrar o Lema~3.2 (dualidade de cortes).}
+\blockbanner{BLOCO 1 \textemdash{} FRAMES 1 A 5 (14 TELAS)}{Otávio Cartaxo: Abertura, Enigma em $K_n$, Erdős--Selfridge e Dualidade de Cortes (0:00 -- 12:00 | 12,0 min)}{Objetivo: cumprir a promessa do Seminário~1, lançar o Enigma em $K_n$ sem \emph{spoiler}, revisar Erdős--Selfridge corrigindo o pareamento para $(b_i, m_{i+1})$ sem desperdiçar tempo em definições básicas, provar a Proposição~2.5 e demonstrar o Lema~3.2, entregando o bastão ao Arthur pontualmente aos \textbf{12:00}.}
 
 % --- FRAME 1 ---
-\frameblock{1}{Capa (Parte 1 --- 17/12/2026)}{0:00 -- 1:30 (1,5 min)}{Apresentador 1}
+\frameblock{1}{Capa (Parte 1 --- 17/12/2026)}{0:00 -- 1:00 (1,0 min)}{Otávio}
 
 \begin{falabox}
   \begin{itemize}
-    \item Cumprimente a banca e os colegas; apresente a Equipe~1 (Arthur Batzakas, Lucas Borges e Otávio Cartaxo) e explique que o seminário final se divide em dois encontros complementares: \textbf{hoje (17/12)} resolvemos o mundo $100\%$ determinístico em $K_n$, e \textbf{amanhã (18/12)} faremos o salto probabilístico para o grafo aleatório $G(n,p)$.
-    \item Retome literalmente a promessa deixada no encerramento do Seminário~1: \emph{``No último slide do Seminário~1, deixamos uma pergunta no ar: o que acontece quando o jogo Maker--Breaker deixa de ser simétrico $(1:1)$ e ganha viés $(a:b)$? Prometemos trazer dois motores clássicos --- os potenciais ponderados de Beck e os Box Games de Chvátal e Erdős. Hoje cumprimos essa promessa demonstrando ambos por completo.''}
-    \item Comente os quatro selos na capa: \emph{``Notem que as setas seguem a ordem \textbf{lógica} da nossa investigação --- primeiro o ataque global de Beck (1982), depois o contra-ataque local de Chvátal--Erdős (1978), fechando com a constante exata de Gebauer--Szabó (2009).''}
+    \item Cumprimente a banca e os colegas; apresente a Equipe~1 (Arthur Batzakas, Lucas Borges e Otávio Cartaxo) e explique a arquitetura em dois encontros: \textbf{hoje (17/12)} resolvemos o mundo $100\%$ determinístico em $K_n$, e \textbf{amanhã (18/12)} faremos o salto probabilístico para $G(n,p)$.
+    \item Retome literalmente a promessa deixada no encerramento do Seminário~1: \emph{``No último slide do Seminário~1, perguntamos o que acontece quando o jogo Maker--Breaker ganha viés $(a:b)$ e prometemos trazer os potenciais ponderados de Beck e os Box Games de Chvátal e Erdős. Hoje cumprimos integralmente essa promessa.''}
+    \item Comente os quatro selos na capa em uma frase: \emph{``As setas seguem a ordem \textbf{lógica} das técnicas --- primeiro o motor global de Beck (1982), depois o contra-ataque local de Chvátal--Erdős (1978), fechando com Gebauer--Szabó (2009).''}
   \end{itemize}
 \end{falabox}
 
 \begin{visualbox}
   \begin{itemize}
-    \item \textbf{Slide único (sem cliques):} aponte a barra bicolor no topo (verde para Maker/global, laranja para Breaker/local) e percorra da esquerda para a direita as quatro pílulas cronológico-lógicas no centro da capa.
+    \item \textbf{Slide único (1 tela):} aponte a barra bicolor no topo (verde para Maker/global, laranja para Breaker/local) e percorra rapidamente as quatro pílulas centrais.
   \end{itemize}
 \end{visualbox}
 
 \begin{mathbox}
   \begin{itemize}
-    \item \textbf{Contexto histórico:} Chvátal--Erdős (1978) inauguraram o estudo sistemático de jogos enviesados $(1:b)$ em $K_n$; Beck (1982) generalizou Erdős--Selfridge (1973) para potenciais enviesados e aprimorou a constante inferior para $\ln 2 \approx 0{,}693$; Gebauer--Szabó (2009) fecharam a constante assintótica $1$.
+    \item \textbf{Contexto histórico:} Chvátal--Erdős (1978) inauguraram jogos enviesados $(1:b)$ em $K_n$; Beck (1982) generalizou Erdős--Selfridge (1973) obtendo a constante $\ln 2 \approx 0{,}693$; Gebauer--Szabó (2009) fecharam a constante assintótica $1$.
   \end{itemize}
 \end{mathbox}
 
 \begin{alertbox}
   \begin{itemize}
-    \item Mantenha a abertura dinâmica em no máximo $1\text{ min }30\text{ s}$; não antecipe fórmulas na capa.
+    \item Abertura enxuta de \textbf{1,0 min}: não antecipe fórmulas nem resultados na capa.
   \end{itemize}
 \end{alertbox}
 
 % --- FRAME 2 ---
-\frameblock{2}{Arquitetura em Dois Dias e o Enigma em $K_n$}{1:30 -- 4:30 (3,0 min)}{Apresentador 1}
+\frameblock{2}{Roteiro e o Problema da Conectividade em $K_n$}{1:00 -- 3:30 (2,5 min)}{Otávio}
 
 \begin{falabox}
   \begin{itemize}
-    \item Conduza o mapa dos três estágios superiores situando o ouvinte: o Seminário~1 nos deu o método potencial $(1:1)$; \textbf{hoje (17/12)} construímos e provamos os dois motores determinísticos em $K_n$; \textbf{amanhã (18/12)} transferiremos exatamente esses dois motores para $G(n,p)$ via concentração de Chernoff.
-    \item No \textbf{Clique 4}, formalize o problema condutor de hoje: sobre $X = E(K_n)$, seja $\cT_n$ a família de todas as \textbf{árvores geradoras} de $K_n$. No jogo $(1:b)$, Maker reivindica $1$ aresta por turno e Breaker reivindica $b$. Definimos o \textbf{viés crítico} $b_{\cT}(n)$ como o maior inteiro $b$ para o qual Maker possui estratégia vencedora.
-    \item \textbf{Apresente a Heurística do Jogador Aleatório (declarando que é intuição!):} \emph{``Façamos um experimento mental puramente heurístico: e se Maker e Breaker jogassem de olhos vendados, sorteando arestas livres ao acaso? Ao fim da partida, Maker ficaria com uma fração $\frac{1}{b+1}$ das $\binom{n}{2}$ arestas de $K_n$, imitando um grafo aleatório $G\!\left(n, \frac{1}{b+1}\right)$. Pelo limiar clássico de Erdős--Rényi, esse grafo conecta quando $\frac{1}{b+1} \gtrsim \frac{\ln n}{n}$, ou seja, $b \lesssim \frac{n}{\ln n}$.''}
-    \item Feche com suspense: \emph{``Mas Maker e Breaker não jogam dados: ambos têm informação perfeita e jogam otimamente! Dois gênios determinísticos ficam presos na mesma escala $\Theta(n/\ln n)$ do puro acaso? Só responderemos no Frame~16.''}
+    \item Percorra os três cartões superiores em 30 segundos: o Seminário~1 deu o potencial $(1:1)$; \textbf{hoje (17/12)} construímos e provamos os dois motores determinísticos em $K_n$; \textbf{amanhã (18/12)} transferiremos esses dois motores para $G(n,p)$ via Chernoff.
+    \item No \textbf{Clique 4}, formalize o problema condutor: sobre $X = E(K_n)$, seja $\cT_n$ a família de todas as \textbf{árvores geradoras} de $K_n$. No jogo $(1:b)$, Maker pega $1$ aresta/turno e Breaker pega $b$. O \textbf{viés crítico} $b_{\cT}(n)$ é o maior inteiro $b$ para o qual Maker possui estratégia vencedora.
+    \item \textbf{Heurística do Jogador Aleatório (declare explicitamente que é intuição!):} \emph{``Façamos um experimento mental puramente heurístico: se Maker e Breaker jogassem de olhos vendados, sorteando arestas livres ao acaso, Maker terminaria com fração $\frac{1}{b+1}$ das $\binom{n}{2}$ arestas de $K_n$ --- simulando $G\!\left(n, \frac{1}{b+1}\right)$. Pelo limiar de Erdős--Rényi, esse grafo conecta quando $\frac{1}{b+1} \gtrsim \frac{\ln n}{n}$, ou seja, $b \lesssim \frac{n}{\ln n}$.''}
+    \item Feche com suspense (lembrando que você mesmo resolverá esse enigma ao voltar no Frame~16!): \emph{``Mas no nosso jogo ninguém joga dados: ambos têm informação perfeita e jogam otimamente! Dois jogadores perfeitos ficam presos na mesma escala $\Theta(n/\ln n)$ do puro acaso? Guardem essa pergunta --- eu volto no final para fechá-la.''}
   \end{itemize}
 \end{falabox}
 
 \begin{visualbox}
   \begin{itemize}
-    \item \textbf{Clique 1:} cartão azul do Seminário~1 (base $(1:1)$).
-    \item \textbf{Clique 2:} cartão verde destacado \emph{Parte 1 --- Hoje (17/12)} (foco em $K_n$).
-    \item \textbf{Clique 3:} cartão âmbar \emph{Parte 2 --- Amanhã (18/12)} (antecipando o salto para $G(n,p)$).
-    \item \textbf{Clique 4:} abre a caixa-chave com o Enigma da Conectividade $(1:b)$ em $K_n$.
+    \item \textbf{Cliques 1--3:} revelam Seminário~1 (azul), Parte~1 Hoje 17/12 (verde) e Parte~2 Amanhã 18/12 (âmbar).
+    \item \textbf{Clique 4:} abre a caixa-chave \emph{O Problema da Conectividade $(1:b)$ em $K_n$}.
   \end{itemize}
 \end{visualbox}
 
 \begin{mathbox}
   \begin{itemize}
-    \item \textbf{Existência de $b_{\cT}(n)$:} pela Proposição~1.2 (monotonicidade do viés), se Maker vence para $b$, vence para todo $b' \le b$; como Maker vence para $b=1$ ($n\ge 2$) e perde quando $b \ge \binom{n}{2}$ (pois para $n\ge 3$ Maker nem completa $n-1$ arestas), $b_{\cT}(n)$ está bem definido. (Na apostila, Definição~1.3 define o menor $b$ com vitória de Breaker, que vale $b_{\cT}(n)+1$; assintoticamente são idênticos.)
+    \item \textbf{Existência de $b_{\cT}(n)$:} pela Proposição~1.2 (monotonicidade do viés), se Maker vence em $b$, vence para todo $b' \le b$; como vence em $b=1$ ($n\ge 2$) e perde em $b \ge \binom{n}{2}$ ($n\ge 3$), $b_{\cT}(n)$ é único. (A convenção dual $\min\{b : \text{Breaker vence}\}$ difere apenas por $+1$.)
   \end{itemize}
 \end{mathbox}
 
 \begin{alertbox}[Cuidado Editorial: ZERO SPOILER!]
   \begin{itemize}
-    \item \textbf{Proibido dar spoiler aqui:} não revele que a resposta é ``sim'', não mencione o fator $\ln 2$ de Beck nem a constante $1$ de Gebauer--Szabó neste slide!
+    \item Não revele que a resposta é ``sim'', não antecipe o fator $\ln 2$ de Beck nem a constante $1$ de Gebauer--Szabó neste slide.
   \end{itemize}
 \end{alertbox}
 
 % --- FRAME 3 ---
-\frameblock{3}{Retomada Cirúrgica: Erdős--Selfridge (1973)}{4:30 -- 8:00 (3,5 min)}{Apresentador 1}
+\frameblock{3}{Revisão: Erdős--Selfridge (1973)}{3:30 -- 6:30 (3,0 min)}{Otávio}
 
 \begin{falabox}
   \begin{itemize}
-    \item \textbf{Leia a barra de estado:} Jogo Maker--Breaker $(1:1)$ em $(X,\cF)$; Maker (ou Breaker) começa; Maker vence se completar algum $A\in\cF$; técnica é o potencial $\Phi(M,B)$ com pareamento $(b_i, m_{i+1})$.
-    \item Relembre o significado de $\Phi(M,B) = \sum_{A\in\cF,\, A\cap B=\emptyset} 2^{-|A\setminus M|}$: é o número esperado de conjuntos vencedores completados por Maker se o restante do tabuleiro fosse colorido por moedas honestas (\emph{fake probabilistic method}).
-    \item \textbf{Corrija explicitamente a ordem do pareamento (exigência central de rigor):}
+    \item \textbf{Leia a barra de estado em 10 s:} Maker--Breaker $(1:1)$ em $(X,\cF)$; Maker (ou Breaker) começa; técnica é o potencial $\Phi(M,B)$ com pareamento $(b_i, m_{i+1})$. \emph{(Não reexplique regras básicas já vistas no Seminário~1!)}
+    \item Relembre em uma frase o \emph{fake probabilistic method}: $\Phi(M,B) = \sum_{A\cap B=\emptyset} 2^{-|A\setminus M|}$ é o número esperado de conjuntos vencedores conquistados por Maker se o resto do tabuleiro fosse colorido por moedas honestas.
+    \item \textbf{Concentre os 2 minutos no ponto cirúrgico de rigor (ordem do pareamento):}
       \begin{enumerate}
-        \item Se Maker começa com $\Phi_0 < \frac{1}{2}$, seu primeiro lance $m_1$ satisfaz $w(m_1) \le \Phi_0$, logo $\Phi(\{m_1\},\emptyset) = \Phi_0 + w(m_1) \le 2\Phi_0 < 1$.
-        \item \emph{``Atenção agora à ordem exata das jogadas subsequentes: não pareamos $(m_i, b_i)$, porque uma vez que Maker joga $m_i$, esse vértice deixa de estar livre para Breaker! O pareamento rigoroso é \textbf{$(b_i, m_{i+1})$}: Breaker joga primeiro escolhendo $b_i \in \argmax_{z\text{ livre}} w(z)$, derrubando $\Phi$ em $-w(b_i)$. Na sequência, Maker escolhe $m_{i+1}$, que \textbf{já estava livre} quando Breaker maximizou!''}
-        \item Mostre a fórmula exata no Clique~3: como conjuntos contendo $\{b_i, m_{i+1}\}$ já foram mortos por $b_i$, $\Delta\Phi_i = -w(b_i) + w(m_{i+1}) - w(b_i, m_{i+1}) \le 0$. Assim $\Phi < 1$ permanece invariante, impedindo qualquer $A$ de atingir $2^0 = 1$.
+        \item Se Maker abre com $\Phi_0 < \frac{1}{2}$, seu primeiro lance $m_1$ satisfaz $w(m_1) \le \Phi_0$, logo $\Phi(\{m_1\},\emptyset) = \Phi_0 + w(m_1) \le 2\Phi_0 < 1$.
+        \item \emph{``Atenção à correção de rigor em relação a uma leitura apressada: não podemos parear $(m_i, b_i)$, pois quando Maker joga $m_i$, esse vértice deixa de estar livre para Breaker! O pareamento exato é \textbf{$(b_i, m_{i+1})$}: Breaker escolhe $b_i \in \argmax_{z\text{ livre}} w(z)$, e depois Maker joga $m_{i+1}$, que \textbf{já estava livre} antes de $b_i$!''}
+        \item Clique~3: como conjuntos contendo $\{b_i, m_{i+1}\}$ já foram mortos por $b_i$, $\Delta\Phi_i = -w(b_i) + w(m_{i+1}) - w(b_i, m_{i+1}) \le 0$. Assim $\Phi < 1$ permanece invariante, impedindo qualquer $A$ de atingir $2^0 = 1$.
       \end{enumerate}
   \end{itemize}
 \end{falabox}
 
 \begin{visualbox}
   \begin{itemize}
-    \item \textbf{Clique 1:} definição de $\Phi(M,B)$, $w(z)$ e $w(u,v)$; no diagrama TikZ à direita, aponte $A_1$ ativo ($v_1\in M$, faltam $2 \Rightarrow 2^{-2}$) e $A_2$ ativo (faltam $3 \Rightarrow 2^{-3}$).
-    \item \textbf{Clique 2:} lance inicial $m_1$ dobrando $\Phi_0$; no diagrama TikZ surge $A_3$ tracejado laranja bloqueado por $v_4\in B$ (peso $0$). Aponte $v_3 \in A_1 \cap A_2$: $w(v_3) = \frac{1}{4}+\frac{1}{8}=\frac{3}{8}$ é a escolha gulosa de Breaker!
-    \item \textbf{Clique 3:} equação do pareamento $(b_i, m_{i+1})$ com o termo conjunto $-w(b_i, m_{i+1})$.
-    \item \textbf{Clique 4:} conclusão do invariante $\Phi(M,B) < 1$.
+    \item \textbf{Clique 1:} definições de $\Phi$, $w(z)$ e $w(u,v)$; no TikZ, aponte $A_1$ ($2^{-2}$) e $A_2$ ($2^{-3}$).
+    \item \textbf{Clique 2:} abertura $m_1$ dobrando $\Phi_0$; surge $A_3$ bloqueado por $v_4\in B$ (peso $0$). Destaque $v_3 \in A_1 \cap A_2$ ($w(v_3) = \frac{3}{8}$, escolha gulosa de Breaker).
+    \item \textbf{Cliques 3--4:} fórmula do pareamento $(b_i, m_{i+1})$ e fechamento $\Phi < 1$.
   \end{itemize}
 \end{visualbox}
 
 \begin{mathbox}
   \begin{itemize}
-    \item \textbf{Contraexemplo ao pareamento ingênuo $(m_i, b_i)$:} suponha um único conjunto ativo $A=\{z\}$ de tamanho $1$ ($\Phi = 2^{-1} = 1/2$). Se Maker joga $z$, $\Phi$ salta para $1$ ($\Delta_M = +1/2$) e $z$ não está mais livre, restando a Breaker queda $\Delta_B = 0 < \Delta_M$! É por isso que $\Phi_0 < 1/2$ precisa absorver $m_1$ primeiro ($\Phi_1 < 1$) e parear $(b_1, m_2), (b_2, m_3), \dots$ (onde a estrutura será generalizada para $(y_1,\dots,y_b; x_1,\dots,x_a)$ na prova de Beck nos Frames~7 e~8).
+    \item \textbf{Contraexemplo ao pareamento $(m_i, b_i)$ (para Q1):} se $\cF = \{\{z\}\}$ ($\Phi_0 = 1/2$) e Maker joga $z$, $\Phi$ sobe para $1$ ($\Delta_M = +1/2$) e não sobra elemento ativo para Breaker ($\Delta_B = 0 < \Delta_M$). Por isso absorvemos $m_1$ via $\Phi_1 \le 2\Phi_0 < 1$ e pareamos $(b_1,m_2), (b_2,m_3), \dots$ --- exatamente a estrutura que o Arthur vai generalizar para $(y_1,\dots,y_b;\,x_1,\dots,x_a)$ no Bloco~2!
   \end{itemize}
 \end{mathbox}
 
-\begin{alertbox}
+\begin{riskbox}[Gargalo 1/4: Evite Estourar na Recapitulação!]
   \begin{itemize}
-    \item Este pareamento $(b_i, m_{i+1})$ prepara o terreno exato para a prova de Beck nos Frames~7--8, que \textbf{você mesmo} (Apresentador~1) conduzirá na Parte~B do bloco, pareando os $b$ lances de Breaker com os $a$ lances seguintes de Maker. Deixe a ponte explícita: \emph{``Guardem esta ordem: daqui a pouco ela vira $(y_1,\dots,y_b;\,x_1,\dots,x_a)$.''}
+    \item Não redefina hipergrafo, tabuleiro ou vitória de Maker--Breaker do zero. Feche este slide até \textbf{6:30} deixando a ponte explícita: \emph{``Guardem a ordem $(b_i, m_{i+1})$: o Arthur vai generalizá-la para $(a:b)$ daqui a pouco.''}
   \end{itemize}
-\end{alertbox}
+\end{riskbox}
 
 % --- FRAME 4 ---
-\frameblock{4}{Onde o Seminário 1 Para e a Parte 1 Começa}{8:00 -- 10:30 (2,5 min)}{Apresentador 1}
+\frameblock{4}{Limites do Regime $(1:1)$ e Motivação para o Viés}{6:30 -- 8:30 (2,0 min)}{Otávio}
 
 \begin{falabox}
   \begin{itemize}
-    \item No \textbf{Clique 1}, faça uma ponte concisa de 45 segundos com as duas aplicações de $(1:1)$ do Seminário~1: $m^*(r) = 2^{r-1}$ (mostrando que $1/2$ em Erdős--Selfridge é cravado!) e o \emph{Clique Game} (avisando que harmonizamos $(K_N, K_q) \to (K_n, K_r)$, com ponto de quebra $r \ge 2\log_2 n$).
-    \item No \textbf{Clique 2}, conduza a \textbf{demonstração em 3 passos da Proposição~2.5}:
+    \item \textbf{Clique 1 (máximo 30 segundos!):} cite rapidamente os dois marcos de $(1:1)$ do Seminário~1 --- $m^*(r) = 2^{r-1}$ (otimalidade da constante $1/2$) e o \emph{Clique Game} harmonizado de $(K_N, K_q)$ para $(K_n, K_r)$ ($r \ge 2\log_2 n$). \emph{Não refaça a indução da árvore binária!}
+    \item \textbf{Clique 2 (Proposição 2.5 --- 1,5 min):}
       \begin{enumerate}
-        \item \emph{``Por que não estudamos conectividade $(1:1)$ em $K_n$? Porque Maker vence sem suar, em exatamente $n-1$ lances! Basta manter uma floresta: em cada turno $i \le n-1$, Maker escolhe qualquer aresta livre unindo duas componentes conexas distintas.''}
-        \item \emph{``Poderia faltar aresta livre no turno $i \le n-1$? Se faltasse, uma componente conexa $S$ da floresta de Maker teria todas as arestas entre $S$ e $V\setminus S$ já tomadas pelos $i-1$ lances anteriores de Breaker. Mas esse corte tem $|S|(n-|S|) \ge n-1 > i-1$ arestas --- impossível!''}
-        \item Acrescente o arremate: mesmo que Breaker comece em $(1:1)$, para $n \ge 4$ o grafo $K_n$ contém duas árvores geradoras aresta-disjuntas (Teorema de Nash-Williams/Tutte + jogo de Lehman). Portanto, o problema só ganha vida no regime enviesado $\mathbf{(1:b)}$!
+        \item \emph{``Por que $(1:1)$ não serve para conectividade em $K_n$? Porque Maker vence trivialmente em $n-1$ lances mantendo uma floresta: no turno $i \le n-1$, basta pegar qualquer aresta livre unindo duas componentes distintas.''}
+        \item \emph{``Poderia faltar aresta livre? Se faltasse, uma componente $S$ da floresta teria todo o corte $\delta(S)$ ocupado pelos $i-1$ lances de Breaker --- absurdo, pois $|\delta(S)| = |S|(n-|S|) \ge n-1 > i-1$!''}
+        \item Arremate: mesmo com Breaker abrindo, para $n \ge 4$ existem duas árvores geradoras disjuntas em $K_n$ (Nash-Williams / Lehman). Logo precisamos do viés $\mathbf{(1:b)}$!
       \end{enumerate}
   \end{itemize}
 \end{falabox}
 
 \begin{visualbox}
   \begin{itemize}
-    \item \textbf{Clique 1:} duas caixas azuis lado a lado no topo ($m^*(r)=2^{r-1}$ e \emph{Clique Game} $(K_n, K_r)$).
-    \item \textbf{Clique 2:} caixa verde em largura total com os 3 passos numerados da Proposição~2.5.
+    \item \textbf{Clique 1:} duas caixas azuis superiores ($m^*(r)=2^{r-1}$ e \emph{Clique Game} $(K_n, K_r)$).
+    \item \textbf{Clique 2:} caixa verde em largura total com os 3 passos da Proposição~2.5.
   \end{itemize}
 \end{visualbox}
 
 \begin{mathbox}
   \begin{itemize}
-    \item \textbf{Mínimo de $s(n-s)$ para $1 \le s \le n-1$:} como $f(s) = s(n-s)$ é côncava ($f''(s)=-2 < 0$), seu mínimo no intervalo $[1, n-1]$ ocorre nas bordas $s=1$ e $s=n-1$, valendo $1\cdot(n-1) = n-1$. Essa mesma desigualdade reaparecerá no Frame~10 (gargalo) e amanhã no cálculo de $m_n$ do Teorema~9!
-    \item \textbf{Duas árvores disjuntas em $K_n$ ($n\ge 4$):} $\lfloor \binom{n}{2}/(n-1)\rfloor = \lfloor n/2\rfloor \ge 2$ árvores geradoras aresta-disjuntas (decomposição clássica em caminhos/zig-zags de Walecki).
+    \item \textbf{Mínimo de $s(n-s)$:} função côncava em $[1, n-1]$ atinge mínimo nos extremos $s=1$ e $s=n-1$, valendo $n-1$. Essa mesma conta reaparece no gargalo do Frame~10 e no cálculo de $m_n$ amanhã (Teorema~9).
   \end{itemize}
 \end{mathbox}
 
-\begin{alertbox}[SLIDE COMPRIMÍVEL 1/3 (Economia: até 1,0 min)]
+\begin{riskbox}[CONTINGÊNCIA C1 (1/5) --- Economia: até 1,0 min]
   \begin{itemize}
-    \item Se o relógio passar de \textbf{8:30 min} ao abrir este slide, resuma o Clique~1 em uma única frase e vá direto à desigualdade $|S|(n-|S|) \ge n-1 > i-1$ da Proposição~2.5.
+    \item \textbf{Gatilho:} se o relógio passar de \textbf{7:00 min} ao abrir o Frame~4, resuma o Clique~1 em \textbf{uma única frase} (\emph{``Em $(1:1)$ vimos $m^*(r)=2^{r-1}$ e cliques $(K_n,K_r)$, mas na conectividade o $(1:1)$ colapsa''}) e vá direto à desigualdade $|\delta(S)| \ge n-1 > i-1$ da Proposição~2.5.
   \end{itemize}
-\end{alertbox}
+\end{riskbox}
 
 % --- FRAME 5 ---
-\frameblock{5}{Conectividade $(1:b)$ e Dualidade de Cortes (Lema 3.2)}{10:30 -- 14:00 (3,5 min)}{Apresentador 1}
+\frameblock{5}{Conectividade $(1:b)$ e Dualidade de Cortes}{8:30 -- 12:00 (3,5 min)}{Otávio}
 
 \begin{falabox}
   \begin{itemize}
-    \item \textbf{Leia a barra de estado:} Conectividade $(1:b)$ em $E(K_n)$; Maker começa ($1$ aresta/turno); vitória é obter subgrafo gerador conexo; técnica é a dualidade de cortes $\cC$. Aponte o selo verde no canto superior direito: \texttt{Maker da conectividade = Cut-Breaker}.
-    \item \textbf{Pergunta estratégica 1/3 para a plateia (pausa real de 2--3 segundos!):}
-      \emph{``Turma, parem um segundo: o método do potencial de Erdős--Selfridge foi desenhado para provar que o jogador defensivo consegue \textbf{bloquear} todos os conjuntos de uma família. Mas aqui queremos provar que Maker consegue \textbf{construir} uma árvore geradora! Como transformar construção em bloqueio?''}
-    \item Acolha a resposta e apresente o \textbf{Lema~3.2} com sua demonstração completa em duas linhas:
+    \item \textbf{Leia a barra de estado + selo verde:} Conectividade $(1:b)$ em $E(K_n)$, Maker começa ($1$/turno); aponte o selo no topo: \texttt{Maker da conectividade = Cut-Breaker}.
+    \item \textbf{Pergunta estratégica 1/3 (pausa real de 2--3 s!):}
+      \emph{``Turma: o método do potencial de Erdős--Selfridge foi feito para \textbf{bloquear} conjuntos, mas aqui Maker quer \textbf{construir} uma árvore geradora. Como transformar construção em bloqueio?''}
+    \item Demonstre o \textbf{Lema 3.2} em duas linhas:
       \begin{itemize}
-        \item ($\Rightarrow$) \textbf{Clique 1:} se $H=(V,E_H)$ é conexo e $\emptyset\neq S\subsetneq V$, tome $u\in S$ e $v\notin S$; o primeiro passo que sai de $S$ num caminho $u\leadsto v$ em $H$ é uma aresta em $E_H \cap \delta(S)$.
-        \item ($\Leftarrow$) \textbf{Clique 2:} se $H$ fosse desconexo, o conjunto de vértices $S$ de uma componente conexa satisfaria $\emptyset\neq S\subsetneq V$ sem nenhuma aresta saindo de $S$, isto é, $E_H\cap\delta(S) = \emptyset$!
+        \item ($\Rightarrow$) \textbf{Clique 1:} se $H=(V,E_H)$ é conexo e $\emptyset\neq S\subsetneq V$, o 1\textordmasculine\ passo fora de $S$ num caminho $u\leadsto v$ ($u\in S, v\notin S$) está em $E_H \cap \delta(S)$.
+        \item ($\Leftarrow$) \textbf{Clique 2:} se $H$ fosse desconexo, os vértices $S$ de uma componente conexa satisfariam $\emptyset\neq S\subsetneq V$ com $E_H \cap \delta(S) = \emptyset$.
       \end{itemize}
-    \item \textbf{Clique 3 (Tabela de inversão + virada interna para a Parte~B do Bloco~1):}
-      \emph{``Olhem a mágica dessa dualidade na tabela: conectar $K_n$ no jogo $(1:b)$ é $100\%$ equivalente a vencer como bloqueador --- o \textbf{Cut-Breaker}, com $b_{\mathrm{aux}} = 1$ lance por turno e \textbf{jogando primeiro}! --- contra um \textbf{Cut-Maker} que tem $a_{\mathrm{aux}} = b$ lances por turno sobre a família de cortes $\cC$. Mas o Erdős--Selfridge que revisamos só serve para $(1:1)$. Precisamos de um potencial enviesado: é isso que eu demonstro agora, o Critério de Beck, para depois calcular até onde o Cut-Breaker vence em $K_n$.''}
-      (Não há troca de apresentador aqui: avance direto ao Frame~6, sem pausa.)
+    \item \textbf{Clique 3 (Tabela de papéis + PASSAGEM DE BASTÃO AO ARTHUR --- 12:00):}
+      \emph{``Pela tabela, conectar $K_n$ em $(1:b)$ equivale exatamente a Maker jogar como bloqueador --- \textbf{Cut-Breaker} ($b_{\mathrm{aux}} = 1$, \textbf{jogando primeiro!}) --- contra um \textbf{Cut-Maker} ($a_{\mathrm{aux}} = b$) sobre a família de cortes $\cC$. Mas Erdős--Selfridge só vale para $(1:1)$! Passo a palavra ao \textbf{Arthur}, que vai demonstrar o Critério Enviesado de Beck e aplicá-lo aos cortes de $K_n$!''}
   \end{itemize}
 \end{falabox}
 
 \begin{visualbox}
   \begin{itemize}
-    \item \textbf{Clique 1:} Lema~3.2, prova de ($\Rightarrow$) e diagrama TikZ à direita mostrando $S$, $V(K_n)\setminus S$ e arestas tracejadas laranjas do corte $\delta(S)$.
-    \item \textbf{Clique 2:} prova de ($\Leftarrow$) e surgimento da \textbf{aresta sólida verde $(u_2,w_1)$} no diagrama TikZ com a legenda \emph{``$1$ aresta verde bloqueia $\delta(S)$!''}.
-    \item \textbf{Clique 3:} tabela compacta traduzindo $(1:b)$ original para $(b:1)$ auxiliar em $\cC$.
+    \item \textbf{Clique 1:} Lema~3.2, prova ($\Rightarrow$) e TikZ do corte $\delta(S)$ com arestas tracejadas laranjas.
+    \item \textbf{Clique 2:} prova ($\Leftarrow$) e surgimento da \textbf{aresta sólida verde $(u_2, w_1)$} bloqueando $\delta(S)$.
+    \item \textbf{Clique 3:} tabela de tradução $(1:b)$ original $\longleftrightarrow$ $(b:1)$ auxiliar sobre $\cC$.
   \end{itemize}
 \end{visualbox}
 
 \begin{mathbox}
   \begin{itemize}
-    \item \textbf{Cardinalidade exata de $\cC$:} como $\delta(S) = \delta(V\setminus S)$ para todo $\emptyset \neq S \subsetneq V$, existem exatamente $\frac{2^n - 2}{2} = 2^{n-1} - 1$ cortes não triviais distintos em $K_n$, parametrizados sem duplicidade tomando $1 \le |S| \le \lfloor n/2\rfloor$ (com metade para $|S| = n/2$ quando $n$ é par, onde $\binom{n}{n/2}$ conta cada bipartição balanceada duas vezes, uma sobra inofensiva para cota superior).
+    \item \textbf{Contagem de cortes:} como $\delta(S)=\delta(V\setminus S)$, há exatamente $2^{n-1}-1$ cortes não triviais distintos, indexados tomando $1 \le |S| \le \lfloor n/2\rfloor$ (com duplicidade inofensiva em $s=n/2$ para $n$ par).
   \end{itemize}
 \end{mathbox}
 
-\begin{alertbox}[Atenção Crítica à Inversão de Papéis!]
+\begin{riskbox}[CHECKPOINT DURO 1: 12:00 + Gargalo 4/4 (Troca de Apresentador)]
   \begin{itemize}
-    \item Frise com clareza cristalina: no jogo auxiliar de cortes $\cC$, quem joga primeiro é o \textbf{bloqueador} (\emph{Cut-Breaker} = Maker original). Por isso, quando aplicarmos Beck no Frame~9, usaremos a condição $< 1$ (bloqueador começa), e \textbf{não} $< \frac{1}{1+1} = \frac{1}{2}$!
+    \item \textbf{Protocolo de troca rápida ($< 15$ s):} Arthur já deve estar pronto ao lado da tela no Clique~2. Frise que no jogo auxiliar o \textbf{bloqueador começa} (usaremos Beck com $< 1$, não $< 1/2$) e entregue a palavra exatamente na deixa combinada.
   \end{itemize}
-\end{alertbox}
+\end{riskbox}
 
 % ============================================================================
-% BLOCO 2 — APRESENTADOR 2 (FRAMES 6 A 10)
+% BLOCO 2 — ARTHUR (FRAMES 6 A 10 | 12:00 -- 27:00 | 15,0 MIN)
 % ============================================================================
-\blockbanner{BLOCO 1 (CONTINUAÇÃO) \textemdash{} PARTE B (FRAMES 6 A 10)}{Apresentador 1: Prova Formal de Beck (1982) e Cortes em $K_n$ (14:00 -- 29:00 | 15 min)}{Objetivo da Parte B: enunciar e demonstrar formalmente o Critério Enviesado de Beck (1982) em dois slides encadeados ($\Delta_B \ge bW^*$ e $\Delta_M \le bW^*$), demonstrar o Teorema~3.4 nos cortes de $K_n$ dividindo em duas faixas assintóticas e diagnosticar o gargalo local em $s=1$.}
+\blockbanner{BLOCO 2 \textemdash{} FRAMES 6 A 10 (13 TELAS)}{Arthur Batzakas: Motor Global --- Prova Formal de Beck (1982), Teorema 3.4 e Gargalo $s=1$ (12:00 -- 27:00 | 15,0 min)}{Objetivo: conduzir integralmente o Motor Global --- enunciar e provar o Critério Enviesado de Beck ($\Delta_B \ge bW^* \ge \Delta_M$), provar o Teorema~3.4 nos cortes de $K_n$ em duas faixas e diagnosticar o gargalo $s=1$, entregando o bastão ao Lucas pontualmente aos \textbf{27:00}.}
 
 % --- FRAME 6 ---
-\frameblock{6}{Critério Enviesado de Beck (1982)}{14:00 -- 17:00 (3,0 min)}{Apresentador 1}
+\frameblock{6}{Critério de Beck para Jogos Enviesados (1982)}{12:00 -- 14:30 (2,5 min)}{Arthur}
 
 \begin{falabox}
   \begin{itemize}
-    \item Emende direto da tabela de inversão do Frame~5 (\emph{``Prometi um potencial enviesado; aqui está ele''}) e apresente o \textbf{Teorema~3.1 (Beck, 1982)} para um jogo $(a:b)$ geral sobre $(X,\cF)$: Breaker vence se $\sum_{A\in\cF} (1+b)^{-|A|/a} < \frac{1}{1+b}$ (quando Maker começa) ou $< 1$ (quando Breaker começa).
-    \item Aponte a definição do potencial ponderado logo abaixo: definindo $\lambda := (1+b)^{1/a}$ (de modo que $\lambda^a = 1+b$ e $\lambda^a - 1 = b$), temos
-      \[
-        \Phi(M,B) = \sum_{\substack{A\in\cF \\ A\cap B=\emptyset}} \lambda^{-|A\setminus M|} = \sum_{\substack{A\in\cF \\ A\cap B=\emptyset}} (1+b)^{-|A\setminus M|/a}.
-      \]
-      Destaque que para $a=b=1$ temos $\lambda = 2$, reencontrando exatamente Erdős--Selfridge!
-    \item \textbf{Separe oralmente a Intuição da Balança (Clique 2) da Prova Formal:}
+    \item \textbf{Receba o bastão do Otávio:} \emph{``Obrigado, Otávio! Acabamos de converter conectividade em bloquear cortes num jogo $(b:1)$. Para resolver jogos enviesados $(a:b)$ gerais, entra o Critério Enviesado de Beck (1982).''}
+    \item Enuncie o \textbf{Teorema 3.1}: em $(a:b)$ sobre $(X,\cF)$, Breaker vence se $\sum_{A\in\cF}(1+b)^{-|A|/a} < \frac{1}{1+b}$ (Maker começa) ou $< 1$ (Breaker começa). Aponte o potencial ponderado $\Phi(M,B) = \sum_{A\cap B=\emptyset} \lambda^{-|A\setminus M|}$ com $\lambda := (1+b)^{1/a}$ ($\lambda^a = 1+b$), destacando que $a=b=1$ recupera $\lambda = 2$.
+    \item \textbf{Separe oralmente Intuição da Balança (Clique 2) de Prova Formal:}
       \begin{itemize}
-        \item \emph{Intuição heurística (diagrama da balança):} em uma rodada, Breaker faz $b$ bloqueios gulosos ($\approx -b$), podendo neutralizar uma multiplicação total por $1+b$ (salto $+b$) do turno de Maker. Como Maker tem $a$ sublances, cada sublance pode multiplicar pesos por $\lambda = (1+b)^{1/a}$.
-        \item \emph{Compromisso de rigor (caixa âmbar inferior):} \emph{``Essa balança explica de onde vem a fórmula, mas não é uma prova --- porque Maker pode concentrar vários de seus $a$ lances no mesmo conjunto $A$, e Breaker atualiza os pesos a cada sublance. Vamos demonstrar o teorema com rigor completo agora, nos Frames~7 e~8!''}
+        \item \emph{Intuição (balança):} $b$ bloqueios gulosos de Breaker compensam o fator multiplicativo $1+b$ (salto $+b$) do turno de Maker; repartido em $a$ sublances, cada lance multiplica pesos por $\lambda = (1+b)^{1/a}$.
+        \item \emph{Compromisso de rigor (caixa âmbar):} \emph{``A balança dá a intuição, mas não prova nada porque Maker pode concentrar vários lances no mesmo conjunto $A$ e Breaker atualiza os pesos a cada sublance. Vamos demonstrar rigorosamente agora nos Frames~7 e~8.''}
       \end{itemize}
   \end{itemize}
 \end{falabox}
 
 \begin{visualbox}
   \begin{itemize}
-    \item \textbf{Clique 1:} Teorema~3.1, caixa do potencial $\Phi(M,B)$ à esquerda e balança superior do caso $(1:1)$ à direita.
-    \item \textbf{Clique 2:} balança inferior do caso $(a:b)$ à direita + faixa âmbar em largura total na base separando intuição e roteiro da prova formal.
+    \item \textbf{Clique 1:} Teorema~3.1, caixa de $\Phi(M,B)$ e balança superior $(1:1)$.
+    \item \textbf{Clique 2:} balança inferior $(a:b)$ + faixa âmbar na base (\emph{Intuição vs.\ Demonstração}) separando intuição e roteiro da prova.
   \end{itemize}
 \end{visualbox}
 
 \begin{mathbox}
   \begin{itemize}
-    \item \textbf{Checagem de sanidade nos extremos de $(a:b)$:}
-      \begin{itemize}
-        \item Se $a=1, b\ge 1$ (jogo $(1:b)$): $\lambda = 1+b$, peso $(1+b)^{-|A|}$.
-        \item Se $a\ge 1, b=1$ (jogo $(a:1)$, como o nosso jogo dual de cortes com $a_{\mathrm{aux}}=b$!): $\lambda = 2^{1/a}$, base $1+1 = 2$, peso $2^{-|A|/a}$.
-      \end{itemize}
+    \item \textbf{Casos extremos:} $(1:b) \Rightarrow \lambda = 1+b$; $(a:1)$ (nosso jogo auxiliar de cortes com $a_{\mathrm{aux}}=b$!) $\Rightarrow \lambda = 2^{1/a}$, base $1+1=2$, peso $2^{-|A|/a}$.
   \end{itemize}
 \end{mathbox}
 
 \begin{alertbox}
   \begin{itemize}
-    \item Não tente fazer a conta telescópica ou de convexidade ainda no Frame~6; deixe o público ver os dois cartões limpos nos Frames~7 e~8.
+    \item Não antecipe a conta telescópica nem a convexidade no Frame~6; mantenha ritmo firme para fechar em \textbf{14:30} e proteger os três slides densos seguintes (7--9).
   \end{itemize}
 \end{alertbox}
 
 % --- FRAME 7 ---
-\frameblock{7}{Prova Formal de Beck --- Parte 1: A Queda $\Delta_B$}{17:00 -- 20:30 (3,5 min)}{Apresentador 1}
+\frameblock{7}{Demonstração do Teorema de Beck (1/2)}{14:30 -- 18:00 (3,5 min)}{Arthur}
 
 \begin{falabox}
   \begin{itemize}
-    \item \textbf{Leia a barra de estado:} jogo $(a:b)$ em $(X,\cF)$; analisamos um par consecutivo de turnos \textbf{Breaker ($b$ lances) seguido de Maker ($a$ lances)} para manter o invariante $\Phi(M,B) < 1$ via escolha gulosa sequencial.
-    \item \textbf{Clique 1 (Cartão 1):} fixe o estado $(M,B)$ antes do turno de Breaker. Defina o peso local $w_{M,B}(z) := \sum_{A\text{ ativo}\ni z} \lambda^{-|A\setminus M|}$. Enfatize a palavra \textbf{sequencial}: Breaker não escolhe um conjunto de $b$ elementos de uma vez; ele escolhe $y_1$, atualiza os conjuntos ativos para $B^{(1)} = B\cup\{y_1\}$, recalcula os pesos, escolhe $y_2$ guloso em $w_{M,B^{(1)}}$, e assim até $B^{(b)}$.
-    \item \textbf{Clique 2 (Cartão 2):} como marcar $y_j$ mata exatamente os conjuntos ainda ativos que contêm $y_j$, a queda no $j$-ésimo sublance é exata: $\Phi(M,B^{(j-1)}) - \Phi(M,B^{(j)}) = w_{M,B^{(j-1)}}(y_j)$. Somando os $b$ sublances, $\Delta_B = \sum_{j=1}^b w_{M,B^{(j-1)}}(y_j)$.
-    \item \textbf{Clique 3 (Cartão 3 --- O pulo do gato):} defina $B' := B^{(b)}$ (estado ao final do turno de Breaker) e chame de $W^* := \max_{v \in X\setminus(M\cup B')} w_{M,B'}(v)$ o maior peso local que sobrou disponível para Maker. Pergunte retoricamente: \emph{``Como $w_{M,B^{(j-1)}}(y_j)$ se compara com $W^*$? Ora, todo vértice $v$ livre depois de $B'$ já estava livre antes de $y_j$! Pela escolha gulosa de $y_j$, vale $w_{M,B^{(j-1)}}(y_j) \ge w_{M,B^{(j-1)}}(v)$; e como $B^{(j-1)} \subseteq B'$, bloquear novos conjuntos de $B^{(j-1)}$ até $B'$ só remove termos positivos da soma de $v$, logo $w_{M,B^{(j-1)}}(v) \ge w_{M,B'}(v)$! Tomando o máximo em $v$, cada um dos $b$ sublances de Breaker derrubou $\Phi$ em pelo menos $W^*$, provando $\boldsymbol{\Delta_B \ge b\,W^*}$!''}
+    \item \textbf{Leia a barra de estado:} jogo $(a:b)$ em $(X,\cF)$; analisamos o par \textbf{Breaker ($b$ lances) seguido de Maker ($a$ lances)} mantendo $\Phi(M,B) < 1$ via escolha gulosa sequencial.
+    \item \textbf{Clique 1 (Cartão 1):} fixe $(M,B)$ e defina $w_{M,B}(z) := \sum_{A\text{ ativo}\ni z} \lambda^{-|A\setminus M|}$. Enfatize o caráter \textbf{sequencial}: Breaker escolhe $y_1$, atualiza para $B^{(1)} = B\cup\{y_1\}$, recalcula pesos, escolhe $y_2$ guloso em $w_{M,B^{(1)}}$, até $B^{(b)}$.
+    \item \textbf{Clique 2 (Cartão 2):} cada $y_j$ zera exatamente os conjuntos ativos que o contêm, logo a queda total no turno de Breaker é exata: $\Delta_B = \sum_{j=1}^{b} w_{M,B^{(j-1)}}(y_j)$.
+    \item \textbf{Clique 3 (Cartão 3 --- O pulo do gato):} ponha $B' := B^{(b)}$ e defina a barreira pós-turno $W^* := \max_{v \in X\setminus(M\cup B')} w_{M,B'}(v)$. Para todo $v$ livre após $B'$, como $B^{(j-1)} \subseteq B'$: (i) $v$ já estava livre antes de $y_j$, logo $w_{M,B^{(j-1)}}(y_j) \ge w_{M,B^{(j-1)}}(v)$ pela escolha gulosa; (ii) bloquear conjuntos até $B'$ só remove termos positivos, logo $w_{M,B^{(j-1)}}(v) \ge w_{M,B'}(v)$. Tomando o máximo em $v$ e somando os $b$ sublances, provamos $\boldsymbol{\Delta_B \ge b\,W^*}$!
   \end{itemize}
 \end{falabox}
 
 \begin{visualbox}
   \begin{itemize}
-    \item Os 3 cartões progressivos à esquerda acendem em sincronia 1-para-1 com as 3 caixas do fluxograma vertical TikZ à direita:
-      \begin{itemize}
-        \item \textbf{Clique 1 (azul):} início em $(M,B^{(0)})$ e escolha de $y_1$ (cartão 1 ativo).
-        \item \textbf{Clique 2 (laranja):} cadeia encaixada $B^{(0)} \subset B^{(1)} \subset \dots \subset B^{(b)} = B'$ (cartão 1 esmaece, cartão 2 ativo).
-        \item \textbf{Clique 3 (verde):} barreira pós-turno $W^*$ e soma $\Delta_B \ge W^* + \dots + W^* = b\,W^*$ (cartão 3 ativo).
-      \end{itemize}
+    \item Os 3 cartões à esquerda sincronizam 1-para-1 com o fluxograma vertical TikZ à direita:
+      \textbf{Clique 1} (início em $B^{(0)}$ e $y_1$),
+      \textbf{Clique 2} (cadeia $B^{(0)}\subset\dots\subset B^{(b)}=B'$),
+      \textbf{Clique 3} (barreira $W^*$ e soma $\Delta_B \ge b\,W^*$).
   \end{itemize}
 \end{visualbox}
 
 \begin{mathbox}
   \begin{itemize}
-    \item \textbf{Caso de borda (fim de tabuleiro):} se durante o turno de Breaker restarem menos de $b$ elementos livres em $X\setminus(M\cup B)$, Breaker reivindica todos os elementos restantes, o potencial apenas decresce ($\Delta_B \ge 0$), Maker não tem mais jogadas e a partida termina imediatamente com $\Phi < 1$.
+    \item \textbf{Borda de fim de jogo:} se restarem menos de $b$ elementos livres durante o turno de Breaker, ele toma todos, $\Phi$ apenas cai e a partida encerra imediatamente com $\Phi < 1$.
   \end{itemize}
 \end{mathbox}
 
-\begin{alertbox}
+\begin{riskbox}[Gargalo 2/4: Início da Sequência Algébrica Densa (Frames 7--9)]
   \begin{itemize}
-    \item Certifique-se de que a plateia fixou a definição de $W^*$: ela é medida no estado intermediário $(M,B')$ \textbf{entre} o turno de Breaker e o turno de Maker. Isso torna o Frame~8 cristalino!
+    \item Garanta que a plateia fixou que $W^*$ é medido no estado intermediário $(M,B')$ entre os dois turnos, mas não repita a desigualdade $w_{M,B^{(j-1)}}(y_j) \ge w_{M,B'}(v)$ mais de uma vez. Meta de saída: \textbf{18:00}.
   \end{itemize}
-\end{alertbox}
+\end{riskbox}
 
 % --- FRAME 8 ---
-\frameblock{8}{Prova Formal de Beck --- Parte 2: $\Delta_M$ e Fechamento}{20:30 -- 24:00 (3,5 min)}{Apresentador 1}
+\frameblock{8}{Demonstração do Teorema de Beck (2/2)}{18:00 -- 21:30 (3,5 min)}{Arthur}
 
 \begin{falabox}
   \begin{itemize}
-    \item \textbf{Clique 1 (Cartão 4 --- Sublances de Maker):} agora é a vez de Maker responder a partir de $(M,B')$, escolhendo $a' \le a$ elementos livres distintos $x_1,\dots,x_{a'}$, formando $M^{(k)} = M^{(k-1)}\cup\{x_k\}$. No $k$-ésimo sublance $x_k$, todo conjunto ativo $A$ ($A\cap B'=\emptyset$) contendo $x_k$ multiplica seu peso atual por $\lambda$, aumentando em $(\lambda - 1)\lambda^{-|A\setminus M^{(k-1)}|}$.
-    \item Aponte a cota limpa do expoente: como $M^{(k-1)}$ tem apenas $k-1$ elementos além de $M$, faltam em $A$ pelo menos $|A\setminus M| - (k-1)$ elementos, logo $\lambda^{-|A\setminus M^{(k-1)}|} \le \lambda^{k-1}\lambda^{-|A\setminus M|}$. Somando sobre os conjuntos ativos contendo $x_k$, aparece exatamente $w_{M,B'}(x_k) \le W^*$, dando $\Delta_M^{(k)} \le (\lambda - 1)\lambda^{k-1} W^*$.
-    \item \textbf{Clique 2 (Cartão 5 --- Telescopagem):} \emph{``Agora somamos de $k=1$ até $a'$: $(\lambda-1)\sum_{k=1}^{a'} \lambda^{k-1}$ é uma soma telescópica exata que vale $\lambda^{a'} - 1 \le \lambda^a - 1$! E quanto vale $\lambda^a - 1$? Pela nossa escolha $\lambda = (1+b)^{1/a}$, vale exatamente $(1+b) - 1 = b$! Portanto $\Delta_M \le b\,W^* \le \Delta_B$, e o potencial jamais cresce na rodada!''} Mencione em uma frase a nota no rodapé do cartão: essa soma telescópica equivale geometricamente à convexidade de $t \mapsto (1+b)^{t/a}$ abaixo da secante $\frac{b}{a}t$ em $[0,a]$.
-    \item \textbf{Clique 3 (Caixa 6 --- Abertura e Contradição):} feche os dois casos de quem começa:
-      \begin{itemize}
-        \item Se Breaker começa ($\Phi_0 < 1$), os pares $(\text{Breaker}, \text{Maker})$ mantêm $\Phi \le \Phi_0 < 1$.
-        \item Se Maker começa ($\Phi_0 < \frac{1}{1+b}$), no 1\textordmasculine\ turno ($a$ lances) cada termo cresce por no máximo $\lambda^a = 1+b$, dando $\Phi(M_1,\emptyset) \le (1+b)\Phi_0 < 1$, e daí em diante voltamos aos pares $(\text{Breaker}, \text{Maker})$.
-        \item Contradição final: se Maker completasse $A^*\in\cF$, $A^*$ estaria ativo com $|A^*\setminus M|=0 \implies \Phi \ge \lambda^0 = 1$, absurdo! $\blacksquare$
-      \end{itemize}
+    \item \textbf{Clique 1 (Cartão 4 --- Sublances de Maker):} a partir de $(M,B')$, Maker joga $a' \le a$ elementos distintos $x_1,\dots,x_{a'}$, com $M^{(k)} = M^{(k-1)}\cup\{x_k\}$. No $k$-ésimo sublance $x_k$, todo conjunto ativo $A\ni x_k$ multiplica de peso por $\lambda$ (acréscimo $(\lambda-1)\lambda^{-|A\setminus M^{(k-1)}|}$). Como $M^{(k-1)}$ adiciona no máximo $k-1$ peças além de $M$, temos $|A\setminus M^{(k-1)}| \ge |A\setminus M| - (k-1)$, logo $\lambda^{-|A\setminus M^{(k-1)}|} \le \lambda^{k-1}\lambda^{-|A\setminus M|}$. Somando sobre $A$ ativo contendo $x_k$, resulta $\Delta_M^{(k)} \le (\lambda-1)\lambda^{k-1}w_{M,B'}(x_k) \le (\lambda-1)\lambda^{k-1}W^*$.
+    \item \textbf{Clique 2 (Cartão 5 --- Soma telescópica):} somando de $k=1$ até $a'$, a soma geométrica telescopa exatamente:
+      \[
+        \Delta_M \;\le\; W^*\sum_{k=1}^{a'}(\lambda-1)\lambda^{k-1} \;=\; (\lambda^{a'}-1)W^* \;\le\; (\lambda^a - 1)W^* \;=\; b\,W^* \;\le\; \Delta_B,
+      \]
+      pois $\lambda^a = 1+b$! Logo $\Phi$ nunca aumenta na rodada. \emph{(Apenas cite em uma frase que isso equivale geometricamente à convexidade de $t \mapsto (1+b)^{t/a}$ em $[0,a]$.)}
+    \item \textbf{Clique 3 (Caixa 6 --- Abertura e Contradição):} se Breaker começa ($\Phi_0 < 1$), os pares mantêm $\Phi < 1$; se Maker começa ($\Phi_0 < \frac{1}{1+b}$), no 1\textordmasculine\ turno cada termo cresce por $\le \lambda^a = 1+b$, dando $\Phi(M_1,\emptyset) \le (1+b)\Phi_0 < 1$, e depois pareamos $(\text{Breaker},\text{Maker})$. Se Maker completasse $A^*\in\cF$, teríamos $\Phi \ge \lambda^0 = 1$, contradição! $\blacksquare$
   \end{itemize}
 \end{falabox}
 
 \begin{visualbox}
   \begin{itemize}
-    \item \textbf{Clique 1:} Cartão~4 azul com o controle de $\Delta_M^{(k)}$ em função de $w_{M,B'}(x_k) \le W^*$.
-    \item \textbf{Clique 2:} Cartão~4 esmaece; acende Cartão~5 verde com a soma telescópica fechando $\Delta_M \le b\,W^* \le \Delta_B$ e a nota sobre convexidade.
-    \item \textbf{Clique 3:} Cartão~5 esmaece; abre a caixa de teorema final com os dois casos de abertura e o Q.E.D. ($\blacksquare$).
+    \item \textbf{Clique 1:} Cartão~4 azul ($\Delta_M^{(k)} \le (\lambda-1)\lambda^{k-1}W^*$).
+    \item \textbf{Clique 2:} Cartão~5 verde (telescopagem fechando $\Delta_M \le b\,W^* \le \Delta_B$).
+    \item \textbf{Clique 3:} caixa de fechamento com os dois casos de abertura e $\blacksquare$.
   \end{itemize}
 \end{visualbox}
 
 \begin{mathbox}
   \begin{itemize}
-    \item \textbf{Equivalência detalhada Telescopagem $\leftrightarrow$ Convexidade:} na abordagem por conjunto (apostila, Seção~3.1), se $t_A := |A \cap \{x_1,\dots,x_{a'}\}| \in \{0,\dots,a\}$, a variação exata de Maker é $\Delta_M = \sum_{A\text{ ativo}} \lambda^{-|A\setminus M|}(\lambda^{t_A} - 1)$. Como $\lambda^t - 1$ é convexa em $[0,a]$ e zera em $t=0$, vale $\lambda^{t_A} - 1 \le \frac{\lambda^a - 1}{a} t_A = \frac{b}{a}\sum_{k=1}^{a'} \mathbf{1}_{x_k\in A}$. Trocando a ordem da soma: $\Delta_M \le \frac{b}{a}\sum_{k=1}^{a'} w_{M,B'}(x_k) \le \frac{b}{a}\cdot a'\,W^* \le b\,W^*$. Ambas as provas dão exatamente a mesma cota $b\,W^*$ (e a prova por conjunto mostra até $\frac{a'}{a}bW^*$!).
+    \item \textbf{Guarde para Q2 (não expandir no slide!):} na leitura por convexidade, com $t_A = |A \cap X_M| \in [0,a]$, vale $(1+b)^{t_A/a}-1 \le \frac{b}{a}t_A$, somando $\Delta_M \le \frac{b}{a}\sum_{k=1}^{a'} w_{M,B'}(x_k) \le b\,W^*$.
   \end{itemize}
 \end{mathbox}
 
-\begin{alertbox}
+\begin{riskbox}[CONTINGÊNCIA C2 (2/5) --- Economia: até 0,75 min]
   \begin{itemize}
-    \item Celebre brevemente o fechamento da primeira grande demonstração do dia (por volta do minuto $24:00$) antes de aplicá-la imediatamente aos cortes de $K_n$ no Frame~9.
+    \item \textbf{Regra permanente de proteção do relógio:} prove $\Delta_M \le b\,W^*$ \textbf{exclusivamente pela soma telescópica}. Se o relógio passar de \textbf{20:30} no Clique~2, não comente a nota de convexidade e vá direto ao Clique~3 (casos de abertura e contradição).
   \end{itemize}
-\end{alertbox}
+\end{riskbox}
 
 % --- FRAME 9 ---
-\frameblock{9}{Aplicação aos Cortes de $K_n$ (Teorema 3.4)}{24:00 -- 27:30 (3,5 min)}{Apresentador 1}
+\frameblock{9}{Vitória de Maker em $K_n$ (Teorema 3.4)}{21:30 -- 25:00 (3,5 min)}{Arthur}
 
 \begin{falabox}
   \begin{itemize}
-    \item Aponte o selo verde no topo (\texttt{Maker da conectividade = Cut-Breaker}) e faça a substituição no Teorema de Beck: no jogo auxiliar sobre $\cC$, temos $a_{\mathrm{aux}} = b$, $b_{\mathrm{aux}} = 1$, e o bloqueador (\emph{Cut-Breaker} = Maker original) \textbf{começa}! Logo a base é $1 + b_{\mathrm{aux}} = 2$, o limiar é $< 1$, e basta mostrar que $\Sigma_n := \sum_{A\in\cC} 2^{-|A|/B} \to 0$ para
+    \item Aponte o selo verde (\texttt{Maker da conectividade = Cut-Breaker}) e plugue a tradução do Otávio no Teorema~3.1: $a_{\mathrm{aux}} = b$, $b_{\mathrm{aux}} = 1$, bloqueador começa $\implies$ base $1+1=2$, limiar $< 1$. Fixado $\epsilon\in(0,1)$, tomamos
       \[
         B \;:=\; (1-\epsilon)\frac{n}{\log_2 n} \;=\; (1-\epsilon)\ln 2 \cdot \frac{n}{\ln n}.
       \]
-    \item \textbf{Clique 1 (Montagem binomial):} como $\delta(S) = \delta(V\setminus S)$, parametrizamos todo corte pelo lado menor $1 \le |S| = s \le \lfloor n/2\rfloor$. Há no máximo $\binom{n}{s} \le \left(\frac{en}{s}\right)^s$ cortes de índice $s$, cada um com $|A| = s(n-s)$ arestas, resultando em $\Sigma_n \le \sum_{s=1}^{\lfloor n/2\rfloor} \left(\frac{en}{s}\,2^{-(n-s)/B}\right)^s$.
-    \item \textbf{Clique 2 (Faixa 1 --- Cortes pequenos, $1 \le s \le \frac{\epsilon}{2}n$):} \emph{``Por que não podemos estimar tudo de uma só vez? Porque para $s=1$ o fator $\frac{en}{s} = en$ cresce linearmente com $n$! Mas quando $s \le \frac{\epsilon}{2}n$, temos $n-s \ge (1-\epsilon/2)n$, logo $\frac{n-s}{B} \ge \frac{1-\epsilon/2}{1-\epsilon}\log_2 n = (1+\eta)\log_2 n$ com $\eta = \frac{\epsilon}{2(1-\epsilon)} > 0$. Isso dá $2^{-(n-s)/B} \le n^{-(1+\eta)}$, que esmaga o fator $en$ deixando $e\,n^{-\eta} \to 0$, e a série geométrica converge para $\Sigma_n^{(1)} \le 2e\,n^{-\eta} \to 0$!''}
-    \item \textbf{Clique 3 (Faixa 2 --- Cortes grandes, $\frac{\epsilon}{2}n < s \le \lfloor n/2\rfloor$):} \emph{``Já para $s > \frac{\epsilon}{2}n$, o pré-fator $\frac{en}{s} < \frac{2e}{\epsilon}$ vira uma constante limitada! Enquanto isso, $n-s \ge \frac{n}{2}$ faz $2^{-(n-s)/B} \le n^{-\frac{1}{2(1-\epsilon)}} \to 0$. Para $n$ grande a base dentro dos parênteses cai abaixo de $1/2$, dando $\Sigma_n^{(2)} \le n\cdot 2^{-\epsilon n/2} \to 0$. Logo $\Sigma_n < 1$ e Maker conecta $K_n$ para todo $b \le (1-\epsilon)\ln 2 \cdot \frac{n}{\ln n}$!''}
+    \item \textbf{Clique 1 (Montagem binomial):} indexando cada corte pelo lado menor $1 \le |S| = s \le \lfloor n/2\rfloor$, temos $|A| = s(n-s)$ e $\binom{n}{s} \le \left(\frac{en}{s}\right)^s$, dando $\Sigma_n \le \sum_{s=1}^{\lfloor n/2\rfloor}\left(\frac{en}{s}\,2^{-(n-s)/B}\right)^s = \Sigma_n^{(1)} + \Sigma_n^{(2)}$.
+    \item \textbf{Clique 2 (Faixa 1 --- Cortes pequenos, $1 \le s \le \frac{\epsilon}{2}n$):} como $n-s \ge (1-\epsilon/2)n$, o expoente supera $(1+\eta)\log_2 n$ (com $\eta = \frac{\epsilon}{2(1-\epsilon)} > 0$), logo $2^{-(n-s)/B} \le n^{-(1+\eta)}$ esmaga o fator linear $en$, deixando uma série geométrica de razão $e\,n^{-\eta} \to 0$ ($\Sigma_n^{(1)} \le 2e\,n^{-\eta} \to 0$).
+    \item \textbf{Clique 3 (Faixa 2 --- Cortes grandes, $\frac{\epsilon}{2}n < s \le \lfloor n/2\rfloor$):} aqui $\frac{en}{s} < \frac{2e}{\epsilon}$ vira constante e $n-s \ge n/2$ faz $2^{-(n-s)/B} \le n^{-1/[2(1-\epsilon)]} \to 0$; com a base abaixo de $1/2$, $\Sigma_n^{(2)} \le n\cdot(1/2)^{\epsilon n/2} \to 0$. Logo $\Sigma_n \to 0 < 1$ e Maker vence para todo $b \le (1-\epsilon)\ln 2 \cdot \frac{n}{\ln n}$! $\blacksquare$
   \end{itemize}
 \end{falabox}
 
 \begin{visualbox}
   \begin{itemize}
-    \item \textbf{Clique 1:} cabeçalho de substituição e desigualdade binomial $\Sigma_n = \Sigma_n^{(1)} + \Sigma_n^{(2)}$.
-    \item \textbf{Clique 2:} coluna esquerda (caixa azul) com a Faixa~1 ($1 \le s \le \frac{\epsilon}{2}n$) e decaimento polinomial $2e\,n^{-\eta} \to 0$.
-    \item \textbf{Clique 3:} coluna direita (caixa verde) com a Faixa~2 ($\frac{\epsilon}{2}n < s \le \lfloor n/2\rfloor$) e decaimento exponencial $n\cdot(1/2)^{\epsilon n/2} \to 0$.
+    \item \textbf{Clique 1:} substituição de Beck e desigualdade binomial $\Sigma_n = \Sigma_n^{(1)} + \Sigma_n^{(2)}$.
+    \item \textbf{Clique 2:} coluna esquerda azul (Faixa~1, decaimento polinomial $2e\,n^{-\eta}\to 0$).
+    \item \textbf{Clique 3:} coluna direita verde (Faixa~2, decaimento exponencial $n(1/2)^{\epsilon n/2}\to 0$).
   \end{itemize}
 \end{visualbox}
 
 \begin{mathbox}
   \begin{itemize}
-    \item \textbf{Por que usamos letra maiúscula $B$ aqui?} No Teorema~3.4 da apostila, provamos $\sum_{A\in\cC} 2^{-|A|/B} < 1$ para qualquer parâmetro real $0 < B \le (1-\epsilon)\ln 2 \cdot \frac{n}{\ln n}$. Hoje escolhemos $B = b$ inteiro para concluir a vitória de Maker em $K_n$; \textbf{amanhã (18/12)}, passaremos exatamente esse $B$ real como hipótese (H1) do Teorema~5 de Stojaković--Szabó!
-    \item \textbf{Conversão de logaritmos:} $\frac{1}{\log_2 n} = \frac{\ln 2}{\ln n} \approx \frac{0{,}6931}{\ln n}$, pois $\log_2 n = \frac{\ln n}{\ln 2}$.
+    \item \textbf{Por que letra maiúscula $B$?} O Teorema~3.4 vale para $B$ real; hoje fazemos $B = b$ inteiro para conectar $K_n$; amanhã (18/12) esse mesmo $B$ entra na hipótese (H1) do Teorema~5 e o fator $\ln 2$ se cancelará em (H3)!
+  \end{itemize}
+\end{mathbox}
+
+\begin{riskbox}[Gargalo 2/4: Ritmo na Álgebra das Duas Faixas]
+  \begin{itemize}
+    \item Não refaça passo a passo a manipulação de $\frac{1-\epsilon/2}{1-\epsilon} = 1 + \eta$ em voz alta — ela já está limpa na caixa azul. Foque no mecanismo: \emph{``na Faixa~1 o expoente vence $en$; na Faixa~2 $\frac{en}{s}$ vira constante''}. Meta de saída: \textbf{25:00}.
+  \end{itemize}
+\end{riskbox}
+
+% --- FRAME 10 ---
+\frameblock{10}{O Gargalo dos Cortes Pequenos ($s = 1$)}{25:00 -- 27:00 (2,0 min)}{Arthur}
+
+\begin{falabox}
+  \begin{itemize}
+    \item \textbf{Clique 1 (Contraste dos extremos):} compare os dois lados do espectro de $\cC$:
+      \begin{itemize}
+        \item Em $s = \lfloor n/2\rfloor$ (bipartições), há até $2^n$ cortes mas cada um tem $\approx n^2/4$ arestas: $2^n\cdot 2^{-n^2/(4b)} < 1$ só exigiria $b \lesssim n/4$, muito folgado!
+        \item Em $s = 1$ (isolar $1$ único vértice), há apenas $n$ cortes de tamanho $n-1$: $n\cdot 2^{-(n-1)/b} < 1$ impõe $b \lesssim \frac{n}{\log_2 n} = \ln 2 \cdot \frac{n}{\ln n}$!
+      \end{itemize}
+    \item \textbf{Clique 2 --- Pergunta estratégica 2/3 + PASSAGEM DE BASTÃO AO LUCAS (27:00, pausa de 2--3 s):}
+      \emph{``Quem travou toda a soma global de Beck foram os $n$ cortes locais $s=1$ (isolar um vértice), com custo $\ln 2$ vindo da base $2$. Fica a pergunta de virada: esse denominador $\ln n$ é limitação da nossa técnica global de potencial, ou \textbf{Breaker realmente consegue isolar um vértice localmente} acima de $(1+\epsilon)\frac{n}{\ln n}$? Passo a palavra ao \textbf{Lucas}, que traz o Motor Local: os Box Games!''}
+  \end{itemize}
+\end{falabox}
+
+\begin{visualbox}
+  \begin{itemize}
+    \item \textbf{Clique 1:} cartão laranja ($s=1$: \emph{GARGALO REAL DA SOMA!}) vs.\ cartão verde ($s=\lfloor n/2\rfloor$: folgado em $n/4$).
+    \item \textbf{Clique 2:} caixa âmbar (\emph{Custo da Base $2$ e Questão Natural}) com o custo $\ln 2$ e a pergunta de transição para o Bloco~3.
+  \end{itemize}
+\end{visualbox}
+
+\begin{mathbox}
+  \begin{itemize}
+    \item \textbf{Ponte com grafos aleatórios:} no processo de Erdős--Rényi, o grafo também se conecta exatamente no instante (\emph{hitting time}) em que desaparece o último vértice isolado ($s=1$).
+  \end{itemize}
+\end{mathbox}
+
+\begin{riskbox}[CHECKPOINT DURO 2: 27:00 + CONTINGÊNCIA C3 (3/5) --- Economia: até 0,75 min]
+  \begin{itemize}
+    \item \textbf{Gatilho:} se abrir o Frame~10 depois de \textbf{25:45}, aponte apenas $s=1 \Rightarrow \frac{n}{\log_2 n}$ contra $s=n/2 \Rightarrow \frac{n}{4}$ no diagrama e lance imediatamente a pergunta de passagem ao Lucas (que já deve estar posicionado).
+  \end{itemize}
+\end{riskbox}
+
+% ============================================================================
+% BLOCO 3 — LUCAS (FRAMES 11 A 15 | 27:00 -- 40:00 | 13,0 MIN)
+% ============================================================================
+\blockbanner{BLOCO 3 \textemdash{} FRAMES 11 A 15 (12 TELAS)}{Lucas Borges: Motor Local --- \emph{Box Game} (Teo.\ 5.1) e Isolamento em $K_n$ (Teo.\ 5.2) (27:00 -- 40:00 | 13,0 min)}{Objetivo: conduzir integralmente o Motor Local --- enunciar e demonstrar o Critério do \emph{Box Game} (separando heurística $b\ln k$ da prova discreta via $\mu_m$) e aplicá-lo sem troca de apresentador para provar o isolamento em dois estágios em $K_n$ (Teorema~5.2), devolvendo o bastão ao Otávio pontualmente aos \textbf{40:00}.}
+
+% --- FRAME 11 ---
+\frameblock{11}{O \emph{Box Game} de Chvátal--Erdős (1978)}{27:00 -- 29:00 (2,0 min)}{Lucas}
+
+\begin{falabox}
+  \begin{itemize}
+    \item \textbf{Receba o bastão do Arthur:} \emph{``Obrigado, Arthur! Para testar se Breaker consegue mesmo explorar o gargalo $s=1$ localmente, cumprimos a segunda promessa do Seminário~1: o Box Game de Chvátal e Erdős (1978).''}
+    \item \textbf{Leia a barra de estado:} \emph{Box Game} $(b:1)$ sobre $k \ge 2$ caixas \textbf{disjuntas} $A_1,\dots,A_k$ de tamanhos $|A_i| \le s$; \emph{BoxBreaker} (ou \emph{BoxMaker}) começa; \emph{BoxMaker} marca $b$ elementos/turno e vence ao preencher $1$ caixa inteira; \emph{BoxBreaker} marca $1$ elemento/turno e destrói aquela caixa.
+    \item Enuncie o \textbf{Teorema 5.1}: se $s \le (b-1)H_{k-1} + 1$ (em particular $s \le (b-1)H_{k-1}$), onde $H_{k-1} = \sum_{i=1}^{k-1}\frac{1}{i} = \ln(k-1) + \gamma + o(1)$, \textbf{\emph{BoxMaker} vence mesmo com \emph{BoxBreaker} começando}!
+    \item \textbf{Clique 2 (Alerta firme de inversão de papéis --- aponte o selo laranja!):} \emph{``Atenção aos crachás: agora o \textbf{Breaker} da conectividade ($b$ lances) atua como \textbf{BoxMaker} (quer fechar a estrela de um vértice para isolá-lo), e o \textbf{Maker} ($1$ lance, abrindo!) atua como \textbf{BoxBreaker} (1 aresta salva o vértice). O artigo de 1978 tinha Breaker abrindo, mas nosso enunciado já cobre Maker abrindo!''}
+  \end{itemize}
+\end{falabox}
+
+\begin{visualbox}
+  \begin{itemize}
+    \item \textbf{Clique 1:} Teorema~5.1 + papel de \emph{BoxMaker}.
+    \item \textbf{Clique 2:} papel de \emph{BoxBreaker} + caixa âmbar à direita com a nota de 1978 e tabela de tradução.
+  \end{itemize}
+\end{visualbox}
+
+\begin{mathbox}
+  \begin{itemize}
+    \item \textbf{Caso $b=1$ na forma $+1$:} $s \le 1$ com $k\ge 2$; mesmo se \emph{BoxBreaker} destruir $1$ caixa, resta $\ge 1$ caixa de tamanho $\le 1$, vencida por \emph{BoxMaker} imediatamente.
   \end{itemize}
 \end{mathbox}
 
 \begin{alertbox}
   \begin{itemize}
-    \item Destaque visualmente o fator $\ln 2 \approx 0{,}693$: ele voltará no Frame~16 (Gebauer--Szabó) e será protagonista de um cancelamento algébrico exato amanhã na prova do Teorema~9!
-  \end{itemize}
-\end{alertbox}
-
-% --- FRAME 10 ---
-\frameblock{10}{Diagnóstico do Gargalo em $K_n$ e Virada para o Local}{27:30 -- 29:00 (1,5 min)}{Apresentador 1}
-
-\begin{falabox}
-  \begin{itemize}
-    \item \textbf{Clique 1 (Contraste dos extremos):} compare os dois cartões do diagrama TikZ:
-      \begin{itemize}
-        \item No extremo direito ($s = \lfloor n/2\rfloor$, cortes balanceados que partem $K_n$ ao meio), há até $2^n$ cortes, mas cada corte tem $\approx n^2/4$ arestas! Para $2^n \cdot 2^{-n^2/(4b)} < 1$, bastaria $b < n/4$ --- linear em $n$, sem nenhum $\ln n$ no denominador!
-        \item No extremo esquerdo ($s = 1$, estrelas que isolam $1$ único vértice), há apenas $n$ cortes, mas cada um tem só $n-1$ arestas: $n\cdot 2^{-(n-1)/b} < 1$ exige $b < \frac{n-1}{\log_2 n} = \ln 2 \cdot \frac{n-1}{\ln n}$!
-      \end{itemize}
-    \item \textbf{Clique 2 --- Pergunta estratégica 2/3 e Passagem de bastão para o Apresentador~2 (pausa de 2--3s):}
-      \emph{``Olhem que revelação estrutural: quem travou toda a soma exponencial de Beck foram os cortes de tamanho $s=1$ --- o risco de Breaker isolar um único vértice! Fica então a pergunta dramática: esse fator $\ln n$ no denominador é apenas uma limitação da nossa técnica global de potencial, ou Breaker realmente consegue explorar esse gargalo localmente e isolar um vértice? Passo o bastão ao Lucas (Apresentador~2), que vai construir a arma local de Breaker: os Box Games!''}
-  \end{itemize}
-\end{falabox}
-
-\begin{visualbox}
-  \begin{itemize}
-    \item \textbf{Clique 1:} diagrama comparativo lado a lado (cartão laranja $s=1$ rotulado \emph{GARGALO REAL DA SOMA!} vs.\ cartão verde $s=\lfloor n/2\rfloor$ folgado em $n/4$).
-    \item \textbf{Clique 2:} caixa de alerta âmbar sintetizando o custo $\ln 2$ da base $2$ e a pergunta de transição para o Bloco~2 (Apresentador~2).
-  \end{itemize}
-\end{visualbox}
-
-\begin{mathbox}
-  \begin{itemize}
-    \item \textbf{Intuição extremal:} em grafos aleatórios $G(n,p)$ próximos ao limiar $\frac{\ln n}{n}$, a obstrução primária à conectividade também são os \textbf{vértices isolados} ($s=1$): Erdős e Rényi (1959) provaram que, no processo de grafos aleatórios, o grafo torna-se conexo a.a.s.\ no exato instante (\emph{hitting time}) em que desaparece o último vértice isolado! O diagnóstico de Beck antecipa perfeitamente essa conexão.
-  \end{itemize}
-\end{mathbox}
-
-\begin{alertbox}[SLIDE COMPRIMÍVEL 2/3 (Economia: até 0,75 min)]
-  \begin{itemize}
-    \item Se o relógio passar de \textbf{28:15 min}, aponte apenas $s=1 \Rightarrow \frac{n}{\log_2 n}$ contra $s=n/2 \Rightarrow \frac{n}{4}$ no diagrama e lance imediatamente a pergunta de passagem para o Apresentador~2. Este é o \textbf{último ponto} onde o atraso acumulado do bloco de 29 min pode ser absorvido.
-  \end{itemize}
-\end{alertbox}
-
-% ============================================================================
-% BLOCO 2 — APRESENTADOR 2 (FRAMES 11 A 13)
-% ============================================================================
-\blockbanner{BLOCO 2 \textemdash{} FRAMES 11 A 13}{Apresentador 2: \emph{Box Game} (Chvátal--Erdős, 1978) --- Enunciado e Prova Formal (29:00 -- 36:30 | 7,5 min)}{Objetivo: receber a pergunta de virada do Frame~10, enunciar o Teorema~5.1 com o dicionário de inversão de papéis (Breaker = BoxMaker, Maker = BoxBreaker), separar a heurística contínua $b\ln k$ da prova formal e demonstrar o Critério do \emph{Box Game} via decaimento da média $\mu_m$, entregando o motor local pronto ao Apresentador~3.}
-
-% --- FRAME 11 ---
-\frameblock{11}{O \emph{Box Game} de Chvátal--Erdős (1978)}{29:00 -- 31:00 (2,0 min)}{Apresentador 2}
-
-\begin{falabox}
-  \begin{itemize}
-    \item \textbf{Receba o bastão do Arthur retomando a pergunta dele:} \emph{``Obrigado, Arthur! A pergunta ficou no ar: o $\ln n$ é defeito do potencial ou Breaker consegue mesmo isolar um vértice? Para responder, precisamos de um jogo novo, mais simples e totalmente local: o Box Game de Chvátal e Erdős.''}
-    \item \textbf{Leia a barra de estado:} \emph{Box Game} $(b:1)$ sobre $k \ge 2$ caixas disjuntas $A_1,\dots,A_k$ de tamanhos $|A_i| \le s$; \emph{BoxBreaker} (ou \emph{BoxMaker}) começa; \emph{BoxMaker} vence ao completar integralmente $1$ caixa; técnica são somas harmônicas $H_{k-1}$.
-    \item Explique a mecânica limpa: os $k$ conjuntos vencedores agora são \textbf{dois a dois disjuntos} (``caixas''). A cada turno, \emph{BoxMaker} reivindica $b$ elementos livres distribuídos como quiser entre as caixas ativas, enquanto \emph{BoxBreaker} reivindica $1$ elemento livre --- o que \textbf{elimina (destrói)} imediatamente aquela caixa da disputa, pois \emph{BoxMaker} jamais poderá completá-la.
-    \item Enuncie o \textbf{Teorema~5.1 (Chvátal--Erdős, 1978)}: se $s \le (b-1)H_{k-1} + 1$ (em particular, se $s \le (b-1)H_{k-1}$), onde $H_{k-1} = \sum_{i=1}^{k-1} \frac{1}{i} = \ln(k-1) + \gamma + o(1)$, então \textbf{\emph{BoxMaker} vence mesmo quando \emph{BoxBreaker} joga primeiro}!
-    \item \textbf{Clique 2 (Dicionário de papéis --- aponte o selo laranja no topo!):}
-      \emph{``Cuidado máximo com os crachás: no nosso ataque local, quem quer completar uma caixa inteira (todas as arestas de um vértice para isolá-lo) é o \textbf{Breaker} da conectividade, que tem $b$ lances --- logo \textbf{Breaker = BoxMaker}! E quem tem $1$ lance por turno (e começa jogando!) para salvar uma caixa é o \textbf{Maker} da conectividade --- logo \textbf{Maker = BoxBreaker}!''} Mencione também a nota histórica: no artigo original de 1978, Breaker começava a conectividade, mas nossa formulação com \emph{BoxBreaker} abrindo cobre automaticamente a convenção moderna em que Maker abre!
-  \end{itemize}
-\end{falabox}
-
-\begin{visualbox}
-  \begin{itemize}
-    \item \textbf{Clique 1:} caixa de teorema verde com o Teorema~5.1 + definição de \emph{BoxMaker}.
-    \item \textbf{Clique 2:} definição de \emph{BoxBreaker} + caixa de alerta âmbar à direita com a nota sobre a convenção de 1978 e a tabela de tradução de papéis.
-  \end{itemize}
-\end{visualbox}
-
-\begin{mathbox}
-  \begin{itemize}
-    \item \textbf{Verificação rápida do caso degenerado $b=1$ na forma $+1$:} se $b=1$ e $k\ge 2$, a condição $s \le (1-1)H_{k-1} + 1 = 1$ dá caixas de tamanho $\le 1$; mesmo que \emph{BoxBreaker} abra destruindo $1$ caixa, resta ao menos $1$ caixa de tamanho $\le 1$, que \emph{BoxMaker} completa no seu 1\textordmasculine\ lance! Para $b\ge 2$, a condição simplificada $s \le (b-1)H_{k-1}$ já é não vazia e mais limpa de aplicar.
-  \end{itemize}
-\end{mathbox}
-
-\begin{alertbox}[Alerta de Inversão Dupla de Papéis!]
-  \begin{itemize}
-    \item No Bloco~1 (cortes, Frames~5--10), Maker era bloqueador (\emph{Cut-Breaker}, selo verde). Agora no Bloco~2 (\emph{Box Game}), Maker continua sendo bloqueador de caixas (\emph{BoxBreaker}), mas o protagonista da vitória é Breaker atuando como construtor de $1$ caixa (\emph{BoxMaker}, selo laranja)!
+    \item Contraste visual com o Bloco~2: selo mudou de verde (\emph{Cut-Breaker}) para laranja (\emph{Breaker = BoxMaker}). Mantenha a explicação objetiva para fechar em \textbf{29:00}.
   \end{itemize}
 \end{alertbox}
 
 % --- FRAME 12 ---
-\frameblock{12}{Heurística vs.\ Prova do \emph{Box Game}}{31:00 -- 33:30 (2,5 min)}{Apresentador 2}
+\frameblock{12}{Estratégia Equilibrada no \emph{Box Game}}{29:00 -- 31:30 (2,5 min)}{Lucas}
 
 \begin{falabox}
   \begin{itemize}
-    \item \textbf{Pergunta estratégica 3/3 para a plateia (pausa de 2--3 segundos!):}
-      \emph{``Pensem como BoxMaker: vocês têm $b$ fichas por rodada e querem preencher uma caixa, mas BoxBreaker sempre vai destruir a caixa que estiver mais perto de encher! Qual é a única estratégia racional para não dar um alvo isolado a BoxBreaker --- e quanto vocês avançam por rodada à medida que as caixas vão sendo eliminadas?''}
-    \item \textbf{Clique 1 (Heurística Contínua --- rotule como intuição!):} \emph{``Jogar equilibrado! Se pudéssemos dividir $b$ continuamente entre $m$ caixas vivas, avançaríamos $b/m$ em cada caixa. Conforme BoxBreaker elimina uma caixa por turno, $m$ cai de $k-1$ para $k-2, \dots, 2, 1$, e o avanço por caixa acelera como $\frac{b}{k-1} + \frac{b}{k-2} + \dots + \frac{b}{1} = b\,H_{k-1} \approx b\ln k$. Eis a origem geométrica do $\ln n$!''}
-    \item \textbf{Clique 2 (Preparação rigorosa da Prova Formal):} monte as três engrenagens formais antes da conta algébrica do próximo slide:
+    \item \textbf{Pergunta estratégica 3/3 (pausa real de 2--3 s!):}
+      \emph{``Pensem como BoxMaker: vocês têm $b$ fichas e querem encher uma caixa, mas BoxBreaker sempre mata a mais perto de encher. Como jogar para não oferecer um alvo isolado --- e o que acontece com a velocidade por caixa conforme elas somem?''}
+    \item \textbf{Clique 1 (Heurística Contínua --- declare como intuição!):} jogando equilibrado e fracionando $b$ continuamente entre $m$ caixas vivas, cada caixa avança $b/m$; conforme $m$ cai de $k-1$ até $1$, o avanço acelera somando $b\,H_{k-1} \approx b\ln k$ --- eis a origem geométrica do $\ln n$!
+    \item \textbf{Clique 2 (Preparação da Prova Formal):}
       \begin{enumerate}
-        \item \emph{Monotonicidade (Proposição~1.2):} acrescentamos elementos fictícios (\emph{padding}) às caixas menores até todas terem tamanho exato $s$, e assumimos o pior caso: \textbf{\emph{BoxBreaker} joga primeiro}, matando uma caixa e deixando $k-1$ caixas intactas de tamanho $s$.
-        \item \emph{Estratégia equilibrada discreta:} em cada um de seus $b$ sublances, \emph{BoxMaker} retira $1$ elemento de uma caixa ativa que tenha atualmente o \textbf{maior número de elementos livres} (nivelando por cima!).
-        \item \emph{Invariante de Equilíbrio:} antes de cada turno de \emph{BoxMaker}, os números de elementos livres $x_1,\dots,x_m$ nas $m$ caixas vivas diferem entre si por \textbf{no máximo $1$}! (Vale no início porque todas valem $s$; decrementar o máximo preserva diferença $\le 1$; e remover uma caixa por \emph{BoxBreaker} também preserva diferença $\le 1$.)
+        \item \emph{Monotonicidade (\emph{padding}, Prop.~1.2):} complete caixas menores até $|A_i|=s$ e assuma o pior caso (\emph{BoxBreaker} abre eliminando $1$ caixa $\Rightarrow$ restam $k-1$ caixas de tamanho $s$).
+        \item \emph{Estratégia equilibrada:} nos $b$ sublances, \emph{BoxMaker} sempre tira $1$ elemento de uma caixa ativa com o \textbf{maior} número atual de elementos livres.
+        \item \emph{Invariante de equilíbrio:} antes de cada turno de \emph{BoxMaker}, os tamanhos livres $x_1,\dots,x_m$ das $m$ caixas ativas diferem por \textbf{no máximo $1$}.
       \end{enumerate}
   \end{itemize}
 \end{falabox}
 
 \begin{visualbox}
   \begin{itemize}
-    \item \textbf{Clique 1:} caixa âmbar da heurística contínua à esquerda; à direita, diagrama TikZ com as $k$ caixas (Caixa~1 riscada em verde como eliminada, Caixas $2,\dots,k$ subindo equilibradas em laranja) e o gráfico de barras crescentes $\frac{b-1}{k-1}, \frac{b-1}{k-2}, \dots, \frac{b-1}{2}$.
-    \item \textbf{Clique 2:} caixa azul com os 3 passos formais (monotonicidade, estratégia equilibrada e invariante de diferença $\le 1$) + chave âmbar na base do gráfico contrastando $b\,H_{k-1}$ (contínuo) vs.\ $(b-1)H_{k-1}$ (discreto).
+    \item \textbf{Clique 1:} caixa âmbar da heurística contínua à esquerda + TikZ das $k$ caixas e degraus crescentes à direita.
+    \item \textbf{Clique 2:} caixa azul com os 3 passos formais + chave inferior contrastando $b\,H_{k-1}$ vs.\ $(b-1)H_{k-1}$.
   \end{itemize}
 \end{visualbox}
 
 \begin{mathbox}
   \begin{itemize}
-    \item \textbf{Verificação indutiva do Invariante de Equilíbrio:} se $\max_i x_i - \min_i x_i \le 1$, ou todos os $x_i$ são iguais a $c$ (e após decrementar um deles ficamos com valores em $\{c-1, c\}$, diferença $1$), ou os valores pertencem a $\{c, c+1\}$ (e decrementar um elemento de valor máximo $c+1$ transforma-o em $c$, mantendo valores em $\{c, c+1\}$, diferença $\le 1$). Por indução nos $b$ sublances, o conjunto final ainda tem amplitude $\le 1$; deletar um elemento do multiconjunto nunca aumenta $\max - \min$.
+    \item \textbf{Indução do invariante:} se $\max x_i - \min x_i \le 1$, decrementar um máximo mantém a amplitude $\le 1$; remover uma caixa nunca aumenta $\max - \min$.
   \end{itemize}
 \end{mathbox}
 
 \begin{alertbox}
   \begin{itemize}
-    \item Deixe claro para a banca: ``nivelar os elementos livres restantes'' significa sempre atacar a caixa com \textbf{mais} elementos livres faltando (isto é, a caixa menos preenchida), de modo que todas fiquem igualmente próximas de zero!
+    \item Esclareça: ``maior número de elementos livres'' significa a caixa \emph{menos preenchida}, mantendo todas igualmente próximas de zero.
   \end{itemize}
 \end{alertbox}
 
 % --- FRAME 13 ---
-\frameblock{13}{Prova do \emph{Box Game}: Recorrência de $\mu_m$}{33:30 -- 36:30 (3,0 min)}{Apresentador 2}
+\frameblock{13}{Prova do \emph{Box Game} (Teorema 5.1)}{31:30 -- 35:00 (3,5 min)}{Lucas}
 
 \begin{falabox}
   \begin{itemize}
-    \item Conduza esta demonstração com calma e prazer matemático --- ela mostra exatamente de onde sai o $-1$ em $(b-1)$:
-    \item \textbf{Clique 1 (Divisão euclidiana):} antes do turno de \emph{BoxMaker}, restam $m \ge 2$ caixas vivas com soma $S_m = \sum_{i=1}^m x_i$ e média $\mu_m := S_m/m$. Após \emph{BoxMaker} retirar $b$ elementos (supondo que ainda não zerou nenhuma caixa), a nova soma é $S'_m := S_m - b$. Fazemos a divisão euclidiana por $m$:
+    \item \textbf{Clique 1 (Divisão euclidiana):} com $m \ge 2$ caixas vivas (soma $S_m$, média $\mu_m = S_m/m$), após \emph{BoxMaker} retirar $b$ elementos (sem ainda zerar nenhuma caixa), escreva $S'_m := S_m - b = qm + r$ ($q \ge 1, 0 \le r \le m-1$). Pelo invariante, há $r$ caixas de tamanho $q+1$ e $m-r$ de tamanho $q$.
+    \item \textbf{Clique 2 (Eliminação adversarial e nascimento de $b-1$):} \emph{BoxBreaker} elimina uma caixa de tamanho $\ge q$ (pior caso: tamanho $q$), deixando $S_{m-1} \le q(m-1) + r \implies \mu_{m-1} \le q + \frac{r}{m-1}$. Como $\mu_m = q + \frac{r+b}{m}$ e $r \le m-1$:
       \[
-        S'_m = qm + r, \qquad q \in \mathbb{Z}_{\ge 1},\quad 0 \le r \le m-1.
+        \mu_{m-1} - \mu_m \;\le\; \frac{r}{m-1} - \frac{r+b}{m} \;=\; \frac{r - b(m-1)}{m(m-1)} \;\le\; -\frac{b-1}{m}.
       \]
-      Pelo Invariante de Equilíbrio, os $m$ tamanhos diferem por no máximo $1$ e somam $qm+r$, logo existem exatamente $r$ caixas de tamanho $q+1$ e $m-r$ caixas de tamanho $q$!
-    \item \textbf{Clique 2 (Ataque de \emph{BoxBreaker} e nascimento de $b-1$):} \emph{``Qual é a jogada mais cruel de BoxBreaker? Destruir uma caixa de tamanho mínimo $q$ (a mais próxima do fim)! Com isso, a soma das $m-1$ caixas restantes fica $S_{m-1} \le S'_m - q = q(m-1) + r$, dando nova média $\mu_{m-1} \le q + \frac{r}{m-1}$. Mas antes da rodada tínhamos $S_m = qm + r + b$, ou seja, $\mu_m = q + \frac{r+b}{m}$. Subtraindo as duas, o $q$ cancela e sobra:}
-      \[
-        \mu_{m-1} - \mu_m \;\le\; \frac{r}{m-1} - \frac{r+b}{m} \;=\; \frac{r - b(m-1)}{m(m-1)} \;\le\; \frac{(m-1) - b(m-1)}{m(m-1)} \;=\; -\frac{b-1}{m}!
-      \]
-      \emph{Olhem a caixa âmbar à direita: foi exatamente a cota do resto inteiro $r \le m-1$ que cobrou pedágio de $1$ unidade em $b$, transformando $b$ em $b-1$!''}
-    \item \textbf{Clique 3 (Telescopagem e Exemplo):} somando de $m = k-1$ (onde $\mu_{k-1} = s$) até $m = 2$, obtemos $\mu_1 \le s - (b-1)\sum_{m=2}^{k-1}\frac{1}{m} = s - (b-1)(H_{k-1}-1)$. Como $s \le (b-1)H_{k-1} + 1$, sobra na última caixa $\mu_1 \le (b-1) + 1 = b$ elementos! No turno seguinte, \emph{BoxMaker} tem $b$ lances, zera essa última caixa e vence! Aponte em 15 segundos o mini-exemplo $k=4, s=5, b=4$ à direita para concretizar.
+      Aponte a caixa âmbar à direita: o resto $r \le m-1$ cobra no máximo $1$ unidade/rodada, trocando $b$ por $(b-1)$!
+    \item \textbf{Clique 3 (Telescopagem + virada interna para o Frame~14):} somando de $m = k-1$ ($\mu_{k-1}=s$) até $m = 2$, $\mu_1 \le s - (b-1)(H_{k-1}-1) \le b$. No turno final, \emph{BoxMaker} esvazia os $\mu_1 \le b$ elementos restantes e vence! $\blacksquare$ (Se houver folga de tempo, cite rapidamente o exemplo $k=4, s=5, b=4$.) \emph{Emende direto ao Frame~14 sem pausa:} \emph{``Com o Box Game provado, falta um detalhe: em $K_n$ as estrelas não são disjuntas! Vejamos agora como Breaker fabrica caixas disjuntas e isola um vértice.''}
   \end{itemize}
 \end{falabox}
 
 \begin{visualbox}
   \begin{itemize}
-    \item \textbf{Clique 1:} Cartão~1 azul ($S'_m = qm+r$ e configuração $\{q, q+1\}$).
-    \item \textbf{Clique 2:} Cartão~2 laranja ($\mu_{m-1} - \mu_m \le -\frac{b-1}{m}$) + caixa âmbar à direita destacando o papel de $r \le m-1$.
-    \item \textbf{Clique 3:} Cartão~3 verde (telescopagem $\mu_1 \le b$ e $\blacksquare$) + caixa-chave à direita com a partida completa para $k=4, s=5, b=4$.
+    \item \textbf{Clique 1:} Cartão~1 azul ($S'_m = qm+r$).
+    \item \textbf{Clique 2:} Cartão~2 laranja ($\mu_{m-1}-\mu_m \le -\frac{b-1}{m}$) + caixa âmbar explicando $r \le m-1$.
+    \item \textbf{Clique 3:} Cartão~3 verde (telescopagem $\mu_1 \le b$) + caixa do exemplo $k=4,s=5,b=4$.
   \end{itemize}
 \end{visualbox}
 
 \begin{mathbox}
   \begin{itemize}
-    \item \textbf{Por que podemos supor $q \ge 1$ no Passo 1?} Se $q \le 0$, como $r \le m-1 < m$, existiria ao menos uma das $m-r \ge 1$ caixas com tamanho $q \le 0$, o que significa que \emph{BoxMaker} já esvaziou uma caixa durante seus $b$ sublances e venceu imediatamente antes mesmo da resposta de \emph{BoxBreaker}!
-    \item \textbf{Recursão exata de Chvátal--Erdős (1978):} definindo $f(k,b)$ como o maior inteiro $S$ de soma total inicial (equilibrada) em $k$ caixas com vitória de \emph{BoxMaker} (\emph{BoxBreaker} começando), vale $f(1,b)=0$ e $f(k,b) = \lfloor \frac{k(f(k-1,b)+b)}{k-1}\rfloor$ (para o jogo após o 1\textordmasculine\ corte, $g(m,b) = \lfloor \frac{m\cdot g(m-1,b)}{m-1}\rfloor + b$ com $g(1,b)=b$). Nossa cota $\mu_m$ resolve essa recorrência fechada de forma limpa.
+    \item \textbf{Por que $q \ge 1$?} Se $q \le 0$, como $m-r \ge 1$, alguma caixa já teria chegado a $0$ e \emph{BoxMaker} já teria vencido antes da resposta de \emph{BoxBreaker}.
   \end{itemize}
 \end{mathbox}
 
-\begin{alertbox}
+\begin{riskbox}[Gargalo 3/4 + CONTINGÊNCIA C4 (4/5) --- Economia: até 1,0 min]
   \begin{itemize}
-    \item \textbf{Ponte para Amanhã:} diga em uma frase: \emph{``Guardem este Teorema~5.1 exatamente como está: amanhã o usaremos como caixa-preta determinística dentro de $G(n,p)$!''}
-    \item \textbf{Passagem de bastão para o Apresentador~3 (ao fim do Clique~3, 36:30):} \emph{``Temos agora a arma local provada. Mas há um problema: as estrelas de $K_n$ não são disjuntas, então o Box Game ainda não se aplica direto. Passo a palavra ao Otávio (Apresentador~3), que vai mostrar como Breaker fabrica caixas disjuntas e isola um vértice em $K_n$!''}
-    \item Se o relógio passar de \textbf{35:45 min}, encurte o mini-exemplo $k=4, s=5, b=4$ para uma frase. A telescopagem até $\mu_1 \le b$ é prova protegida: não a corte.
+    \item \textbf{Gatilho duro:} se o relógio atingir \textbf{34:15} ao fechar $\mu_1 \le b$, \textbf{não leia as quatro rodadas do exemplo $k=4, s=5, b=4$} --- diga apenas \emph{``deixo na tela a simulação completa de $k=4, s=5, b=4$ como conferência concreta''} e avance imediatamente ao Frame~14! A telescopagem até $\mu_1 \le b$ é prova protegida.
   \end{itemize}
-\end{alertbox}
-
-% ============================================================================
-% BLOCO 3 — APRESENTADOR 3 (FRAMES 14 A 18)
-% ============================================================================
-\blockbanner{BLOCO 3 \textemdash{} FRAMES 14 A 18}{Apresentador 3: Isolamento em $K_n$, Síntese e Ponte para 18/12 (36:30 -- 43:00 | 6,5 min + 7 min Q\&A)}{Objetivo: aplicar o \emph{Box Game} recém-provado pelo Apresentador~2 para demonstrar o isolamento de vértice em 2 estágios em $K_n$ (Teorema~5.2), fechar o Enigma de $K_n$ com Gebauer--Szabó (2009), plantar o \emph{cliffhanger} para $G(n,p)$ (18/12) e conduzir o Q\&A.}
+\end{riskbox}
 
 % --- FRAME 14 ---
-\frameblock{14}{Isolamento em $K_n$ (Teorema 5.2) --- Estágio I}{36:30 -- 39:00 (2,5 min)}{Apresentador 3}
+\frameblock{14}{Isolamento em $K_n$: Estágio I (Teorema 5.2)}{35:00 -- 37:30 (2,5 min)}{Lucas}
 
 \begin{falabox}
   \begin{itemize}
-    \item \textbf{Receba o bastão do Lucas:} \emph{``Obrigado, Lucas! Com o Box Game na mão, vamos responder de vez à pergunta que o Arthur deixou no Frame~10: sim, Breaker consegue isolar um vértice. Vejam como.''}
-    \item Enuncie o \textbf{Teorema~5.2 (Chvátal--Erdős, 1978)}: para qualquer $\epsilon > 0$, $n$ grande e $b \ge (1+\epsilon)\frac{n}{\ln n}$, Breaker isola um vértice no grafo de Maker em $E(K_n)$. (Por monotonicidade do viés, assumimos $b = \lceil (1+\epsilon)\frac{n}{\ln n}\rceil \le \frac{n}{6}$.)
-    \item Explique por que não podemos aplicar o \emph{Box Game} direto nas $n$ estrelas de $K_n$: \emph{``Duas estrelas completas em $K_n$ compartilham a aresta $\{u,v\}$ entre seus centros --- logo as caixas \textbf{não seriam disjuntas}! Para fabricar caixas disjuntas, Breaker executa o \textbf{Estágio~I}: construir um conjunto $I$ de $k = \lfloor \frac{b-1}{2}\rfloor$ candidatos que seja simultaneamente \textbf{intocado por Maker} e um \textbf{clique inteiro de Breaker}!''}
-    \item Conduza a prova indutiva do Estágio~I nos três cartões:
+    \item Enuncie o \textbf{Teorema 5.2 (Chvátal--Erdős, 1978)}: para $\epsilon > 0$, $n$ grande e $b \ge (1+\epsilon)\frac{n}{\ln n}$, Breaker isola um vértice de Maker em $E(K_n)$ (por monotonicidade, fixamos $b = \lceil (1+\epsilon)\frac{n}{\ln n}\rceil \le \frac{n}{6}$).
+    \item Justifique o Estágio~I em uma frase: duas estrelas completas compartilham a aresta $\{u,v\}$ entre seus centros, logo Breaker primeiro constrói um conjunto $I$ de tamanho $k = \lfloor \frac{b-1}{2}\rfloor$ que seja simultaneamente \textbf{livre de Maker} e um \textbf{clique inteiro de Breaker}.
+    \item Conduza os 3 cartões de prova:
       \begin{enumerate}
-        \item \textbf{Clique 1 (Invariantes):} antes do turno $i$, $C_i$ ($C_1=\emptyset$) tem (i) zero arestas de Maker incidentes a $C_i$ e (ii) todas as arestas internas de $C_i$ já tomadas por Breaker.
-        \item \textbf{Clique 2 (Expansão por $2$ vértices):} enquanto $|C_i| < k$, Maker jogou $\le i \le k$ arestas, tocando $\le 2k$ vértices; logo sobram $\ge n - |C_i| - 2k > n - \frac{3}{2}b \ge \frac{3}{4}n \ge 2$ vértices isolados de Maker fora de $C_i$. Breaker pesca dois deles, $S_i = \{u_i, v_i\}$, e toma a aresta $\{u_i,v_i\}$ mais as $2|C_i|$ arestas entre $S_i$ e $C_i$. Quantas arestas isso custa? $2|C_i| + 1 \le 2(k-1)+1 = 2k-1 \le b-2 < b$ --- cabe com folga num único turno de Breaker!
-        \item \textbf{Clique 3 (Por que adicionar $2$ vértices por vez?):} na resposta, Maker joga uma única aresta livre $e_i = \{x_i, y_i\}$. Como \textbf{todas} as arestas internas de $C_i \cup S_i$ já são de Breaker, $e_i$ \textbf{não pode ter ambos os extremos em $C_i \cup S_i$}! Logo Maker estraga no máximo $1$ vértice de $C_i \cup S_i$. Descartando esse eventual vértice tocado, $C_{i+1} := (C_i \cup S_i)\setminus\{x_i,y_i\}$ mantém (i) e (ii) e cresce pelo menos $2 - 1 = 1$ vértice por rodada! Em $\le k$ rodadas, Breaker atinge $|I| = k = \lfloor \frac{b-1}{2}\rfloor$.
+        \item \textbf{Clique 1 (Invariantes):} antes do turno $i$, $C_i$ ($C_1=\emptyset$) tem (i) grau $0$ em Maker e (ii) todas as arestas internas de $C_i$ já em Breaker.
+        \item \textbf{Clique 2 (Expansão por $2$ vértices):} enquanto $|C_i| < k$, Maker tocou $\le 2k$ vértices, logo sobram $\ge n - |C_i| - 2k > \frac{3}{4}n \ge 2$ vértices isolados em Maker fora de $C_i$. Breaker escolhe $S_i = \{u_i, v_i\}$ e toma todas as arestas em $S_i$ e entre $S_i$ e $C_i$: custo $2|C_i| + 1 \le 2k - 1 \le b - 2 < b$ (cabe num único turno!).
+        \item \textbf{Clique 3 (Por que $+2 - 1 = +1$?):} como $C_i \cup S_i$ é um clique de Breaker (zero arestas livres internas!), a resposta $e_i = \{x_i, y_i\}$ de Maker toca \textbf{no máximo $1$ vértice} de $C_i \cup S_i$. Removendo esse eventual vértice, $C_{i+1} := (C_i\cup S_i)\setminus\{x_i,y_i\}$ mantém (i)--(ii) e cresce ao menos $+1$ por turno, atingindo $|I| = k$ em $\le k$ rodadas!
       \end{enumerate}
   \end{itemize}
 \end{falabox}
 
 \begin{visualbox}
   \begin{itemize}
-    \item \textbf{Clique 1:} caixa verde do Teorema~5.2 + Cartão~1 azul com os invariantes (i) e (ii).
-    \item \textbf{Clique 2:} Cartão~2 laranja com a contagem de vértices livres ($\ge \frac{3}{4}n \ge 2$) e custo de arestas ($2|C_i|+1 \le b-2 < b$).
-    \item \textbf{Clique 3:} Cartão~3 verde mostrando $|(C_i\cup S_i)\cap e_i| \le 1 \implies |C_{i+1}| \ge |C_i|+1$.
+    \item \textbf{Clique 1:} Teorema~5.2 + Cartão~1 azul (invariantes (i) e (ii)).
+    \item \textbf{Clique 2:} Cartão~2 laranja (disponibilidade $\ge \frac{3}{4}n \ge 2$ e custo $2|C_i|+1 < b$).
+    \item \textbf{Clique 3:} Cartão~3 verde ($|(C_i\cup S_i)\cap e_i| \le 1 \Rightarrow |C_{i+1}| \ge |C_i|+1$).
   \end{itemize}
 \end{visualbox}
 
 \begin{mathbox}
   \begin{itemize}
-    \item \textbf{Detalhe sutil:} se no último passo tínhamos $|C_i| = k-1$ e a aresta $e_i$ de Maker não tocou nenhum vértice de $C_i \cup S_i$, então $|C_{i+1}| = k+1 > k$; basta descartar um vértice qualquer de $C_{i+1}$ para fixar exatamente $|I| = k$ (ou manter $k+1$, o que só aumenta $H_{|I|-1}$).
+    \item \textbf{Detalhe de borda:} se na última rodada $|C_i|=k-1$ e $e_i$ não tocar $C_i\cup S_i$, descarta-se $1$ vértice arbitrário para fixar exatamente $|I|=k$.
   \end{itemize}
 \end{mathbox}
 
 \begin{alertbox}
   \begin{itemize}
-    \item Enfatize o truque $+2 - 1 = +1$: se Breaker adicionasse apenas $1$ vértice por turno, Maker poderia tocar esse vértice toda rodada e $C_i$ nunca sairia do lugar! Adicionar um par $\{u_i,v_i\}$ e fechar a aresta $\{u_i,v_i\}$ impede Maker de matar os dois ao mesmo tempo.
+    \item Destaque por que fechar $\{u_i, v_i\}$ é vital: sem isso, Maker jogaria $\{u_i, v_i\}$ e contaminaria $2$ vértices de uma vez, travando o crescimento de $C_i$ (ponto chave para Q5!).
   \end{itemize}
 \end{alertbox}
 
 % --- FRAME 15 ---
-\frameblock{15}{Isolamento em $K_n$ --- Estágio II}{39:00 -- 40:30 (1,5 min)}{Apresentador 3}
+\frameblock{15}{Isolamento em $K_n$: Estágio II}{37:30 -- 40:00 (2,5 min)}{Lucas}
 
 \begin{falabox}
   \begin{itemize}
-    \item \textbf{Clique 1 (As $k$ estrelas residuais disjuntas):} com $I$ construído ($|I| = k = \lfloor \frac{b-1}{2}\rfloor$), olhe para o diagrama TikZ à direita: dentro de $I$ todas as arestas tracejadas laranjas já pertencem a Breaker! Para cada $v \in I$, definimos a caixa $A_v$ como as arestas livres ligando $v$ a $V(K_n)\setminus I$.
-      \begin{itemize}
-        \item \emph{São disjuntas?} Sim! Uma aresta entre $I$ e $V\setminus I$ tem um único extremo em $I$, logo $A_u \cap A_v = \emptyset$ para $u \ne v$.
-        \item \emph{Qual o tamanho?} $|A_v| \le |V\setminus I| = n - k < n$.
-      \end{itemize}
-    \item \textbf{Clique 2 (Fechamento harmônico):} como $b = \lceil (1+\epsilon)\frac{n}{\ln n}\rceil$, temos $k = \lfloor \frac{b-1}{2}\rfloor = \Theta\!\left(\frac{n}{\ln n}\right)$. Logo $\ln k = \ln n - \ln\ln n + O(1) = (1 - o(1))\ln n$. Pela cota integral $H_{k-1} \ge \ln k$:
+    \item \textbf{Clique 1 (As $k$ caixas disjuntas):} com o clique $I$ pronto ($|I| = k = \lfloor \frac{b-1}{2}\rfloor$), defina para cada $v \in I$ a caixa $A_v$ das arestas livres ligando $v$ a $V(K_n)\setminus I$. Aponte as arestas tracejadas laranjas internas a $I$ no TikZ: como não há arestas livres dentro de $I$, cada aresta de $A_v$ tem um único extremo em $I$, garantindo \textbf{disjunção exata} ($A_u \cap A_v = \emptyset$) com tamanho $|A_v| \le n - k < n$.
+    \item \textbf{Clique 2 (Fechamento harmônico + DEVOLUÇÃO DO BASTÃO AO OTÁVIO --- 40:00):}
+      como $k = \Theta(n/\ln n)$, o Lema~1.6 dá $H_{k-1} \ge \ln k = \ln n - \ln\ln n + O(1) = (1-o(1))\ln n$. Portanto, para $b \ge (1+\epsilon)\frac{n}{\ln n}$ e $n$ grande:
       \[
-        (b-1)H_{k-1} \;\ge\; \left((1+\epsilon)\frac{n}{\ln n} - 1\right)(1-o(1))\ln n \;=\; (1 + \epsilon - o(1))n \;>\; n \;>\; |A_v|
+        (b-1)H_{k-1} \;\ge\; (1+\epsilon - o(1))n \;>\; n \;>\; |A_v|.
       \]
-      para $n$ suficientemente grande! Pelo Teorema~5.1 (\emph{Box Game}), Breaker conquista inteiramente alguma caixa $A_{v^*}$. Como todas as arestas de $v^*$ para dentro de $I$ já pertenciam a Breaker desde o Estágio~I, Maker termina com \textbf{zero arestas incidentes a $v^*$} ($d_M(v^*)=0$), ficando desconexo! $\blacksquare$
+      Pelo Teorema~5.1 (\emph{Box Game}), Breaker ocupa integralmente alguma $A_{v^*}$; como todas as arestas internas de $I$ já pertenciam a Breaker, $d_M(v^*) = 0$ e Maker perde a conectividade! $\blacksquare$
+      \emph{``Sim, Arthur: o $\ln n$ é uma barreira real e local! Devolvo a palavra ao \textbf{Otávio} para juntar as duas metades e resolver o Enigma que ele abriu no começo.''}
   \end{itemize}
 \end{falabox}
 
 \begin{visualbox}
   \begin{itemize}
-    \item \textbf{Clique 1:} caixa azul das caixas $A_v$ à esquerda + diagrama TikZ à direita destacando \emph{Clique $I$} (com arestas internas curvas tracejadas laranjas e rótulo \emph{``Clique de Breaker: $E(K_n[I])\subseteq B$''}) e as estrelas saindo para $V(K_n)\setminus I$.
-    \item \textbf{Clique 2:} caixa verde fechando $(b-1)H_{k-1} > n > |A_v|$ + aresta sólida verde no diagrama mostrando Maker salvando $A_{v_2}$ enquanto Breaker fecha $A_{v_1}$.
+    \item \textbf{Clique 1:} caixa azul de $A_v$ + diagrama TikZ destacando \emph{Clique $I$} ($E(K_n[I])\subseteq B$ em laranja tracejado) e as estrelas para $V(K_n)\setminus I$.
+    \item \textbf{Clique 2:} caixa verde fechando $(b-1)H_{k-1} > n > |A_v|$ + aresta verde salvando $A_{v_2}$.
   \end{itemize}
 \end{visualbox}
 
 \begin{mathbox}
   \begin{itemize}
-    \item \textbf{Por que o fator $1/2$ em $k = \lfloor (b-1)/2\rfloor$ não estraga a constante $1+\epsilon$?} Porque $k$ entra dentro do \textbf{logaritmo} $H_{k-1} \approx \ln k$: dividir $k$ por $2\ln n$ subtrai apenas $\ln(2\ln n) = \ln\ln n + \ln 2 = o(\ln n)$ de $\ln n$, preservando $\frac{H_{k-1}}{\ln n} = 1 - \frac{\ln\ln n + O(1)}{\ln n} = 1 - o(1)$! Amanhã, porém, no regime denso de $G(n,p)$ onde tomaremos $k = \lfloor n^{1/4}\rfloor$, $\ln k = \frac{1}{4}\ln n$ pagará um fator constante $4$ (levando a $C'=20$).
+    \item \textbf{Por que dividir $b$ por $2$ em $k = \lfloor (b-1)/2\rfloor$ não perde constante?} Porque $k$ entra dentro do logaritmo: $\ln k = \ln n - \ln(2\ln n) = (1-o(1))\ln n$. (Amanhã, em $G(n,p)$ denso, tomar $k = \lfloor n^{1/4}\rfloor$ custará o fator $4$ em $\ln k = \frac{1}{4}\ln n$.)
   \end{itemize}
 \end{mathbox}
 
-\begin{alertbox}
+\begin{riskbox}[CHECKPOINT DURO 3: 40:00 + Gargalo 4/4 (Devolução Rápida ao Otávio)]
   \begin{itemize}
-    \item Aponte explicitamente as arestas laranjas internas a $I$ no desenho: sem elas, Maker poderia jogar $\{v_1, v_2\}$ e destruir duas caixas com um único lance!
+    \item \textbf{Protocolo de troca rápida ($< 15$ s):} Otávio já deve estar de pé com o controle pronto antes do Clique~2 terminar, para fechar os últimos 3 slides com energia até \textbf{43:00} e preservar os 7 minutos de Q\&A.
   \end{itemize}
-\end{alertbox}
+\end{riskbox}
+
+% ============================================================================
+% BLOCO 4 — OTÁVIO (FRAMES 16 A 18 | 40:00 -- 43:00 | 3,0 MIN + 7 MIN Q&A)
+% ============================================================================
+\blockbanner{BLOCO 4 \textemdash{} FRAMES 16 A 18 (5 TELAS)}{Otávio Cartaxo: \emph{Callback} ao Enigma, Gebauer--Szabó (2009), Ponte para 18/12 e Q\&A (40:00 -- 43:00 | 3,0 min + 7 min Q\&A)}{Objetivo: fechar com alto impacto narrativo o Enigma que você mesmo lançou no Frame~2, integrar a constante exata de Gebauer--Szabó (2009), empacotar os dois motores determinísticos para o salto a $G(n,p)$ amanhã (18/12) e conduzir o debate final.}
 
 % --- FRAME 16 ---
-\frameblock{16}{Síntese da Parte 1: Transição de Fase em $K_n$}{40:30 -- 42:00 (1,5 min)}{Apresentador 3}
+\frameblock{16}{Viés Crítico da Conectividade em $K_n$}{40:00 -- 41:30 (1,5 min)}{Otávio}
 
 \begin{falabox}
   \begin{itemize}
-    \item \textbf{Clique 1 (Gráfico da transição de fase em $K_n$):} percorra o eixo do viés $b$:
-      \begin{itemize}
-        \item À esquerda de $(1-\epsilon)\ln 2 \cdot \frac{n}{\ln n} \approx 0{,}693\frac{n}{\ln n}$: \textbf{Maker vence} (Teorema~3.4, Beck).
-        \item À direita de $(1+\epsilon)\frac{n}{\ln n}$: \textbf{Breaker vence} isolando um vértice (Teorema~5.2, Chvátal--Erdős).
-      \end{itemize}
+    \item \textbf{Clique 1 (Eixo da transição de fase):} \emph{``Obrigado, Lucas! Agora juntamos as duas provas: à esquerda de $(1-\epsilon)\ln 2 \cdot \frac{n}{\ln n}$, Maker vence pelo Motor Global do Arthur (Beck); à direita de $(1+\epsilon)\frac{n}{\ln n}$, Breaker vence pelo Motor Local do Lucas (Chvátal--Erdős).''}
     \item \textbf{Clique 2 (\emph{Callback} ao Enigma do Frame~2 + Gebauer--Szabó 2009):}
-      \emph{``Hora de responder ao Enigma que o Arthur lançou no Frame~2: dois jogadores perfeitos e determinísticos ficam presos na mesma escala $\Theta(n/\ln n)$ do jogador aleatório? \textbf{Sim, cravado!} E mais: durante 27 anos (de 1982 a 2009), ficou a dúvida na janela $[0{,}693, 1]\frac{n}{\ln n}$: quem estava perdendo constante --- o ataque local de Breaker ou o potencial de cortes de Beck? Em 2009, Gebauer e Szabó abandonaram a dualidade global de cortes, criaram um potencial focado apenas nos graus residuais dos vértices e provaram $b_{\cT}(n) = (1+o(1))\frac{n}{\ln n}$! Ou seja: até a constante exata $1$ da heurística aleatória e do Box Game é verdadeira!''}
-    \item \textbf{Clique 3 (Contraste Metodológico):} resuma a dualidade filosófica: Maker precisou de visão \textbf{global} (todos os $2^{n-1}-1$ cortes), enquanto Breaker venceu com visão puramente \textbf{local} (isolar $1$ vértice via $k$ estrelas disjuntas).
+      \emph{``Respondo agora ao Enigma que lancei no Frame~2: dois jogadores perfeitos e determinísticos ficam presos na mesma escala $\Theta(n/\ln n)$ do jogador aleatório? \textbf{Sim, cravado!} E sobre a janela $[0{,}693, 1]\frac{n}{\ln n}$: em 2009, Gebauer e Szabó abandonaram a dualidade de cortes (eliminando o custo $\ln 2$ da base $2$), controlaram diretamente o perigo de graus individuais e provaram $b_{\cT}(n) = (1+o(1))\frac{n}{\ln n}$ --- até a constante $1$ do acaso é exata!''}
+    \item \textbf{Clique 3 (Contraste Global vs.\ Local):} feche a dualidade filosófica --- Maker precisa vigiar globalmente $2^{n-1}-1$ cortes; Breaker vence mirando localmente um único vértice.
   \end{itemize}
 \end{falabox}
 
 \begin{visualbox}
   \begin{itemize}
-    \item \textbf{Clique 1:} barra tricolor da transição de fase em $K_n$ (verde Maker, âmbar janela $[\ln 2, 1]\frac{n}{\ln n}$, laranja Breaker).
-    \item \textbf{Clique 2:} caixa azul inferior esquerda (resolução do Enigma + Gebauer--Szabó 2009).
-    \item \textbf{Clique 3:} caixa-chave inferior direita (Global vs.\ Local).
+    \item \textbf{Clique 1:} faixa tricolor da transição de fase em $K_n$.
+    \item \textbf{Clique 2:} caixa azul esquerda (\emph{Heurística Aleatória e Constante Exata}).
+    \item \textbf{Clique 3:} caixa-chave direita (Global vs.\ Local).
   \end{itemize}
 \end{visualbox}
 
 \begin{mathbox}
   \begin{itemize}
-    \item \textbf{Ideia central de Gebauer--Szabó (2009) (para o Q\&A):} dividem a estratégia de Maker em duas fases: Fase~1 garante grau mínimo $\ge d$ (para constante grande $d$ ou $\Omega(\ln n/\ln\ln n)$) jogando um jogo de potencial apenas sobre as $n$ estrelas (onde a base pode ser ajustada a $1 + 1/b$ porque Maker toma $1$ e Breaker toma $b$ dentro das estrelas!), eliminando o $\ln 2$; Fase~2 conecta as $\le n/d$ componentes conexas resultantes em poucas rodadas.
+    \item \textbf{Resumo de Gebauer--Szabó (2009) (para Q6):} Fase~1 usa um potencial sobre as $n$ estrelas de vértices (evitando a base $2$ de todos os cortes) para garantir grau mínimo alto em Maker; Fase~2 conecta as poucas componentes resultantes em $o(n/\ln n)$ rodadas.
   \end{itemize}
 \end{mathbox}
 
 \begin{alertbox}
   \begin{itemize}
-    \item Mantenha energia alta aqui: este slide é a recompensa narrativa dos primeiros 40 minutos!
+    \item Este é o clímax narrativo da Parte~1: fale com energia e clareza em \textbf{1,5 min}.
   \end{itemize}
 \end{alertbox}
 
 % --- FRAME 17 ---
-\frameblock{17}{Ponte para a Parte 2 (18/12) e Referências}{42:00 -- 42:45 (0,75 min)}{Apresentador 3}
+\frameblock{17}{Da Teoria em $K_n$ para $G(n,p)$ e Referências}{41:30 -- 42:30 (1,0 min)}{Otávio}
 
 \begin{falabox}
   \begin{itemize}
-    \item Empacote explicitamente os \textbf{dois motores determinísticos} provados hoje que serão usados amanhã:
-      \begin{enumerate}
-        \item \textbf{Motor Global:} $\sum_{A\in\cC} 2^{-|A|/B} < 1$ com $B = (1-\epsilon)\ln 2 \cdot \frac{n}{\ln n}$ e corte mínimo $\min_{A\in\cC}|A| = n-1$.
-        \item \textbf{Motor Local:} Critério do \emph{Box Game} $s \le (b-1)H_{k-1}$.
-      \end{enumerate}
+    \item Empacote em 20 segundos os \textbf{dois motores determinísticos} provados hoje:
+      (1) \emph{Motor Global (Beck):} $\sum_{A\in\cC} 2^{-|A|/B} < 1$ com $B=(1-\epsilon)\ln 2\cdot\frac{n}{\ln n}$ e corte mínimo $n-1$;
+      (2) \emph{Motor Local (\emph{Box Game}):} $s \le (b-1)H_{k-1}$ em $k \ge 2$ caixas disjuntas.
     \item \textbf{Lance o \emph{Cliffhanger} para 18/12/2026:}
-      \emph{``Reparem numa ironia: hoje falamos de probabilidade na heurística e no fake probabilistic method, mas não houve \textbf{nenhum sorteio real} --- o tabuleiro $K_n$ era $100\%$ fixo e determinístico! Amanhã, dia 18/12, a aleatoriedade entra de verdade: a Natureza vai sortear o tabuleiro como o grafo aleatório esparso $G(n,p)$, apagando quase todas as arestas de $K_n$! Como nossos dois motores de hoje sobrevivem a esse afinamento aleatório? Esse é o tema de Stojaković e Szabó (2005) amanhã!''}
+      \emph{``Reparem na ironia: hoje falamos de probabilidade na heurística e no fake probabilistic method, mas não houve \textbf{nenhum sorteio real} --- $K_n$ era fixo! Amanhã (18/12), a Natureza sorteia o próprio tabuleiro como o grafo aleatório esparso $G(n,p)$ (Stojaković--Szabó, 2005). Como esses dois motores sobrevivem quando quase todas as arestas de $K_n$ são apagadas?''}
   \end{itemize}
 \end{falabox}
 
 \begin{visualbox}
   \begin{itemize}
-    \item \textbf{Slide único (sem cliques):} aponte a caixa verde (bagagem determinística), a caixa âmbar (\emph{cliffhanger} para 18/12) e as 4 referências bibliográficas da Parte~1 na base.
+    \item \textbf{Slide único (1 tela):} aponte a caixa verde (\emph{Critérios Determinísticos para a Parte 2}), a caixa âmbar (\emph{Próximo Passo (18/12): Tabuleiro Aleatório $G(n,p)$}) e as 4 referências na base.
   \end{itemize}
 \end{visualbox}
 
 \begin{mathbox}
   \begin{itemize}
-    \item \textbf{Referências da Parte 1:} Erdős--Selfridge (1973), Chvátal--Erdős (1978), Beck (1982) e Gebauer--Szabó (2009) --- todas apresentadas como referências integrais do percurso determinístico.
+    \item \textbf{Referências da Parte 1:} Erdős--Selfridge (1973), Chvátal--Erdős (1978), Beck (1982) e Gebauer--Szabó (2009).
   \end{itemize}
 \end{mathbox}
 
-\begin{alertbox}[SLIDE COMPRIMÍVEL 3/3 (Economia: até 0,5 min)]
+\begin{riskbox}[CONTINGÊNCIA C5 (5/5) --- Economia: até 0,75 min]
   \begin{itemize}
-    \item Se já estiver em \textbf{42:30 min}, leia apenas as duas linhas do \emph{cliffhanger} e avance direto ao slide de encerramento para preservar os $7$ minutos completos de Q\&A.
+    \item \textbf{Gatilho:} se abrir o Frame~17 depois de \textbf{42:15}, leia \textbf{apenas as duas linhas da caixa âmbar} (\emph{Próximo Passo (18/12): Tabuleiro Aleatório $G(n,p)$}), sem ler a caixa verde nem as referências, avançando direto ao encerramento.
   \end{itemize}
-\end{alertbox}
+\end{riskbox}
 
 % --- FRAME 18 ---
-\frameblock{18}{Encerramento Parte 1 e Sessão de Perguntas (Q\&A --- 17/12)}{42:45 -- 50:00 (0,25 min + 7 min Q\&A)}{Trio}
+\frameblock{18}{Encerramento Parte 1 e Sessão de Perguntas (Q\&A --- 17/12)}{42:30 -- 50:00 (0,5 min + 7 min Q\&A)}{Otávio / Trio}
 
 \begin{falabox}
   \begin{itemize}
-    \item Agradeça à banca e à turma em 15 segundos, aponte as duas provocações na tela e abra o debate de 7 minutos.
+    \item \textbf{Encerramento seco (30 s):} agradeça à banca e à turma, aponte as duas provocações na faixa inferior e abra os 7 minutos de debate.
     \item \textbf{Divisão de resposta no Trio durante o Q\&A de 17/12:}
       \begin{itemize}
-        \item \textbf{Apresentador 1 (Arthur):} Erdős--Selfridge, pareamento $(b_i,m_{i+1})$, otimalidade $m^*(r)=2^{r-1}$, $(1:1)$ trivial / Lehman, dualidade de cortes (Lema~3.2), prova formal de Beck ($\Delta_B, \Delta_M$, telescopagem vs.\ convexidade), estimativa em 2 faixas nos cortes de $K_n$ e gargalo $s=1$ / fator $\ln 2$.
-        \item \textbf{Apresentador 2 (Lucas):} prova formal do \emph{Box Game} ($\mu_m$, resto $r \le m-1$, origem de $b-1$, quem começa), heurística $b\ln k$ e dicionário de inversão de papéis (BoxMaker/BoxBreaker).
-        \item \textbf{Apresentador 3 (Otávio):} Estágios~I e~II do isolamento em $K_n$, ideia de Gebauer--Szabó (2009) e ponte para $G(n,p)$ (18/12).
+        \item \textbf{Otávio (Frames 1--5 e 16--18):} Erdős--Selfridge, pareamento $(b_i, m_{i+1})$ (\textbf{Q1}), $m^*(r)$, $(1:1)$ trivial / Lehman, dualidade de cortes (Lema~3.2), Gebauer--Szabó 2009 (\textbf{Q6}, com apoio do Arthur) e ponte para $G(n,p)$ (18/12).
+        \item \textbf{Arthur (Frames 6--10):} prova formal de Beck ($\Delta_B, \Delta_M$, telescopagem vs.\ convexidade --- \textbf{Q2}), estimativa em 2 faixas nos cortes de $K_n$, gargalo $s=1$ e custo $\ln 2$ (\textbf{Q3}), e apoio em \textbf{Q6}.
+        \item \textbf{Lucas (Frames 11--15):} prova formal do \emph{Box Game} ($\mu_m$, resto $r \le m-1$, origem de $b-1$, quem começa --- \textbf{Q4}) e Estágios~I e~II do isolamento em $K_n$ (arestas internas $E(K_n[I])$ --- \textbf{Q5}).
       \end{itemize}
   \end{itemize}
 \end{falabox}
 
 \begin{visualbox}
   \begin{itemize}
-    \item \textbf{Slide único (sem cliques):} três cartões de síntese visual (Base e Dualidade; Motor Global de Beck; Motor Local do \emph{Box Game}) e faixa inferior com duas provocações que conectam a discussão de hoje ao seminário de amanhã (18/12).
+    \item \textbf{Slide único (1 tela):} três cartões de síntese (Base e Dualidade; Motor Global de Beck; Motor Local do \emph{Box Game}) + duas provocações para debate.
   \end{itemize}
 \end{visualbox}
 
 \begin{mathbox}
   \begin{itemize}
-    \item \textbf{Resposta rápida à Provocação (2) do slide (aperitivo sem entregar a prova de amanhã):} para que $G(n,p)$ sequer nasça conexo (sem cortes vazios em $s=1$, isto é, sem vértices isolados), o limiar clássico de Erdős--Rényi já exige $p > \frac{\ln n}{n}$. Amanhã veremos a hipótese (H3) do Teorema~5 fazer emergir automaticamente $p > C\frac{\ln n}{n}$!
+    \item \textbf{Aperitivo para a Provocação (2) sem entregar a prova de amanhã:} para $G(n,p)$ nascer sem cortes vazios em $s=1$ (sem vértices isolados), Erdős--Rényi já exige $p > \frac{\ln n}{n}$. Amanhã veremos a hipótese (H3) do Teorema~5 fazer emergir automaticamente $p > C\frac{\ln n}{n}$!
   \end{itemize}
 \end{mathbox}
 
 \begin{alertbox}
   \begin{itemize}
-    \item Ao responder perguntas que toquem em $G(n,p)$, dê o panorama conceitual em 20 segundos e convide a banca para a demonstração formal completa amanhã (18/12).
+    \item Se a banca adiantar perguntas sobre $G(n,p)$, responda o panorama conceitual em 20 s e convide para a demonstração formal completa amanhã (18/12).
   \end{itemize}
 \end{alertbox}
 
@@ -898,13 +899,13 @@ Este roteiro acompanha em \textbf{sincronia 1-para-1} o arquivo \texttt{seminari
 \newpage
 \section*{2. Banco de Perguntas Prováveis (Q\&A --- 17/12/2026) e Respostas de Apoio}
 
-\begin{mathbox}[{Q1. Por que o pareamento em Erdős--Selfridge precisa ser $(b_i, m_{i+1})$ e não $(m_i, b_i)$? (Apresentador 1)}]
+\begin{mathbox}[{Q1. Por que o pareamento em Erdős--Selfridge precisa ser $(b_i, m_{i+1})$ e não $(m_i, b_i)$? (Otávio)}]
   Se tentarmos parear o lance $m_i$ de Maker com a resposta imediata $b_i$ de Breaker, esbarramos em uma falha lógica fatal: assim que Maker reivindica $m_i$, o elemento $m_i$ \textbf{deixa de estar livre} para Breaker! Portanto, o maior peso local restante após $m_i$ pode ser estritamente menor que o peso que $m_i$ tinha (por exemplo, se o único conjunto ativo era $A = \{z\}$ de tamanho $1$, $\Phi_0 = 1/2$: Maker joga $z$, aumentando $\Phi$ em $+1/2$ para $1$, e não resta nenhum elemento ativo para Breaker reduzir $\Phi$!).
   \medskip
   A correção rigorosa tem duas etapas: (1) usamos a hipótese mais forte $\Phi_0 < \frac{1}{2}$ (quando Maker começa) exclusivamente para absorver o 1\textordmasculine\ lance isolado $m_1$ de Maker, pois $w(m_1) \le \Phi_0 \implies \Phi(\{m_1\},\emptyset) = \Phi_0 + w(m_1) \le 2\Phi_0 < 1$; (2) a partir daí é a vez de Breaker, e agrupamos o restante do jogo em pares \textbf{$(b_i, m_{i+1})$}. Como $m_{i+1}$ já estava livre no exato instante em que Breaker escolheu $b_i \in \argmax_{z\text{ livre}} w(z)$, vale $w_{\text{antes}}(m_{i+1}) \le w_{\text{antes}}(b_i)$, e o bloqueio de $b_i$ ainda remove o termo não negativo $w(b_i, m_{i+1})$ dos conjuntos contendo ambos, garantindo $\Delta\Phi_i = -w(b_i) + w(m_{i+1}) - w(b_i, m_{i+1}) \le 0$.
 \end{mathbox}
 
-\begin{mathbox}[{Q2. Como a prova de Beck via soma telescópica se relaciona com a leitura equivalente via convexidade de $t \mapsto (1+b)^{t/a}$? (Apresentador 1)}]
+\begin{mathbox}[{Q2. Como a prova de Beck via soma telescópica se relaciona com a leitura equivalente via convexidade de $t \mapsto (1+b)^{t/a}$? (Arthur)}]
   As duas demonstrações são duas faces algébricas da mesma identidade! Após os $b$ sublances gulosos sequenciais de Breaker atingirem o estado $(M,B')$ com queda $\Delta_B \ge b\,W^*$ (onde $W^* = \max_{v\text{ livre}} w_{M,B'}(v)$), Maker escolhe um conjunto $X_M = \{x_1,\dots,x_{a'}\}$ ($a'\le a$):
   \begin{itemize}
     \item \textbf{Via soma telescópica (por sublance $k = 1,\dots,a'$):} no $k$-ésimo sublance $x_k$, qualquer conjunto ativo $A\ni x_k$ recebeu no máximo $k-1$ peças anteriores de $X_M$, logo seu peso antes de $x_k$ é $\le \lambda^{k-1}\lambda^{-|A\setminus M|}$. Isso limita o salto do $k$-ésimo sublance por $(\lambda-1)\lambda^{k-1} w_{M,B'}(x_k) \le (\lambda-1)\lambda^{k-1}W^*$, cuja soma em $k$ telescopa para $(\lambda^{a'}-1)W^* \le (\lambda^a - 1)W^* = b\,W^*$.
@@ -918,7 +919,7 @@ Este roteiro acompanha em \textbf{sincronia 1-para-1} o arquivo \texttt{seminari
   A versão telescópica dá uma cota limpa sublance a sublance; a versão por convexidade explica geometricamente por que Maker ``espalhar'' seus $a$ lances ou ``concentrá-los'' no mesmo conjunto $A$ é igualmente dominado por $b\,W^*$.
 \end{mathbox}
 
-\begin{mathbox}[{Q3. Por que os cortes pequenos ($s=1$) são o gargalo em $K_n$ e por que a base $2$ custa exatamente o fator $\ln 2$? (Apresentador 1)}]
+\begin{mathbox}[{Q3. Por que os cortes pequenos ($s=1$) são o gargalo em $K_n$ e por que a base $2$ custa exatamente o fator $\ln 2$? (Arthur)}]
   Na soma de Beck sobre os cortes $\cC$ de $K_n$, o termo de ordem $s = |S| \in \{1,\dots,\lfloor n/2\rfloor\}$ contribui com $\binom{n}{s} 2^{-s(n-s)/b} \approx \exp\!\left(s\ln\frac{n}{s} - \frac{s(n-s)\ln 2}{b}\right)$. Para que o expoente seja negativo para todo $s$, precisamos que $\frac{(n-s)\ln 2}{b} > \ln\frac{n}{s}$, ou seja:
   \[
     b \;<\; \frac{(n-s)\ln 2}{\ln(n/s)}.
@@ -926,14 +927,14 @@ Este roteiro acompanha em \textbf{sincronia 1-para-1} o arquivo \texttt{seminari
   Quando $s = n/2$ (cortes grandes), o denominador é $\ln 2$ (constante!) e o lado direito vale $\frac{n}{2}$, muitíssimo folgado. À medida que $s$ diminui, o denominador $\ln(n/s)$ cresce até atingir seu máximo $\ln n$ exatamente em $\mathbf{s = 1}$ ($n$ cortes de tamanho $n-1$, correspondentes a isolar um único vértice), impondo $b \lesssim \ln 2 \cdot \frac{n}{\ln n}$. O fator $\ln 2 \approx 0{,}693$ aparece porque o jogo auxiliar de cortes é $(b:1)$: como \emph{Cut-Breaker} tem $b_{\mathrm{aux}} = 1$ lance, a base universal de Beck é $1 + b_{\mathrm{aux}} = 2$, e converter $2^{-(n-1)/b}$ para a base natural $e$ que governa $\binom{n}{1} = n = e^{\ln n}$ introduz $2^{-1} = e^{-\ln 2}$.
 \end{mathbox}
 
-\begin{mathbox}[{Q4. Na prova do \emph{Box Game}, de onde nasce exatamente o termo $(b-1)$ no lugar de $b$ e por que o critério cobre \emph{BoxBreaker} começando? (Apresentador 2)}]
+\begin{mathbox}[{Q4. Na prova do \emph{Box Game}, de onde nasce exatamente o termo $(b-1)$ no lugar de $b$ e por que o critério cobre \emph{BoxBreaker} começando? (Lucas)}]
   \begin{enumerate}
     \item \textbf{Por que cobre \emph{BoxBreaker} começando:} a prova já parte do pior caso em que \emph{BoxBreaker} faz o lance inicial, destruindo uma das $k$ caixas antes mesmo de \emph{BoxMaker} jogar! Isso reduz o jogo imediatamente a $k-1$ caixas de tamanho $s$ (daí o índice $H_{\mathbf{k-1}}$ em vez de $H_k$). Se \emph{BoxMaker} for o primeiro a jogar, sua posição é estritamente melhor por monotonicidade.
     \item \textbf{De onde nasce $(b-1)$:} quando há $m \ge 2$ caixas ativas com soma $S_m$ e \emph{BoxMaker} retira $b$ elementos mantendo equilíbrio, a soma restante $S'_m = S_m - b = qm + r$ ($0 \le r \le m-1$) divide-se em $r$ caixas de tamanho $q+1$ e $m-r$ caixas de tamanho $q$. Se os tamanhos fossem contínuos ($r/m$ distribuído igualmente), toda caixa teria tamanho $q + r/m$ e \emph{BoxBreaker} seria obrigado a eliminar $q + r/m$, reduzindo a média em exatos $b/m$. Como os tamanhos são \textbf{inteiros} e $r \le m-1$ (logo $m-r \ge 1$), existe ao menos uma caixa menor de tamanho $q$: \emph{BoxBreaker} elimina essa caixa de tamanho $q$, deixando todo o resto $r$ espalhado nas $m-1$ caixas sobreviventes! Esse desvio $\frac{r}{m-1} - \frac{r}{m} = \frac{r}{m(m-1)} \le \frac{1}{m}$ rouba no máximo $\frac{1}{m}$ da queda $\frac{b}{m}$, resultando exatamente em $\mu_{m-1} - \mu_m \le -\frac{b-1}{m}$.
   \end{enumerate}
 \end{mathbox}
 
-\begin{mathbox}[{Q5. No Estágio I do isolamento em $K_n$, por que é indispensável que Breaker ocupe todas as arestas internas de $I$? (Apresentador 3)}]
+\begin{mathbox}[{Q5. No Estágio I do isolamento em $K_n$, por que é indispensável que Breaker ocupe todas as arestas internas de $I$? (Lucas)}]
   Há \textbf{duas razões fatais} pelas quais um conjunto $I$ apenas ``livre de arestas de Maker'' (mas ainda com arestas internas livres!) falharia completamente:
   \begin{enumerate}
     \item \textbf{Durante o Estágio I:} se houvesse uma aresta livre $e = \{u,v\}$ com ambos os extremos dentro de $C_i \cup S_i$, Maker poderia reivindicar $e$ em um único lance e contaminar \textbf{dois vértices candidatos de uma só vez}! Nesse caso, como Breaker adicionou $2$ vértices ($S_i=\{u_i,v_i\}$), o conjunto livre de Maker ficaria estagnado ($|C_{i+1}| = |C_i| + 2 - 2 = |C_i|$) e jamais cresceria até $k$.
@@ -941,7 +942,7 @@ Este roteiro acompanha em \textbf{sincronia 1-para-1} o arquivo \texttt{seminari
   \end{enumerate}
 \end{mathbox}
 
-\begin{mathbox}[{Q6. Como Gebauer--Szabó (2009) eliminam o fator $\ln 2$ e fecham a constante exata $1$ em $K_n$? (Apresentador 3 / Apresentador 1)}]
+\begin{mathbox}[{Q6. Como Gebauer--Szabó (2009) eliminam o fator $\ln 2$ e fecham a constante exata $1$ em $K_n$? (Otávio / apoio: Arthur)}]
   O fator $\ln 2$ de Beck nasce da escolha de modelar conectividade pelo hipergrafo de \textbf{todos os $2^{n-1}-1$ cortes}: como há cortes de todos os tamanhos e um único lance de Maker ($b_{\mathrm{aux}}=1$) contra $b$ lances de Breaker ($a_{\mathrm{aux}}=b$), o potencial genérico de hipergrafos é forçado a usar base $1 + b_{\mathrm{aux}} = 2$, pagando $2^{-1/b} \approx e^{-(\ln 2)/b}$ nos cortes $s=1$.
   \medskip
   Gebauer e Szabó (2009) observaram que, como o único gargalo real está nos vértices de grau pequeno ($s=1$), \textbf{não se deve jogar o jogo de todos os cortes de uma vez}! Eles dividem a estratégia de Maker em duas etapas:

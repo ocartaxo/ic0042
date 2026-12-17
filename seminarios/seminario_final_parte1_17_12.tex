@@ -350,7 +350,7 @@
 % ============================================================================
 % FRAME 2: ROTEIRO EM 2 DIAS & O ENIGMA DA CONECTIVIDADE EM Kn (ZERO SPOILER)
 % ============================================================================
-\begin{frame}{Arquitetura em Dois Dias e o Enigma em $K_n$}{Do Seminário 1 à conectividade enviesada $(1:b)$ sobre o grafo completo}
+\begin{frame}{Roteiro e o Problema da Conectividade em $K_n$}{Do Seminário 1 à conectividade enviesada $(1:b)$ sobre o grafo completo}
   \centering
   \vspace{0.04cm}
   \fitbox{0.97\linewidth}{1.88cm}{%
@@ -380,7 +380,7 @@
 
   \vspace{0.12cm}
   \onslide<4->{%
-    \begin{keybox}{O Enigma da Conectividade $(1:b)$ em $K_n$}
+    \begin{keybox}{O Problema da Conectividade $(1:b)$ em $K_n$}
       \footnotesize
       \begin{itemize}
         \setlength{\itemsep}{2pt}
@@ -403,7 +403,7 @@
 % ============================================================================
 % FRAME 3: RETOMADA CIRURGICA DO SEMINARIO 1 — ERDOS-SELFRIDGE (1973)
 % ============================================================================
-\begin{frame}{Retomada Cirúrgica: Erd\H{o}s--Selfridge (1973)}{Desaleatorização em $(1:1)$ e a ordem exata do pareamento guloso $(b_i, m_{i+1})$}
+\begin{frame}{Revisão: Erd\H{o}s--Selfridge (1973)}{Desaleatorização em $(1:1)$ e a ordem exata do pareamento guloso $(b_i, m_{i+1})$}
   \gamebar{Maker--Breaker $(1:1)$ em $(X,\mathcal{F})$}{Maker (ou Breaker)}{Maker completa algum $A\in\mathcal{F}$}{Potencial $\Phi(M,B)$ + pareamento $(b_i,m_{i+1})$}
 
   \begin{columns}[c, onlytextwidth]
@@ -477,7 +477,7 @@
 % ============================================================================
 % FRAME 4: ONDE O SEMINARIO 1 PARA E A PARTE 1 COMECA
 % ============================================================================
-\begin{frame}{Onde o Seminário 1 Para e a Parte 1 Começa}{Revisão das aplicações $(1:1)$ e a vitória trivial de Maker na conectividade simétrica}
+\begin{frame}{Limites do Regime $(1:1)$ e Motivação para o Viés}{Revisão das aplicações $(1:1)$ e a vitória trivial de Maker na conectividade simétrica}
   \begin{columns}[T, onlytextwidth]
     \begin{column}{0.485\textwidth}
       \begin{defbox}[top=1.6pt, bottom=1.6pt, before skip=0pt, after skip=1.5pt, fontupper=\scriptsize]{Otimalidade Uniforme: $m^*(r) = 2^{r-1}$}
@@ -622,7 +622,7 @@
 % ============================================================================
 % FRAME 6: CRITERIO ENVIESADO DE BECK (1982) — ENUNCIADO E INTUICAO DA BALANCA
 % ============================================================================
-\begin{frame}{Critério Enviesado de Beck (1982)}{Teorema 3.1: potencial ponderado para jogos $(a:b)$ e intuição da balança}
+\begin{frame}{Critério de Beck para Jogos Enviesados (1982)}{Teorema 3.1: potencial ponderado para jogos $(a:b)$ e intuição da balança}
   \begin{columns}[c, onlytextwidth]
     \begin{column}{0.55\textwidth}
       \begin{thmbox}[top=2pt, bottom=2pt, fontupper=\scriptsize]{Teorema 3.1 --- Critério de Beck (1982)}
@@ -679,7 +679,7 @@
 
   \vspace{0.05cm}
   \onslide<2->{%
-    \begin{warnbox}[top=2pt, bottom=2pt, fontupper=\scriptsize]{Separação Metodológica: Heurística vs.\ Demonstração Formal}
+    \begin{warnbox}[top=2pt, bottom=2pt, fontupper=\scriptsize]{Intuição vs. Demonstração}
       \textbf{Intuição:} $b$ escolhas gulosas compensam o salto multiplicativo $\lambda^a - 1 = b$. \enspace $|$ \enspace
       \textbf{Prova formal (Frames 7--8):} pareamos o turno guloso sequencial $(y_1,\dots,y_b)$ de Breaker com a resposta $(x_1,\dots,x_{a'})$ de Maker e provamos $\Delta_M \le b\,W^* \le \Delta_B$.
     \end{warnbox}
@@ -697,7 +697,7 @@
 % ============================================================================
 % FRAME 7: PROVA FORMAL DE BECK — PARTE 1 (A QUEDA DE BREAKER Delta_B)
 % ============================================================================
-\begin{frame}{Prova Formal de Beck --- Parte 1: A Queda $\Delta_B$}{Estratégia gulosa sequencial de Breaker e monotonicidade dos pesos locais}
+\begin{frame}{Demonstração do Teorema de Beck (1/2)}{Estratégia gulosa sequencial de Breaker e monotonicidade dos pesos locais}
   \gamebar{Maker--Breaker $(a:b)$ em $(X,\mathcal{F})$}{Par de turnos: Breaker ($b$) $\to$ Maker ($a$)}{Invariante $\Phi(M,B) < 1$}{Escolha gulosa sequencial}
 
   \begin{columns}[c, onlytextwidth]
@@ -762,7 +762,7 @@
 % ============================================================================
 % FRAME 8: PROVA FORMAL DE BECK — PARTE 2 (AVANCO DE MAKER Delta_M E FECHAMENTO)
 % ============================================================================
-\begin{frame}{Prova Formal de Beck --- Parte 2: $\Delta_M$ e Fechamento}{Soma telescópica nos sublances de Maker, equivalência por convexidade e conclusão}
+\begin{frame}{Demonstração do Teorema de Beck (2/2)}{Soma telescópica nos sublances de Maker, equivalência por convexidade e conclusão}
   \stepcard{1}{1}{Primary}{4. Sublances de Maker $x_1,\dots,x_{a'}$ ($a'\le a$, $M^{(k)} := M^{(k-1)}\cup\{x_k\}$):}{%
     Para $A$ ativo ($A\cap B'=\emptyset$) com $x_k \in A$, vale $|A\setminus M^{(k-1)}| \ge |A\setminus M| - (k-1)$, logo $\lambda^{-|A\setminus M^{(k-1)}|} \le \lambda^{k-1}\lambda^{-|A\setminus M|}$. Assim:
     \[
@@ -805,7 +805,7 @@
 % ============================================================================
 % FRAME 9: APLICACAO AOS CORTES DE Kn — TEOREMA 3.4 (DUAS FAIXAS)
 % ============================================================================
-\begin{frame}{Aplicação aos Cortes de $K_n$ (Teorema 3.4)}{Maker vence se $b \le (1-\epsilon)\frac{n}{\log_2 n}$: duas faixas}
+\begin{frame}{Vitória de Maker em $K_n$ (Teorema 3.4)}{Maker vence se $b \le (1-\epsilon)\frac{n}{\log_2 n}$: duas faixas}
   \scriptsize
   \textbf{Encaixe em Beck ($a_{\mathrm{aux}}=b$, $b_{\mathrm{aux}}=1$, \emph{Cut-Breaker} começa $\Rightarrow$ base $2$, limiar $<1$):} para $B := (1-\epsilon)\frac{n}{\log_2 n} = (1-\epsilon)\ln 2\cdot\frac{n}{\ln n}$, cada corte tem representante $1 \le |S|=s \le \lfloor n/2\rfloor$, $|A|=s(n-s)$ e $\binom{n}{s} \le \left(\frac{en}{s}\right)^s$:
   \[
@@ -863,7 +863,7 @@
 % ============================================================================
 % FRAME 10: DIAGNOSTICO DO GARGALO E PERGUNTA DE VIRADA
 % ============================================================================
-\begin{frame}{Diagnóstico do Gargalo em $K_n$ e Virada para o Local}{Por que $s=1$ trava o potencial em $\Theta(n/\ln n)$?}
+\begin{frame}{O Gargalo dos Cortes Pequenos ($s = 1$)}{Por que $s=1$ trava o potencial em $\Theta(n/\ln n)$?}
   \centering
   \fitbox{0.96\linewidth}{2.25cm}{%
     \begin{tikzpicture}[node distance=1.25cm]
@@ -885,7 +885,7 @@
 
   \vspace{0.18cm}
   \onslide<2->{%
-    \begin{warnbox}{A Grande Pergunta de Virada (Global $\longrightarrow$ Local)}
+    \begin{warnbox}{Custo da Base $2$ e Questão Natural}
       \footnotesize
       \begin{itemize}
         \setlength{\itemsep}{2pt}
@@ -972,7 +972,7 @@
 % ============================================================================
 % FRAME 12: HEURISTICA CONTINUA VS. PROVA FORMAL DO BOX GAME (INVARIANTES)
 % ============================================================================
-\begin{frame}{Heurística vs.\ Prova do \emph{Box Game}}{De onde surge $H_{k-1} \approx \ln k$ e o invariante de equilíbrio}
+\begin{frame}{Estratégia Equilibrada no \textit{Box Game}}{De onde surge $H_{k-1} \approx \ln k$ e o invariante de equilíbrio}
   \begin{columns}[c, onlytextwidth]
     \begin{column}{0.49\textwidth}
       \begin{warnbox}[fontupper=\scriptsize]{Heurística Contínua (Intuição de $b\ln k$)}
@@ -1061,7 +1061,7 @@
 % ============================================================================
 % FRAME 13: PROVA FORMAL DO BOX GAME — RECORRENCIA DE mu_m E TELESCOPAGEM
 % ============================================================================
-\begin{frame}{Prova do \emph{Box Game}: Recorrência de $\mu_m$}{Divisão euclidiana, custo $(b-1)$ e telescopagem}
+\begin{frame}{Prova do Box Game (Teorema 5.1)}{Divisão euclidiana, custo $(b-1)$ e telescopagem}
   \begin{columns}[c, onlytextwidth]
     \begin{column}{0.61\textwidth}
       \stepcard{1}{1}{Primary}{1. Divisão euclidiana após $b$ sublances ($m \ge 2$ caixas):}{%
@@ -1123,7 +1123,7 @@
 % ============================================================================
 % FRAME 14: ISOLAMENTO EM 2 ESTAGIOS EM Kn — ESTAGIO I (CLIQUE DE BREAKER)
 % ============================================================================
-\begin{frame}{Isolamento em $K_n$ (Teorema 5.2) --- Estágio I}{Construção iterativa de um clique de Breaker intocado por Maker}
+\begin{frame}{Isolamento em $K_n$: Estágio I (Teorema 5.2)}{Construção iterativa de um clique de Breaker intocado por Maker}
   \begin{thmbox}[fontupper=\scriptsize]{Teorema 5.2 --- Vitória de Breaker em $K_n$ (Chv\'atal--Erd\H{o}s, 1978)}
     Fixado $\epsilon > 0$, para $n$ suficientemente grande e todo inteiro $b \ge (1+\epsilon)\dfrac{n}{\ln n}$, \textbf{Breaker} vence o jogo $(1:b)$ de conectividade em $E(K_n)$, isolando um vértice no subgrafo de Maker.
   \end{thmbox}
@@ -1157,7 +1157,7 @@
 % ============================================================================
 % FRAME 15: ISOLAMENTO EM Kn — ESTAGIO II (REDUCAO AO BOX GAME E FECHAMENTO)
 % ============================================================================
-\begin{frame}{Isolamento em $K_n$ --- Estágio II}{Estrelas residuais disjuntas e verificação via $H_{k-1}$}
+\begin{frame}{Isolamento em $K_n$: Estágio II}{Estrelas residuais disjuntas e verificação via $H_{k-1}$}
   \begin{columns}[c, onlytextwidth]
     \begin{column}{0.53\textwidth}
       \begin{defbox}[fontupper=\scriptsize]{Estágio II: As $k$ Caixas Disjuntas}
@@ -1249,7 +1249,7 @@
 % ============================================================================
 % FRAME 16: SINTESE DA PARTE 1 — FECHAMENTO DO ENIGMA EM Kn & GEBAUER-SZABO
 % ============================================================================
-\begin{frame}{Síntese da Parte 1: Transição de Fase em $K_n$}{Resolução do Enigma Determinístico e a constante exata de Gebauer--Szab\'o (2009)}
+\begin{frame}{Viés Crítico da Conectividade em $K_n$}{Resolução do Enigma Determinístico e a constante exata de Gebauer--Szab\'o (2009)}
   \centering
   \vspace{0.02cm}
   \fitbox{0.96\linewidth}{2.32cm}{%
@@ -1281,7 +1281,7 @@
   \begin{columns}[T, onlytextwidth]
     \begin{column}{0.485\textwidth}
       \onslide<2->{%
-        \begin{defbox}[fontupper=\scriptsize]{Callback ao Enigma \& Mistério do $\ln 2$}
+        \begin{defbox}[fontupper=\scriptsize]{Heurística Aleatória e Constante Exata}
           \begin{itemize}
             \setlength{\itemsep}{1.8pt}
             \item \textbf{Escala confirmada:} $b_{\mathcal{T}}(n) = \Theta(n/\ln n)$ coincide com a heurística do jogador aleatório!
@@ -1315,8 +1315,8 @@
 % ============================================================================
 % FRAME 17: PONTE & CLIFFHANGER PARA A PARTE 2 (18/12) + REFERENCIAS DA PARTE 1
 % ============================================================================
-\begin{frame}{Ponte para a Parte 2 (18/12) e Referências}{Os dois motores determinísticos prontos para o salto ao grafo aleatório $G(n,p)$}
-  \begin{thmbox}[fontupper=\scriptsize]{Bagagem Determinística Provada Hoje (17/12) para Amanhã (18/12)}
+\begin{frame}{Da Teoria em $K_n$ para $G(n,p)$ e Referências}{Os dois motores determinísticos prontos para o salto ao grafo aleatório $G(n,p)$}
+  \begin{thmbox}[fontupper=\scriptsize]{Critérios Determinísticos para a Parte 2}
     \begin{enumerate}
       \setlength{\itemsep}{1.8pt}
       \item \textbf{Motor Global (Cortes de $K_n$, Teo.\ 3.4):} para $B := (1-\epsilon)\ln 2 \cdot \dfrac{n}{\ln n}$, vale $\displaystyle\sum_{A\in\mathcal{C}} 2^{-|A|/B} < 1$ e $\min_{A\in\mathcal{C}} |A| = n - 1$.
@@ -1324,7 +1324,7 @@
     \end{enumerate}
   \end{thmbox}
 
-  \begin{warnbox}[fontupper=\scriptsize]{\emph{Cliffhanger} para Amanhã (18/12/2026): E Quando a Aleatoriedade é Real?}
+  \begin{warnbox}[fontupper=\scriptsize]{Próximo Passo (18/12): Tabuleiro Aleatório $G(n,p)$}
     Até aqui, a probabilidade foi apenas metáfora (\emph{fake probabilistic method}) sobre $K_n$ fixo. \textbf{Amanhã (18/12)}, o próprio tabuleiro será sorteado como $\mathbf{G(n,p)}$ (\emph{Stojakovi\'c--Szab\'o, 2005}): \emph{como transferir esses dois motores para um grafo aleatório esparso?}
   \end{warnbox}
 
