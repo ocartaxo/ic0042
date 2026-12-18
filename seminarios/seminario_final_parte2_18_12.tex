@@ -465,14 +465,14 @@
         \[
           \Pr(Z \ge c\mu) \;\le\; \left(\frac{e^{c-1}}{c^c}\right)^{\!\mu}.
         \]
-        \textbf{Casos-chave:} $\boldsymbol{c = 4 \implies \Pr(Z \ge 4\mu) \le e^{-2{,}5\mu}}$ \quad e \quad $\boldsymbol{c = 2 \implies \Pr(Z \ge 2\mu) \le e^{-\mu/3}}$.
+        % \textbf{Casos-chave:} $\boldsymbol{c = 4 \implies \Pr(Z \ge 4\mu) \le e^{-2{,}5\mu}}$ \quad e \quad $\boldsymbol{c = 2 \implies \Pr(Z \ge 2\mu) \le e^{-\mu/3}}$.
     \end{enumerate}
   \end{thmbox}
 
-  \vspace{0.22cm}
-  \begin{center}
-    {\scriptsize\color{MutedCol}\itshape Derivação via método de Cramér--Chernoff (Markov em $e^{\pm tZ}$ + otimização em $t$) disponível no \textbf{Apêndice A1}.}
-  \end{center}
+  % \vspace{0.22cm}
+  % \begin{center}
+  %   {\scriptsize\color{MutedCol}\itshape Derivação via método de Cramér--Chernoff (Markov em $e^{\pm tZ}$ + otimização em $t$) disponível no \textbf{Apêndice A1}.}
+  % \end{center}
 \end{frame}
 
 % FRAME 5: TRANSFERENCIA PROBABILISTICA (2 TELAS — ETAPA I/II)
@@ -735,7 +735,7 @@
 % FRAME 11: VITORIA DE BREAKER EM G(n,p) (2 TELAS — LEMA 5.3 ENXUTO, CONTA NO A3)
 \begin{frame}{Vitória de Breaker em $G(n,p)$ (Teorema 8)}{Vértice isolado (Lema 5.3) e grau máximo $\Delta(G) \le 4pn$ (Lema 5.4)}
   \begin{thmbox}[fontupper=\scriptsize]{Teorema 8 (Stojakovi\'c--Szab\'o, 2005 --- Vitória de Breaker em $G(n,p)$)}
-    Existe $C' > 0$ (ex.: $\boldsymbol{C' = 20}$) tal que, para todo $p = p(n) \in [0,1]$ e todo inteiro $b \ge C'\dfrac{pn}{\ln n}$, \textbf{Breaker} isola um vértice no grafo de Maker em $E(G(n,p))$ \textbf{a.a.s.} {\color{MutedCol}(Em particular, vale para todo $p > C\frac{\ln n}{n}$ em paralelo ao Teorema 9!)}
+    Existe $C' > 0$ (ex.: $\boldsymbol{C' = 20}$) tal que, para todo $p = p(n) \in [0,1]$ e todo inteiro $b \ge C'\dfrac{pn}{\ln n}$, \textbf{Breaker} isola um vértice no grafo de Maker em $E(G(n,p))$ \textbf{a.a.s.}
   \end{thmbox}
 
   \begin{columns}[T, onlytextwidth]
@@ -746,7 +746,7 @@
         \[
           \Pr(X=0) = O(n^{-1/2}) \longrightarrow 0.
         \]
-        $\implies$ \textbf{Breaker vence sem jogar!} {\color{MutedCol}(Contas no \textbf{Apêndice A3}.)}
+        $\implies$ \textbf{Breaker vence sem jogar!}
       \end{defbox}
     \end{column}
 
@@ -760,7 +760,6 @@
           \begin{itemize}
             \setlength{\itemsep}{1pt}
             \item Para $p > C\frac{\ln n}{n}$ ($C>3$), Chernoff $c=2$ dá $\boldsymbol{\Delta(G) \le 2pn}$ a.a.s.
-            \item \textbf{Rigor:} $d(v)=(1\pm o(1))pn$ exigiria $p=\omega(\frac{\ln n}{n})$, mas a \textbf{cota unilateral} $\Delta \le 4pn$ basta!
           \end{itemize}
         \end{warnbox}
       }
