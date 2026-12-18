@@ -75,18 +75,13 @@
 }
 
 % ============================================================================
-% CORRECAO DE PASSADA UNICA: TOTAL DE FRAMES E LEGENDA \rolebadge
-% - Na 1a passada (sem .nav/.aux), \inserttotalframenumber vale 1 por padrao.
-%   \safepagetotal usa \inserttotalframenumber automaticamente a partir da
-%   2a passada (> 1), recorrendo ao total real (18) se compilado em 1 passada.
-% - \rolebadge e desenhado via TikZ overlay relativo ao rodape (sem precisar
-%   de `remember picture`), aparecendo corretamente ja na 1a passada.
+% CORRECAO DE PASSADA UNICA: TOTAL DE FRAMES (17) E LEGENDA \rolebadge
 % ============================================================================
 \newcommand{\safepagetotal}{%
   \ifnum\inserttotalframenumber>1\relax
     \inserttotalframenumber
   \else
-    18%
+    17%
   \fi
 }
 
@@ -136,6 +131,23 @@
     \beamer@active@rolebadge%
     \gdef\beamer@active@rolebadge{}%
   \end{beamercolorbox}%
+}
+
+% Rodape dedicado para os slides de Apendice (Backup A1-A4)
+\newcommand{\setappendixfoot}[1]{%
+  \setbeamertemplate{footline}{%
+    {\color{Primary!15}\hrule height 0.5pt}%
+    \begin{beamercolorbox}[wd=\paperwidth, ht=0.38cm, dp=0.12cm, leftskip=0.65cm, rightskip=0.65cm]{footline}%
+      \usebeamerfont{footline}%
+      \textcolor{Primary}{\bfseries Equipe 1}%
+      \hfill%
+      Parte 2 (18/12/2026): Material de Apoio para Q\&A%
+      \hfill%
+      \textcolor{AccentCol}{\bfseries Apêndice #1}%
+      \beamer@active@rolebadge%
+      \gdef\beamer@active@rolebadge{}%
+    \end{beamercolorbox}%
+  }%
 }
 \makeatother
 
@@ -305,20 +317,11 @@
 \begin{document}
 
 % ============================================================================
-% BLOCO 1 (ARTHUR — ~13 MIN): PONTE DE 17/12, MODELO G(n,p), TRACO
-% F_p^\cap, CHERNOFF E TRANSFERENCIA PROBABILISTICA (FRAMES 1 A 5)
+% BLOCO 1 (ARTHUR — 0:00 A 11:00 | 11 MIN): PONTE DE 17/12, MODELO G(n,p),
+% TRACO F_p^\cap, CHERNOFF E TRANSFERENCIA PROBABILISTICA (FRAMES 1 A 5)
 % ============================================================================
 
-% FALA: (Arthur | 0:00-1:30) Bom dia! Ontem, dia 17/12, encerramos a Parte 1
-% com um cliffhanger: ate la, toda probabilidade tinha sido apenas uma metafora
-% deterministica (fake probabilistic method) sobre o tabuleiro completo K_n.
-% Hoje, dia 18/12, a aleatoriedade entra de VERDADE no tabuleiro! Seguindo
-% Stojakovic e Szabo (2005), vamos sortear o grafo aleatorio G(n,p), combinar
-% concentracao de Chernoff com os dois motores deterministicos provados ontem e
-% determinar ambos os lados da transicao de fase do vies critico!
-% ============================================================================
-% FRAME 1: CAPA (PARTE 2 — 18/12/2026) — FUNDO SEM `remember picture` (1 PASSADA)
-% ============================================================================
+% FRAME 1: CAPA (PARTE 2 — 18/12/2026)
 {%
 \setbeamertemplate{background canvas}{%
   \begin{tikzpicture}
@@ -360,18 +363,7 @@
 \end{frame}%
 }
 
-% FALA: (Arthur | 1:30-4:00) Olhem o mini-fluxo no topo: ontem provamos dois
-% motores deterministicos — a soma exponencial de cortes < 1 e o Box Game. Hoje
-% o primeiro motor alimenta os Teoremas 5 e 9 (lado de Maker), e o segundo
-% alimenta o Teorema 8 (lado de Breaker)! Antes de provar, lancamos o problema
-% em G(n,p): agora o vies critico b_T^p(n) e uma VARIAVEL ALEATORIA, exigindo
-% sempre o qualificador a.a.s. Na heuristica do jogador aleatorio, Maker fica
-% com G(n, p/(b+1)), que conecta se b <= pn / ln n. Pergunta central (zero
-% spoiler!): num grafo aleatorio esparso, jogadores perfeitos continuam na
-% mesma escala Theta(pn / ln n) a.a.s.?
-% ============================================================================
-% FRAME 2: ROTEIRO DA PARTE 2 E O PROBLEMA EM G(n,p) (ZERO SPOILER)
-% ============================================================================
+% FRAME 2: ROTEIRO DA PARTE 2 E O PROBLEMA EM G(n,p) (2 TELAS)
 \begin{frame}{Roteiro da Parte 2 e o Problema em $G(n,p)$}{Dos critérios em $K_n$ aos teoremas de Stojakovi\'c--Szab\'o (2005)}
   \centering
   \fitbox{0.97\linewidth}{1.95cm}{%
@@ -380,7 +372,7 @@
         {\bfseries\color{Primary} Motor Global de 17/12 (Beck)}\\[1.5pt]
         $\sum_{A\in\mathcal{C}} 2^{-|A|/B} < 1$, \; $B=(1-\epsilon)\ln 2\cdot\frac{n}{\ln n}$
       };
-      \node[flowbox=MakerCol, right=0.8cm of m1, minimum width=5.6cm, visible on=<2->] (t1) {%
+      \node[flowbox=MakerCol, right=0.8cm of m1, minimum width=5.6cm] (t1) {%
         {\bfseries\color{MakerCol} Hoje (Bloco 2): Teoremas 5 e 9}\\[1.5pt]
         Chernoff inferior + União $\implies$ transferência em $\mathcal{C}_p^{\cap}$
       };
@@ -388,42 +380,30 @@
         {\bfseries\color{Primary} Motor Local de 17/12 (\emph{Box Game})}\\[1.5pt]
         $k\ge 2$ caixas disjuntas: $s \le (b-1)H_{k-1}$
       };
-      \node[flowbox=BreakerCol, right=0.8cm of m2, minimum width=5.6cm, visible on=<2->] (t2) {%
+      \node[flowbox=BreakerCol, right=0.8cm of m2, minimum width=5.6cm] (t2) {%
         {\bfseries\color{BreakerCol} Hoje (Bloco 3): Teorema 8 (3 regimes)}\\[1.5pt]
         Chernoff superior ($\Delta\le 4pn$) + Estágios I--II em $G(n,p)$
       };
-      \draw[myarrow=MakerCol, visible on=<2->] (m1) -- (t1);
-      \draw[myarrow=BreakerCol, visible on=<2->] (m2) -- (t2);
+      \draw[myarrow=MakerCol] (m1) -- (t1);
+      \draw[myarrow=BreakerCol] (m2) -- (t2);
     \end{tikzpicture}%
   }
 
   \vspace{0.10cm}
-  \onslide<3->{%
+  \onslide<2->{%
     \begin{keybox}{O Problema da Conectividade $(1:b)$ em $G(n,p)$}
       \scriptsize
       \begin{itemize}
         \setlength{\itemsep}{2pt}
-        \item \textbf{Variável aleatória $b_{\mathcal{T}}^p(n)$:} para cada realização de $G(n,p)$, $b_{\mathcal{T}}^p(n)$ é o maior inteiro $b$ para o qual Maker vence a conectividade $(1:b)$ em $E(G(n,p))$ ($0$ se $G(n,p)$ for desconexo). Como o tabuleiro é sorteado, exigimos resultados \textbf{a.a.s.} ($\Pr \to 1$).
-        \item \textbf{Heurística do Jogador Aleatório (intuição):} jogando ao acaso em $G(n,p)$, Maker termina com um subgrafo distribuído como $G\!\left(n, \frac{p}{b+1}\right)$, conexo quando $\frac{p}{b+1} \gtrsim \frac{\ln n}{n} \iff b \lesssim \frac{pn}{\ln n}$.
+        \item \textbf{Variável aleatória $b_{\mathcal{T}}^p(n)$:} maior inteiro $b$ com vitória de Maker em $E(G(n,p))$ ($0$ se $G(n,p)$ nascer desconexo); como o tabuleiro é sorteado, exigimos resultados \textbf{a.a.s.} ($\Pr \to 1$).
+        \item \textbf{Heurística aleatória (intuição):} jogando ao acaso em $G(n,p)$, Maker gera $G\!\left(n, \frac{p}{b+1}\right)$, conexo quando $\frac{p}{b+1} \gtrsim \frac{\ln n}{n} \iff b \lesssim \frac{pn}{\ln n}$.
         \item \textbf{Pergunta central:} sobre um grafo esparso sorteado, dois jogadores \emph{perfeitos e determinísticos} obedecem à escala $\Theta\!\left(\frac{pn}{\ln n}\right)$ \textbf{a.a.s.}?
       \end{itemize}
     \end{keybox}
   }
 \end{frame}
 
-% FALA: (Arthur | 4:00-7:00) Formalizamos agora o afinamento aleatorio X_p de um
-% hipergrafo (X, F) com uma distincao estrutural obrigatoria! Para o jogo
-% ORIGINAL de construcao (arvores ou cliques), usamos conjuntos INTACTOS
-% F_p = {A in F : A contido em X_p} — se uma arvore perde 1 aresta, ela deixa de
-% ser arvore. Ja para o jogo DUAL de cortes, usamos a familia TRACO
-% F_p^\cap = {A \cap X_p : A in F}: se um corte perde arestas no sorteio, ele
-% nao some — ele ENCOLHE para A_p, e Cut-Breaker precisa bloquear as arestas
-% sobreviventes! No hexagono K_6 a direita, as arestas solidas sobrevivem e as
-% pontilhadas cinzas caem; para a estrela A de v_3, duas arestas sobrevivem em
-% verde e v_3v_6 cai em ambar pontilhado (sorteio da Natureza, nao lance de Breaker!).
-% ============================================================================
-% FRAME 3: MODELO G(n,p) E AFINAMENTO ALEATORIO (X_p, F_p vs. F_p^\cap)
-% ============================================================================
+% FRAME 3: MODELO G(n,p) E AFINAMENTO ALEATORIO (INTACTO — 2 TELAS)
 \begin{frame}{Modelo $G(n,p)$ e Afinamento: $\mathcal{F}_p$ vs.\ $\mathcal{F}_p^{\cap}$}{Subfamília intacta na construção versus traço no bloqueio de cortes}
   \gamebar{Conectividade $(1:b)$ em $E(G(n,p))$}{Sorteio de $G(n,p)$, depois Maker ($1$/turno)}{Bloquear $\mathcal{C}_p^{\cap}$ a.a.s.}{Afinamento + Chernoff + Beck}
 
@@ -448,18 +428,12 @@
       \centering
       \fitbox{\linewidth}{4.85cm}{%
         \begin{tikzpicture}
-          % Hexagono K_6 — TODAS as 15 arestas presentes desde o overlay 1!
           \foreach \i/\ang in {1/90, 2/30, 3/-30, 4/-90, 5/-150, 6/150}{
             \node[vtx] (n\i) at (\ang:1.55cm) {$v_\i$};
           }
-
-          % 9 arestas removidas (1-p) em mutededge desde <1->
           \draw[mutededge] (n1)--(n3) (n1)--(n4) (n2)--(n5) (n2)--(n6) (n3)--(n5) (n3)--(n6) (n4)--(n6) (n2)--(n4) (n1)--(n5);
-
-          % 6 arestas mantidas (p) em keptedge desde <1->
           \draw[keptedge] (n1)--(n2) (n2)--(n3) (n3)--(n4) (n4)--(n5) (n5)--(n6) (n6)--(n1);
 
-          % Overlay 2: destaca A = {v2v3, v3v4, v3v6} sem alterar geometria
           \draw[makeredge, visible on=<2->] (n2)--(n3);
           \draw[makeredge, visible on=<2->] (n3)--(n4);
           \draw[thinnededge, visible on=<2->] (n3)--(n6);
@@ -476,78 +450,58 @@
   \end{columns}
 \end{frame}
 
-% FALA: (Arthur | 7:00-10:00) [SLIDE COMPRIMIVEL 1/3] Para controlar
-% simultaneamente todos os conjuntos sobreviventes |A_p| ~ Bin(|A|, p) e todos
-% os graus de G(n,p), precisamos de decaimento EXPONENCIAL na media mu = mp: as
-% desigualdades multiplicativas de Chernoff (Teorema 1.7). A cauda inferior
-% exp(-delta^2 mu / 2) sera o motor do Teorema 5 (impedindo cortes de encolherem
-% demais); a cauda superior (e^{c-1}/c^c)^mu — especialmente c=4 dando e^{-2,5 mu}
-% e c=2 dando e^{-mu/3} — controlara o grau maximo de G(n,p) no Teorema 8!
-% ============================================================================
-% FRAME 4: DESIGUALDADES DE CHERNOFF (TEOREMA 1.7)
-% ============================================================================
+% FRAME 4: DESIGUALDADES DE CHERNOFF (1 TELA — CRAMER-CHERNOFF NO APENDICE A1)
 \begin{frame}{Desigualdades de Chernoff (Teorema 1.7)}{Caudas binomiais para cortes (Teo.\ 5) e graus (Teo.\ 8)}
-  \begin{thmbox}[fontupper=\scriptsize]{Teorema 1.7 --- Desigualdades Multiplicativas de Chernoff}
+  \vspace{0.25cm}
+  \begin{thmbox}[top=5pt, bottom=5pt, fontupper=\footnotesize]{Teorema 1.7 --- Desigualdades Multiplicativas de Chernoff}
     Seja $Z = \sum_{i=1}^m X_i \sim \Bin(m,p)$, com $X_1,\dots,X_m \sim \Bern(p)$ independentes e média $\mu := \E[Z] = mp$:
     \begin{enumerate}
-      \setlength{\itemsep}{2.5pt}
+      \setlength{\itemsep}{6pt}
       \item \textbf{Cauda inferior} ($\forall\,\delta\in(0,1)$, \emph{usada no Teorema 5}):
-        $\displaystyle \Pr\bigl(Z \le (1-\delta)\mu\bigr) \le \exp\!\left(-\frac{\delta^2 \mu}{2}\right)$.
+        \[
+          \Pr\bigl(Z \le (1-\delta)\mu\bigr) \;\le\; \exp\!\left(-\frac{\delta^2 \mu}{2}\right).
+        \]
       \item \textbf{Cauda superior} ($\forall\,c > 1$, \emph{usada no Lema 5.4 / Teorema 8}):
-        $\displaystyle \Pr(Z \ge c\mu) \le \left(\frac{e^{c-1}}{c^c}\right)^{\!\mu}$.\\[1.5pt]
-        \textbf{Casos-chave:} $\boldsymbol{c = 4 \Rightarrow \Pr(Z \ge 4\mu) \le e^{-2{,}5\mu}}$ \quad e \quad $\boldsymbol{c = 2 \Rightarrow \Pr(Z \ge 2\mu) \le e^{-\mu/3}}$.
+        \[
+          \Pr(Z \ge c\mu) \;\le\; \left(\frac{e^{c-1}}{c^c}\right)^{\!\mu}.
+        \]
+        \textbf{Casos-chave:} $\boldsymbol{c = 4 \implies \Pr(Z \ge 4\mu) \le e^{-2{,}5\mu}}$ \quad e \quad $\boldsymbol{c = 2 \implies \Pr(Z \ge 2\mu) \le e^{-\mu/3}}$.
     \end{enumerate}
   \end{thmbox}
 
-  \onslide<2->{%
-    \begin{keybox}[fontupper=\scriptsize]{Ideia da Demonstração (Método de Cramér--Chernoff)}
-      \begin{enumerate}
-        \setlength{\itemsep}{2pt}
-        \item \textbf{Markov na exponencial ($t>0$):} $\Pr(Z \le (1-\delta)\mu) = \Pr(e^{-tZ} \ge e^{-t(1-\delta)\mu}) \le e^{t(1-\delta)\mu}\E[e^{-tZ}]$ {\color{MutedCol}(ou $e^{+tZ}$ na cauda superior)}.
-        \item \textbf{Independência + $1+x \le e^x$:} $\E[e^{\pm tZ}] = \prod_{i=1}^m \bigl(1 + p(e^{\pm t}-1)\bigr) \le \exp\bigl(\mu(e^{\pm t}-1)\bigr)$.
-        \item \textbf{Otimização em $t$:} escolha $t = -\ln(1-\delta) > 0$ na cauda inferior {\color{MutedCol}(usando $(1-\delta)\ln(1-\delta)+\delta \ge \tfrac{\delta^2}{2}$)} e $t = \ln c > 0$ na cauda superior {\color{MutedCol}(para $c=4$, $4\ln 4 - 3 \approx 2{,}545 > 2{,}5$)}.
-      \end{enumerate}
-    \end{keybox}
-  }
+  \vspace{0.22cm}
+  \begin{center}
+    {\scriptsize\color{MutedCol}\itshape Derivação via método de Cramér--Chernoff (Markov em $e^{\pm tZ}$ + otimização em $t$) disponível no \textbf{Apêndice A1}.}
+  \end{center}
 \end{frame}
 
-% FALA: (Arthur | 10:00-13:00 -> PASSAGEM DE BASTAO PARA OTAVIO)
-% Como Stojakovic e Szabo (2005) combinam sorteio aleatorio com estrategia
-% deterministica sem misturar os dois? Separando em duas etapas estanques! Na
-% primeira, a Natureza sorteia X_{n,p} uma unica vez antes do 1o lance, e
-% provamos que a.a.s. todo A preserva > (1-delta)p|A| elementos. Na segunda,
-% fixado um tabuleiro bom, a probabilidade some e aplicamos o criterio
-% deterministico de Beck provado ontem! Passo a palavra ao Otavio para a
-% demonstracao principal completa dos Teoremas 5 e 9!
-% ============================================================================
-% FRAME 5: TRANSFERENCIA PROBABILISTICA (TEOREMA 5)
-% ============================================================================
+% FRAME 5: TRANSFERENCIA PROBABILISTICA (2 TELAS — ETAPA I/II)
 \begin{frame}{Transferência Probabilística (Teorema 5)}{Separação entre sorteio do tabuleiro e estratégia determinística}
   \centering
   \fitbox{0.97\linewidth}{1.42cm}{%
     \begin{tikzpicture}[node distance=0.65cm]
       \node[flowbox=Primary, minimum width=3.5cm, minimum height=0.95cm] (a1) {%
-        {\bfseries\color{Primary} Ato I: Sorteio}\\[1pt]
+        {\bfseries\color{Primary} Etapa I: Sorteio}\\[1pt]
         Natureza sorteia $X_{n,p} \subseteq X_n$\\[-1pt]
         {\tiny\color{MutedCol} (toda aleatoriedade ocorre aqui)}
       };
-      \node[flowbox=AccentCol, right=of a1, minimum width=4.0cm, minimum height=0.95cm, visible on=<2->] (a2) {%
+      \node[flowbox=AccentCol, right=of a1, minimum width=4.0cm, minimum height=0.95cm] (a2) {%
         {\bfseries\color{AccentCol} Concentração Uniforme}\\[1pt]
         Chernoff + União $\Rightarrow$ a.a.s.\ ($\mathcal{E}^c$)\\[-1pt]
         $|A_p| > (1-\delta)p|A|\;\;\forall A\in\mathcal{F}_n$
       };
-      \node[flowbox=MakerCol, right=of a2, minimum width=3.7cm, minimum height=0.95cm, visible on=<3->] (a3) {%
-        {\bfseries\color{MakerCol} Ato II: Jogo Determinístico}\\[1pt]
+      \node[flowbox=MakerCol, right=of a2, minimum width=3.7cm, minimum height=0.95cm] (a3) {%
+        {\bfseries\color{MakerCol} Etapa II: Jogo Determinístico}\\[1pt]
         Beck (17/12) em $(X_{n,p},\mathcal{F}_{n,p}^{\cap})$\\[-1pt]
         {\tiny\color{MutedCol} com $B' := (1-\delta)pB$}
       };
-      \draw[myarrow=Primary, visible on=<2->] (a1) -- (a2);
-      \draw[myarrow=MakerCol, visible on=<3->] (a2) -- (a3);
+      \draw[myarrow=Primary] (a1) -- (a2);
+      \draw[myarrow=MakerCol] (a2) -- (a3);
     \end{tikzpicture}%
   }
 
   \vspace{0.06cm}
-  \onslide<3->{%
+  \onslide<2->{%
     \begin{thmbox}[fontupper=\scriptsize]{Teorema 5 (Stojakovi\'c--Szab\'o, 2005 --- Transferência Probabilística)}
       \textbf{Fixado $\delta \in (0,1)$}, seja $(X_n,\mathcal{F}_n)_{n\ge 1}$ uma sequência de hipergrafos finitos com $p = p(n) \in (0,1]$ e $B = B(n) > 0$ tais que:
       \[
@@ -568,21 +522,11 @@
 \end{frame}
 
 % ============================================================================
-% BLOCO 2 (OTAVIO — ~15 MIN): DEMONSTRACAO PRINCIPAL — PROVA COMPLETA DOS
-% TEOREMAS 5 E 9 (FRAMES 6 A 10)
+% BLOCO 2 (OTAVIO — 11:00 A 26:30 | 15,5 MIN): DEMONSTRACAO PRINCIPAL —
+% PROVA COMPLETA DOS TEOREMAS 5 E 9 (FRAMES 6 A 10)
 % ============================================================================
 
-% FALA: (Otavio | 13:00-16:30 — PERGUNTA ESTRATEGICA) Obrigado, Arthur! Vamos
-% demonstrar integralmente o Teorema 5. Definimos o evento ruim E: existir algum
-% A cujo traco A_p encolheu para <= (1-delta)p|A|. Para um A fixo, Chernoff
-% inferior limita essa cauda por exp(-delta^2 p|A| / 2). Usando (H3), convertemos
-% para a base 2 e obtemos 2^{-2|A|/B}. Pergunta estrategica para a plateia
-% (pausa 2-3s!): por que (H3) exige 4 ln 2 — gerando o expoente DOBRADO 2^{-2|A|/B}
-% — e nao apenas 2 ln 2, que ja daria 2^{-|A|/B}? Porque (H1) so diz que a soma
-% de 2^{-|A|/B} e menor que 1, e precisamos que Pr(E) tenda a ZERO!
-% ============================================================================
-% FRAME 6: DEMONSTRACAO DO TEOREMA 5 (1/3) — CHERNOFF E CONVERSAO H3
-% ============================================================================
+% FRAME 6: DEMONSTRACAO DO TEOREMA 5 (1/3) (PROTEGIDO INTACTO — 3 TELAS)
 \begin{frame}{Demonstração do Teorema 5 (1/3)}{Evento ruim, cota de Chernoff e conversão para base $2$ via (H3)}
   \begin{columns}[c, onlytextwidth]
     \begin{column}{0.48\textwidth}
@@ -646,16 +590,7 @@
   \end{columns}
 \end{frame}
 
-% FALA: (Otavio | 16:30-20:00) Vejam agora a engrenagem do Passo 3 fechando a
-% etapa probabilistica! Aplicamos o principio da uniao sobre todos os A em F_n,
-% substituimos 2^{-2|A|/B} e fatoramos como 2^{-|A|/B} vezes 2^{-|A|/B}. Como
-% |A|/B >= m_n para todo A, o primeiro fator e <= 2^{-m_n} e sai da soma! A soma
-% restante e estritamente menor que 1 por (H1), sobrando Pr(E) < 2^{-m_n} -> 0
-% por (H2)! Conclusao da etapa probabilistica: o evento bom E^c ocorre a.a.s.,
-% preservando |A_p| > (1-delta)p|A| > 0 simultaneamente para TODOS os A!
-% ============================================================================
-% FRAME 7: DEMONSTRACAO DO TEOREMA 5 (2/3) — UNIAO E FATORACAO
-% ============================================================================
+% FRAME 7: DEMONSTRACAO DO TEOREMA 5 (2/3) (PROTEGIDO INTACTO — 4 TELAS)
 \begin{frame}{Demonstração do Teorema 5 (2/3)}{Cota da união, fatoração de $2^{-2|A|/B}$ e concentração a.a.s.}
   \centering
   \fitbox{0.98\linewidth}{1.90cm}{%
@@ -701,19 +636,10 @@
   }
 \end{frame}
 
-% FALA: (Otavio | 20:00-23:30) Entramos na etapa deterministica (Passo 4):
-% fixamos uma realizacao X_{n,p} em E^c! Definindo B' = (1-delta)pB, para
-% qualquer inteiro a <= B' temos |A_p|/a >= |A_p|/B' > |A|/B. E atencao a um
-% detalhe fino: dois conjuntos distintos A e A_til podem colidir no mesmo traco
-% A_p = A_til_p em F_{n,p}^\cap; como F_{n,p}^\cap e conjunto sem repeticao,
-% colisoes so DIMINUEM a soma! Logo a soma sobre F_{n,p}^\cap fica estritamente
-% menor que a soma original < 1, acionando Beck (provado ontem!) para todo a <= B'.
-% E se o construtor comecar (limiar < 1/2)? Basta tomar delta' > delta no Corolario 4.2!
-% ============================================================================
-% FRAME 8: DEMONSTRACAO DO TEOREMA 5 (3/3) — BECK E COROLARIO 4.2
-% ============================================================================
+% FRAME 8: DEMONSTRACAO DO TEOREMA 5 (3/3) (COR. 4.2 ENXUTO — PROVA NO APENDICE A2)
 \begin{frame}{Demonstração do Teorema 5 (3/3)}{Aplicação do critério de Beck em $\mathcal{F}_{n,p}^{\cap}$ e Corolário 4.2}
-  \begin{thmbox}[top=2pt, bottom=2pt, before skip=1pt, after skip=2pt, fontupper=\scriptsize]{Passo 4 --- Redução ao Critério de Beck em $\mathcal{F}_{n,p}^{\cap}$}
+  \vspace{0.10cm}
+  \begin{thmbox}[top=4pt, bottom=4pt, before skip=2pt, after skip=6pt, fontupper=\scriptsize]{Passo 4 --- Redução ao Critério de Beck em $\mathcal{F}_{n,p}^{\cap}$}
     Condicione em um tabuleiro fixo $X_{n,p} \in \mathcal{E}^c$ e tome $B' := (1-\delta)pB$. Para qualquer $a \in \mathbb{Z}_{\ge 1}$ com $a \le B'$ e todo $A\in\mathcal{F}_n$, vale $\frac{|A_p|}{a} \ge \frac{|A_p|}{B'} > \frac{(1-\delta)p|A|}{(1-\delta)pB} = \frac{|A|}{B} \implies 2^{-|A_p|/a} < 2^{-|A|/B}$. Mesmo que conjuntos distintos $A \neq \tilde{A}$ colidam no mesmo traço $A\cap X_{n,p} = \tilde{A}\cap X_{n,p}$, somar sobre $\mathcal{F}_{n,p}^{\cap}$ (sem repetição) satisfaz:
     \[
       \sum_{A'\in\mathcal{F}_{n,p}^{\cap}} 2^{-|A'|/a}
@@ -725,29 +651,13 @@
   \end{thmbox}
 
   \onslide<2->{%
-    \begin{keybox}[top=2pt, bottom=2pt, before skip=1pt, after skip=1pt, fontupper=\scriptsize]{Corolário 4.2 --- E se o Construtor Começar no Jogo Auxiliar (Limiar $< \frac{1}{2}$)?}
-      Fixe qualquer $\delta' \in (\delta, 1)$ e tome $a \le (1-\delta')pB$. Em $\mathcal{E}^c$, definindo $\alpha := \frac{\delta'-\delta}{1-\delta'} > 0$, vale $\frac{|A_p|}{a} > (1+\alpha)\frac{|A|}{B}$, e portanto:
-      \[
-        \sum_{A'\in\mathcal{F}_{n,p}^{\cap}} 2^{-|A'|/a}
-        < \sum_{A\in\mathcal{F}_n} 2^{-\alpha|A|/B}\cdot 2^{-|A|/B}
-        \le 2^{-\alpha m_n}\!\sum_{A\in\mathcal{F}_n} 2^{-|A|/B}
-        < 2^{-\alpha m_n} \longrightarrow 0 \;<\; \frac{1}{2} \quad (n\text{ grande}).
-      \]
+    \begin{keybox}[top=3pt, bottom=3pt, before skip=2pt, after skip=2pt, fontupper=\scriptsize]{Ordem Invertida (Corolário 4.2)}
+      Se o \textbf{construtor} abrir no jogo auxiliar (limiar $< \tfrac{1}{2}$ em Beck), basta fixar $\delta' \in (\delta,1)$ e tomar $a \le (1-\delta')pB$: a soma cai abaixo de $2^{-\alpha m_n} \to 0 < \tfrac{1}{2}$ {\color{MutedCol}(demonstração completa no \textbf{Apêndice A2})}.
     \end{keybox}
   }
 \end{frame}
 
-% FALA: (Otavio | 23:30-27:00) Agora colhemos o Teorema 9 em tres linhas,
-% plugando o Motor Global provado ontem! Tomamos X_n = E(K_n), F_n = C (cortes)
-% e B = (1-epsilon) ln 2 * n / ln n. (H1) foi provado ontem no Teorema 3.4; em
-% (H2), o menor corte tem s=1 e tamanho n-1, dando m_n = Theta(ln n) -> infinito;
-% e em (H3), olhem a beleza algebrica: o fator ln 2 do numerador CANCELA
-% exatamente o ln 2 de B, fazendo emergir p > C ln n / n! Escolhendo epsilon =
-% delta = 1/2, obtemos constantes explicitas C = 32 (acima do limiar 1 de
-% Erdos-Renyi!) e c = (ln 2)/4 para a vitoria de Maker a.a.s.!
-% ============================================================================
-% FRAME 9: VITORIA DE MAKER EM G(n,p) (TEOREMA 9)
-% ============================================================================
+% FRAME 9: VITORIA DE MAKER EM G(n,p) (PROTEGIDO INTACTO — 4 TELAS)
 \begin{frame}{Vitória de Maker em $G(n,p)$ (Teorema 9)}{Verificação de (H1)--(H3) nos cortes $\mathcal{C}$ e cancelamento de $\ln 2$}
   \scriptsize
   Fixe $\epsilon, \delta \in (0,1)$ e tome $X_n = E(K_n)$, $\mathcal{F}_n = \mathcal{C}$ e $B := (1-\epsilon)\ln 2 \cdot \dfrac{n}{\ln n}$ (\textbf{Teorema 3.4 de 17/12}):
@@ -778,16 +688,7 @@
   \rolebadge[MakerCol]{Maker da conectividade = Cut-Breaker}%
 \end{frame}
 
-% FALA: (Otavio | 27:00-28:00 -> PASSAGEM DE BASTAO PARA LUCAS)
-% [SLIDE COMPRIMIVEL 2/3] Este fluxo resume nossa metade inferior da transicao
-% de fase: o Motor Global de 17/12 entrou no Teorema 5 e entregou vitoria de
-% Maker ate c * pn / ln n a.a.s. Agora passo o bastao ao Lucas com a pergunta
-% espelho: sera que o Box Game provado ontem tambem sobrevive ao afinamento
-% aleatorio em TODOS os regimes de densidade p(n) e trava o vies critico em
-% Theta(pn / ln n) a.a.s.?
-% ============================================================================
-% FRAME 10: DE CORTES EM Kn A VITORIA DE MAKER EM G(n,p)
-% ============================================================================
+% FRAME 10: DE CORTES EM Kn A VITORIA DE MAKER EM G(n,p) (1 TELA UNICA — TRANSICAO)
 \begin{frame}{De Cortes em $K_n$ à Vitória de Maker em $G(n,p)$}{Encadeamento Teorema 5 $\implies$ Teorema 9 e cota inferior para $b$}
   \centering
   \fitbox{0.97\linewidth}{2.25cm}{%
@@ -799,52 +700,39 @@
         $m_n = \Theta(\ln n) \to \infty$
       };
 
-      \node[flowbox=AccentCol, right=of b1, minimum width=4.05cm, minimum height=1.95cm, visible on=<2->] (b2) {%
+      \node[flowbox=AccentCol, right=of b1, minimum width=4.05cm, minimum height=1.95cm] (b2) {%
         {\bfseries\color{AccentCol} Teorema 5 (Transferência)}\\[2pt]
         $p > \frac{4\ln 2}{\delta^2 B} = C\frac{\ln n}{n}$\\[2pt]
         Chernoff + União $\Rightarrow$ a.a.s.\\[2pt]
         $|A_p| > (1-\delta)p|A|\;\;\forall A\in\mathcal{C}$
       };
 
-      \node[flowbox=MakerCol, right=of b2, minimum width=3.95cm, minimum height=1.95cm, visible on=<3->] (b3) {%
+      \node[flowbox=MakerCol, right=of b2, minimum width=3.95cm, minimum height=1.95cm] (b3) {%
         {\bfseries\color{MakerCol} Teorema 9 (Maker Vence)}\\[2pt]
         Bloquear $\mathcal{C}_p^{\cap} \iff$ conectar\\[2pt]
         Beck (17/12) com $B'=(1-\delta)pB$\\[2pt]
         \textbf{Vitória a.a.s.:} $b \le c\frac{pn}{\ln n}$
       };
 
-      \draw[myarrow=Primary, visible on=<2->] (b1) -- (b2);
-      \draw[myarrow=MakerCol, visible on=<3->] (b2) -- (b3);
+      \draw[myarrow=Primary] (b1) -- (b2);
+      \draw[myarrow=MakerCol] (b2) -- (b3);
     \end{tikzpicture}%
   }
 
   \vspace{0.18cm}
-  \onslide<4->{%
-    \begin{warnbox}{Próximo Passo: Cota Superior para Breaker em $G(n,p)$}
-      \footnotesize
-      Provamos que Maker conecta $G(n,p)$ até $b \le c\frac{pn}{\ln n}$ \textbf{a.a.s.} (para $p > C\frac{\ln n}{n}$).\\[3pt]
-      \textbf{Desafio:} será que o \textbf{Motor Local (\emph{Box Game}) demonstrado ontem (17/12)} também sobrevive aos graus aleatórios de $G(n,p)$ e garante vitória de Breaker para $b \ge C'\frac{pn}{\ln n}$ \textbf{a.a.s.}?
-    \end{warnbox}
-  }
+  \begin{warnbox}{Próximo Passo: Cota Superior para Breaker em $G(n,p)$}
+    \footnotesize
+    Provamos que Maker conecta $G(n,p)$ até $b \le c\frac{pn}{\ln n}$ \textbf{a.a.s.} (para $p > C\frac{\ln n}{n}$).\\[3pt]
+    \textbf{Desafio:} o \textbf{Motor Local (\emph{Box Game}) demonstrado ontem (17/12)} também sobrevive aos graus aleatórios de $G(n,p)$ e garante vitória de Breaker para $b \ge C'\frac{pn}{\ln n}$ \textbf{a.a.s.}?
+  \end{warnbox}
 \end{frame}
 
 % ============================================================================
-% BLOCO 3 (LUCAS — ~15 MIN): PROVA COMPLETA DO TEOREMA 8 NOS TRES REGIMES,
-% VIES CRITICO, QUADRO COMPARATIVO E DESENVOLVIMENTOS POSTERIORES (FRAMES 11-18)
+% BLOCO 3 (LUCAS — 26:30 A 43:00 | 16,5 MIN): TEOREMA 8, VIES CRITICO,
+% DESENVOLVIMENTOS POSTERIORES, REFERENCIAS E Q&A (FRAMES 11 A 17)
 % ============================================================================
 
-% FALA: (Lucas | 28:00-31:30) Obrigado, Otavio! Vamos provar por completo o
-% Teorema 8 de Stojakovic-Szabo (2005) para TODO p em [0,1] com C' = 20! Primeiro,
-% dois lemas probabilisticos. No Regime 0 (p <= ln n / (2n), Lema 5.3), pelo
-% Metodo do Segundo Momento (Chebyshev), o proprio G(n,p) ja nasce com vertice
-% isolado a.a.s. — Breaker vence sem jogar! Acima disso (p > ln n / (2n), Lema 5.4),
-% cuidado maximo de rigor: NAO podemos afirmar que todos os graus sao (1 +- o(1))pn
-% (isso exigiria p = omega(ln n / n)!), mas Chernoff superior (c=4) + uniao nos n
-% vertices prova Delta(G(n,p)) <= 4pn a.a.s. (ou <= 2pn para C > 3), e essa cota
-% unilateral superior e tudo de que o Box Game precisa!
-% ============================================================================
-% FRAME 11: VITORIA DE BREAKER EM G(n,p) (TEOREMA 8)
-% ============================================================================
+% FRAME 11: VITORIA DE BREAKER EM G(n,p) (2 TELAS — LEMA 5.3 ENXUTO, CONTA NO A3)
 \begin{frame}{Vitória de Breaker em $G(n,p)$ (Teorema 8)}{Vértice isolado (Lema 5.3) e grau máximo $\Delta(G) \le 4pn$ (Lema 5.4)}
   \begin{thmbox}[fontupper=\scriptsize]{Teorema 8 (Stojakovi\'c--Szab\'o, 2005 --- Vitória de Breaker em $G(n,p)$)}
     Existe $C' > 0$ (ex.: $\boldsymbol{C' = 20}$) tal que, para todo $p = p(n) \in [0,1]$ e todo inteiro $b \ge C'\dfrac{pn}{\ln n}$, \textbf{Breaker} isola um vértice no grafo de Maker em $E(G(n,p))$ \textbf{a.a.s.} {\color{MutedCol}(Em particular, vale para todo $p > C\frac{\ln n}{n}$ em paralelo ao Teorema 9!)}
@@ -852,23 +740,18 @@
 
   \begin{columns}[T, onlytextwidth]
     \begin{column}{0.475\textwidth}
-      \onslide<2->{%
-        \begin{defbox}[fontupper=\scriptsize]{Lema 5.3 --- Regime 0 ($p \le \tfrac{\ln n}{2n}$)}
-          $G(n,p)$ já nasce com \textbf{vértice isolado a.a.s.}!\\[2pt]
-          \emph{Prova (2\textordmasculine\ Momento / Chebyshev):} seja $X = \#\{v : d(v)=0\}$ (basta $p = \frac{\ln n}{2n}$ por monotonicidade):
-          \begin{itemize}
-            \setlength{\itemsep}{1pt}
-            \item $\E[X] = n(1-p)^{n-1} \ge (1-o(1))n^{1/2} \to \infty$;
-            \item $\Var(X) \le \E[X] + \frac{p}{1-p}(\E[X])^2 = o\bigl((\E[X])^2\bigr)$;
-            \item $\Pr(X=0) \le \frac{\Var(X)}{(\E[X])^2} = O(n^{-1/2}) \to 0$.
-          \end{itemize}
-          $\implies$ Breaker vence sem sequer jogar!
-        \end{defbox}
-      }
+      \begin{defbox}[fontupper=\scriptsize]{Lema 5.3 --- Regime 0 ($p \le \tfrac{\ln n}{2n}$)}
+        $G(n,p)$ já nasce com \textbf{vértice isolado a.a.s.}!\\[3pt]
+        Pelo 2\textordmasculine\ momento (Chebyshev) em $X = \#\{v : d(v)=0\}$ (basta $p = \tfrac{\ln n}{2n}$ por monotonicidade):
+        \[
+          \Pr(X=0) = O(n^{-1/2}) \longrightarrow 0.
+        \]
+        $\implies$ \textbf{Breaker vence sem jogar!} {\color{MutedCol}(Contas no \textbf{Apêndice A3}.)}
+      \end{defbox}
     \end{column}
 
     \begin{column}{0.495\textwidth}
-      \onslide<3->{%
+      \onslide<2->{%
         \begin{warnbox}[fontupper=\scriptsize]{Lema 5.4 --- Grau Máximo ($p > \tfrac{\ln n}{2n}$)}
           Para cada $v$, $d(v)\sim\Bin(n-1,p)$ tem $\mu=(n-1)p < pn$. Por Chernoff superior ($c=4$, Teo.\ 1.7) + união ($n\ge 25$):
           \[
@@ -886,21 +769,10 @@
   \rolebadge[BreakerCol]{Breaker = BoxMaker}%
 \end{frame}
 
-% FALA: (Lucas | 31:30-34:30 — PERGUNTA ESTRATEGICA) Fixemos agora
-% p > ln n / (2n) (logo b >= 10 e Delta(G) <= 4pn a.a.s.). Pergunta estrategica
-% (pausa 2-3s!): por que nao podemos apenas repetir a construcao de clique de
-% tamanho k = floor((b-1)/2) que fizemos ontem em K_n? Porque quando p ~ C ln n / n,
-% o vies b ~ 20C e CONSTANTE — um clique de tamanho constante teria H_{k-1} = O(1),
-% perdendo o fator ln n! Precisamos de |I| = k = n^{\Omega(1)}, dividindo o
-% Estagio I em dois regimes: no esparso (p <= n^{-1/2}), G ja possui conjunto
-% independente >= (1/5) n^{1/2} sem arestas internas; no medio/denso (p > n^{-1/2}),
-% b >= n^{1/3} sobra para construir o clique de Breaker de ontem ate k = floor(n^{1/4})!
-% ============================================================================
-% FRAME 12: ISOLAMENTO EM G(n,p): ESTAGIO I
-% ============================================================================
+% FRAME 12: ISOLAMENTO EM G(n,p): ESTAGIO I (2 TELAS — BULLETS ENXUTOS)
 \begin{frame}{Isolamento em $G(n,p)$: Estágio I}{Construção de $I$ nos regimes esparso ($p \le n^{-1/2}$) e denso ($p > n^{-1/2}$)}
   \scriptsize
-  Fixe $b = \lceil 20\frac{pn}{\ln n}\rceil \ge 10$ e condicione em $\Delta(G) \le 4pn$. \textbf{Meta do Estágio I:} obter $I \subseteq V$ de tamanho $\boldsymbol{k = n^{\Omega(1)}}$ sem arestas de Maker e com \textbf{todo $E(G[I])$ ocupado por Breaker} {\color{MutedCol}(em $p=\Theta(\frac{\ln n}{n})$, $b=O(1)$ não permite $k=\Theta(b)$!)}:
+  Fixe $b = \lceil 20\frac{pn}{\ln n}\rceil \ge 10$ e $\Delta(G) \le 4pn$. \textbf{Meta:} obter $I \subseteq V$ com $\boldsymbol{k = n^{\Omega(1)}}$, livre de Maker e com \textbf{$E(G[I]) \subseteq B$} {\color{MutedCol}(em $p=\Theta(\frac{\ln n}{n})$, $b=O(1)$ impede $k=\Theta(b)$!)}:
 
   \vspace{0.05cm}
   \begin{columns}[T, onlytextwidth]
@@ -908,13 +780,13 @@
       \begin{defbox}[fontupper=\scriptsize]{Regime 1 (Esparso): $\tfrac{\ln n}{2n} < p \le n^{-1/2}$}
         \begin{itemize}
           \setlength{\itemsep}{2pt}
-          \item Aqui $\Delta(G) \le 4pn \le 4n^{1/2}$.
-          \item Pelo algoritmo guloso, $G$ já contém um \textbf{conjunto independente} $I_0 \subseteq V$ de tamanho:
+          \item $\Delta(G) \le 4pn \le 4n^{1/2}$.
+          \item Algoritmo guloso entrega \textbf{conjunto independente} $I_0 \subseteq V$:
             \[
               |I_0| \ge \frac{n}{\Delta(G)+1} \ge \frac{n}{4n^{1/2}+1} \ge \frac{1}{5}n^{1/2}.
             \]
-          \item Como $E(G[I_0]) = \emptyset$, \textbf{zero arestas internas precisam ser tomadas}!
-          \item Removendo os $\le 2$ extremos do eventual 1\textordmasculine\ lance $e_1$ de Maker, $I := I_0\setminus e_1$ tem $\boldsymbol{k \ge \tfrac{1}{6}n^{1/2}}$.
+          \item $E(G[I_0]) = \emptyset \implies$ \textbf{zero arestas internas} a ocupar!
+          \item Removendo o eventual 1\textordmasculine\ lance $e_1$ de Maker: $I := I_0\setminus e_1$ tem $\boldsymbol{k \ge \tfrac{1}{6}n^{1/2}}$.
         \end{itemize}
       \end{defbox}
     \end{column}
@@ -924,9 +796,9 @@
         \begin{thmbox}[fontupper=\scriptsize]{Regime 2 (Médio/Denso): $p > n^{-1/2}$}
           \begin{itemize}
             \setlength{\itemsep}{2pt}
-            \item Aqui $b \ge 20\frac{n^{1/2}}{\ln n} \ge n^{1/3}$ ($n$ grande).
-            \item Breaker executa a \textbf{construção iterativa de 17/12} sobre $G$ até a meta $\boldsymbol{k := \lfloor n^{1/4}\rfloor}$:
-            \item Enquanto $|C_i| < k$, restam $\ge n - 3n^{1/4} \ge 2$ vértices intocados por Maker; Breaker adiciona $S_i=\{u_i,v_i\}$ tomando todas as arestas de $G$ em $S_i$ e entre $S_i$ e $C_i$:
+            \item $b \ge 20\frac{n^{1/2}}{\ln n} \ge n^{1/3}$ ($n$ grande).
+            \item \textbf{Construção iterativa de 17/12} sobre $G$ até $\boldsymbol{k := \lfloor n^{1/4}\rfloor}$:
+            \item Enquanto $|C_i| < k$, Breaker adiciona par $S_i=\{u_i,v_i\}$ intocado por Maker e toma $E_G(S_i, C_i\cup S_i)$:
               \[
                 \text{custo} \le 2|C_i|+1 \le 2n^{1/4}+1 \le n^{1/3} \le b.
               \]
@@ -939,17 +811,7 @@
   \rolebadge[BreakerCol]{Breaker = BoxMaker}%
 \end{frame}
 
-% FALA: (Lucas | 34:30-37:30) Agora fechamos o Estagio II aplicando o Box Game
-% provado ontem! Como todo E(G[I]) ja pertence a Breaker (linhas tracejadas
-% laranja no diagrama, ou conjunto vazio no regime esparso), as k estrelas
-% A_v = E_G(v, V \ I) sao disjuntas e tem tamanhos variados <= 4pn. Pela
-% monotonicidade (padding), completamos todas com elementos ficticios ate o
-% tamanho uniforme s_max = floor(4pn). No Regime 1, H_{k-1} >= (1/2) ln n - O(1)
-% da (b-1)H_{k-1} >= (9-o(1))pn > 4pn; no Regime 2, H_{k-1} >= (1/4) ln n - O(1)
-% da (b-1)H_{k-1} >= (5-o(1))pn > 4pn! Em ambos, Breaker isola um vertice a.a.s.!
-% ============================================================================
-% FRAME 13: ISOLAMENTO EM G(n,p): ESTAGIO II
-% ============================================================================
+% FRAME 13: ISOLAMENTO EM G(n,p): ESTAGIO II (PROTEGIDO INTACTO — 2 TELAS)
 \begin{frame}{Isolamento em $G(n,p)$: Estágio II}{Estrelas residuais disjuntas, \emph{padding} e aplicação do \emph{Box Game}}
   \begin{columns}[c, onlytextwidth]
     \begin{column}{0.54\textwidth}
@@ -984,7 +846,6 @@
           \node[vtx, fill=BreakerBg, draw=BreakerCol, text=BreakerCol] (c3) at (1.05, 0.70) {$v_k$};
           \node[font=\small\bfseries, text=BreakerCol] at (1.05, 1.38) {$\vdots$};
 
-          % Arestas internas tracejadas laranja de Breaker
           \draw[breakeredge] (c1) to[bend right=26] (c2);
           \draw[breakeredge] (c1) to[bend right=44] (c3);
           \draw[breakeredge] (c2) to[bend right=26] (c3);
@@ -1024,16 +885,7 @@
   \rolebadge[BreakerCol]{Breaker = BoxMaker}%
 \end{frame}
 
-% FALA: (Lucas | 37:30-39:30) Unindo o Teorema 9 (Bloco 2) e o Teorema 8
-% (Bloco 3), fechamos o Corolario 5.6 e resolvemos o problema em G(n,p): para
-% todo p > C ln n / n, o vies critico satisfaz b_T^p(n) = Theta(pn / ln n)
-% a.a.s.! Dois jogadores perfeitos num grafo esparso sorteado obedecem a mesma
-% escala do jogador aleatorio! E tomando p = 1, reencontramos exatamente o grafo
-% completo G(n,1) = K_n resolvido ontem (17/12) e a constante exata 1 de
-% Gebauer e Szabo (2009)!
-% ============================================================================
-% FRAME 14: VIES CRITICO DA CONECTIVIDADE EM G(n,p) (COROLARIO 5.6)
-% ============================================================================
+% FRAME 14: VIES CRITICO DA CONECTIVIDADE EM G(n,p) (2 TELAS — CLIMAX UNIFICADO)
 \begin{frame}{Viés Crítico da Conectividade em $G(n,p)$}{Corolário 5.6: escala $\Theta(pn/\ln n)$ a.a.s.\ e caso particular $p = 1$}
   \centering
   \vspace{0.02cm}
@@ -1063,148 +915,88 @@
   }
 
   \vspace{0.14cm}
-  \begin{columns}[T, onlytextwidth]
-    \begin{column}{0.485\textwidth}
-      \onslide<2->{%
+  \onslide<2->{%
+    \begin{columns}[T, onlytextwidth]
+      \begin{column}{0.485\textwidth}
         \begin{defbox}[fontupper=\scriptsize]{Heurística Aleatória e Caso $p = 1$}
           \begin{itemize}
             \setlength{\itemsep}{1.8pt}
-            \item \textbf{Enigma resolvido:} $b_{\mathcal{T}}^p(n) = \Theta\!\left(\frac{pn}{\ln n}\right)$ \textbf{a.a.s.} confirma a heurística de $G\!\left(n, \frac{p}{b+1}\right)$!
+            \item \textbf{Escala confirmada:} $b_{\mathcal{T}}^p(n) = \Theta\!\left(\frac{pn}{\ln n}\right)$ \textbf{a.a.s.} confirma a heurística de $G\!\left(n, \frac{p}{b+1}\right)$!
             \item \textbf{Caso $p=1$ ($G(n,1)=K_n$):} recupera $\Theta\!\left(\frac{n}{\ln n}\right)$ de ontem (17/12) e Gebauer--Szab\'o (2009): $b_{\mathcal{T}}(n) = (1+o(1))\frac{n}{\ln n}$.
           \end{itemize}
         \end{defbox}
-      }
-    \end{column}
+      \end{column}
 
-    \begin{column}{0.485\textwidth}
-      \onslide<3->{%
+      \begin{column}{0.485\textwidth}
         \begin{keybox}[fontupper=\scriptsize]{Dualidade Metodológica nos Dois Dias}
           \begin{itemize}
             \setlength{\itemsep}{1.8pt}
-            \item \textbf{Maker (Global):} potencial de Beck transferido a todos os cortes sobreviventes $\mathcal{C}_p^{\cap}$ via Chernoff inferior.
+            \item \textbf{Maker (Global):} potencial de Beck transferido aos cortes $\mathcal{C}_p^{\cap}$ via Chernoff inferior.
             \item \textbf{Breaker (Local):} \emph{Box Game} transferido a $k=n^{\Omega(1)}$ estrelas disjuntas via Chernoff superior ($\Delta \le 4pn$).
           \end{itemize}
         \end{keybox}
-      }
-    \end{column}
-  \end{columns}
-\end{frame}
-
-% FALA: (Lucas | 39:30-40:45) [SLIDE COMPRIMIVEL 3/3] Esta tabela consolida os
-% resultados completos da Equipe 1: da base (1:1) de Erdos-Selfridge no
-% Seminario 1, passando pelos potenciais enviesados de Beck e Box Games em K_n
-% ontem (17/12), ate a transferencia probabilistica e transicao de fase em
-% G(n,p) hoje (18/12).
-% ============================================================================
-% FRAME 15: QUADRO COMPARATIVO DOS RESULTADOS
-% ============================================================================
-\begin{frame}{Quadro Comparativo dos Resultados}{Do regime $(1:1)$ (Seminário 1) à conectividade em $K_n$ e $G(n,p)$}
-  \centering
-  \fitbox{\linewidth}{5.15cm}{%
-    \scriptsize
-    \renewcommand{\arraystretch}{1.15}
-    \setlength{\tabcolsep}{4pt}
-    \begin{tabular}{@{}llll@{}}
-      \toprule
-      \textbf{Etapa / Resultado} & \textbf{Jogo e Tabuleiro} & \textbf{Limiar / Condição Provada} & \textbf{Técnica Matemática Central} \\
-      \midrule
-      \textcolor{Primary}{\bfseries Sem.\ 1:} Erd\H{o}s--Selfridge (1973) & $(1:1)$ em $(X,\mathcal{F})$ & $\sum 2^{-|A|} < \frac{1}{2}$ (Maker 1\textordmasculine) ou $<1$ & Potencial $\Phi(M,B)$ + pareamento $(b_i,m_{i+1})$ \\
-      \textcolor{Primary}{\bfseries Sem.\ 1:} Otimalidade $m^*(r)$ & $(1:1)$ $r$-uniforme & $m^*(r) = 2^{r-1}$ (exato) & Potencial + árvore binária indutiva $\mathcal{H}_r$ \\
-      \textcolor{Primary}{\bfseries Sem.\ 1:} \emph{Clique Game} & $(1:1)$ em $E(K_n)$ & $r \ge 2\log_2 n \implies$ Breaker vence & $\binom{n}{r}2^{-\binom{r}{2}} < \frac{1}{2}$ via cota binomial \\
-      \midrule
-      \textcolor{MakerCol}{\bfseries 17/12:} Beck (1982, Teo.\ 3.1) & $(a:b)$ em $(X,\mathcal{F})$ & $\sum (1+b)^{-|A|/a} < \frac{1}{1+b}$ (ou $<1$) & Guloso sequencial ($\Delta_B\ge bW^*$) + telescopagem \\
-      \textcolor{MakerCol}{\bfseries 17/12:} Cortes em $K_n$ (Teo.\ 3.4) & Conect.\ $(1:b)$ em $K_n$ & $b \le (1-\epsilon)\ln 2\cdot\frac{n}{\ln n} \implies$ Maker & Dualidade $\mathcal{C}$ + partição em $2$ faixas de $s$ \\
-      \textcolor{BreakerCol}{\bfseries 17/12:} \emph{Box Game} (Teo.\ 5.1) & $(b:1)$ em $k$ caixas & $s \le (b-1)H_{k-1}+1 \implies$ BoxMaker & Invariante $|x_i-x_j|\le 1$ + média $\mu_m$ \\
-      \textcolor{BreakerCol}{\bfseries 17/12:} Isolamento $K_n$ (Teo.\ 5.2) & Conect.\ $(1:b)$ em $K_n$ & $b \ge (1+\epsilon)\frac{n}{\ln n} \implies$ Breaker & Estágio I (clique $k=\lfloor\frac{b-1}{2}\rfloor$) + \emph{Box Game} \\
-      \textcolor{AccentCol}{\bfseries 17/12:} Gebauer--Szab\'o (2009) & Conect.\ $(1:b)$ em $K_n$ & $b_{\mathcal{T}}(n) = (1+o(1))\frac{n}{\ln n}$ & Potencial local de graus (elimina $\ln 2$) \\
-      \midrule
-      \textcolor{MakerCol}{\bfseries 18/12:} Transferência (Teo.\ 5) & $(a:1)$ em $(X_{n,p},\mathcal{F}_{n,p}^{\cap})$ & (H1)--(H3) $\implies a \le (1-\delta)pB$ \textbf{a.a.s.} & Dois atos + Chernoff + $2^{-2|A|/B}$ + Beck \\
-      \textcolor{MakerCol}{\bfseries 18/12:} Maker em $G(n,p)$ (Teo.\ 9) & Conect.\ $(1:b)$ em $G(n,p)$ & $p>C\frac{\ln n}{n},\; b\le c\frac{pn}{\ln n}$ \textbf{a.a.s.} & Encaixe de $\mathcal{C}$ no Teo.\ 5 (cancela $\ln 2$) \\
-      \textcolor{BreakerCol}{\bfseries 18/12:} Breaker em $G(n,p)$ (Teo.\ 8) & Conect.\ $(1:b)$ em $G(n,p)$ & $b \ge 20\frac{pn}{\ln n} \implies$ Breaker \textbf{a.a.s.} & 2\textordmasculine\ Momento / $\Delta\le 4pn$ + indep./clique + \emph{padding} \\
-      \textcolor{AccentCol}{\bfseries 18/12:} Transição (Cor.\ 5.6) & Conect.\ $(1:b)$ em $G(n,p)$ & $p>C\frac{\ln n}{n} \implies b_{\mathcal{T}}^p(n)=\Theta\!\left(\frac{pn}{\ln n}\right)$ \textbf{a.a.s.} & Unificação Global (Teo.\ 9) + Local (Teo.\ 8) \\
-      \bottomrule
-    \end{tabular}%
+      \end{column}
+    \end{columns}
   }
 \end{frame}
 
-% FALA: (Lucas | 40:45-42:00) O artigo de Stojakovic e Szabo (2005) abriu duas
-% grandes questoes que guiaram a pesquisa moderna na decada seguinte! Primeiro:
-% qual e a constante exata c(p) em G(n,p)? Para p = omega(ln n / n), Ferber,
-% Glebov, Krivelevich e Naor (2015) estenderam Gebauer-Szabo e cravaram
-% (1 + o(1)) pn / ln n a.a.s.; ja na janela critica p = Theta(ln n / n), onde os
-% graus nao se concentram em (1 +- o(1))pn, o problema conecta-se a processos de
-% hitting time (Ben-Shimon et al., 2012). Segundo: e para Hamiltonicidade?
-% Krivelevich (2011) em K_n e Ferber et al. (2015) acima de omega(ln n / n)
-% provaram que o vies critico ainda e (1+o(1)) pn / ln n, mas ali a dualidade
-% simples de cortes COLAPSA — exigindo grafos expansores e rotacoes de Posa!
-% ============================================================================
-% FRAME 16: DESENVOLVIMENTOS POSTERIORES (2009-2015)
-% ============================================================================
+% FRAME 15 (ERA 16): DESENVOLVIMENTOS POSTERIORES (1 TELA UNICA ENXUTA)
 \begin{frame}{Desenvolvimentos Posteriores (2009--2015)}{Constante exata em $G(n,p)$, \emph{hitting time} e jogo da Hamiltonicidade}
-  \begin{defbox}[top=2pt, bottom=2pt, fontupper=\scriptsize]{1. Constante Assintótica Exata $c(p)$ na Conectividade em $G(n,p)$}
-    O Teorema 9 ($c = \tfrac{\ln 2}{4}$) e o Teorema 8 ($C' = 20$) deixaram aberta em 2005 a constante exata e a faixa $\tfrac{\ln n}{n} < p \le C\tfrac{\ln n}{n}$:
+  \begin{defbox}[top=3pt, bottom=3pt, fontupper=\scriptsize]{1. Constante Assintótica Exata $c(p)$ na Conectividade em $G(n,p)$}
     \begin{itemize}
-      \setlength{\itemsep}{1.5pt}
-      \item \textbf{Acima do limiar ($p = \omega(\tfrac{\ln n}{n})$):} \textbf{Ferber, Glebov, Krivelevich e Naor (2015)} estenderam o método de graus de Gebauer--Szab\'o (2009) para $G(n,p)$, provando $b_{\mathcal{T}}^p(n) = (1 + o(1))\tfrac{pn}{\ln n}$ \textbf{a.a.s.}
-      \item \textbf{Regime crítico fino ($p = \Theta(\tfrac{\ln n}{n})$):} como os graus \emph{não} se concentram em $(1\pm o(1))pn$ (surgem vértices de grau muito abaixo da média!), a constante depende da geometria fina de graus mínimos e resultados de \emph{hitting time} (\textbf{Ben-Shimon, Ferber, Hefetz e Krivelevich, 2012}).
+      \setlength{\itemsep}{2pt}
+      \item \textbf{Acima do limiar ($p = \omega(\tfrac{\ln n}{n})$):} \textbf{Ferber, Glebov, Krivelevich e Naor (2015)} estenderam Gebauer--Szab\'o (2009) para $G(n,p)$, provando $b_{\mathcal{T}}^p(n) = (1 + o(1))\tfrac{pn}{\ln n}$ \textbf{a.a.s.}
+      \item \textbf{Regime crítico fino ($p = \Theta(\tfrac{\ln n}{n})$):} sem concentração uniforme dos graus, a constante depende de graus mínimos e \emph{hitting time} (\textbf{Ben-Shimon, Ferber, Hefetz e Krivelevich, 2012}).
     \end{itemize}
   \end{defbox}
 
-  \onslide<2->{%
-    \begin{warnbox}[top=2pt, bottom=2pt, fontupper=\scriptsize]{2. Além da Conectividade: Hamiltonicidade, Expansores e Rotações de Pósa}
-      O que acontece ao trocar árvores geradoras por \textbf{ciclos hamiltonianos} ou \textbf{emparelhamentos perfeitos}?
-      \begin{itemize}
-        \setlength{\itemsep}{1.5pt}
-        \item \textbf{Colapso da dualidade simples de cortes:} interceptar todo corte $\delta(S)$ garante apenas conexidade, nunca um ciclo hamiltoniano — logo o Teorema 5 sobre $\mathcal{C}_p^{\cap}$ não basta!
-        \item \textbf{Nova maquinaria:} \textbf{Krivelevich (2011)} em $K_n$ e \textbf{Ferber et al.\ (2015)} em $G(n,p)$ ($p = \omega(\tfrac{\ln n}{n})$) provaram que o viés crítico da Hamiltonicidade ainda é $(1+o(1))\tfrac{pn}{\ln n}$ \textbf{a.a.s.}, construindo \textbf{grafos expansores esparsos} e fechando ciclos via \textbf{rotações de Pósa}!
-      \end{itemize}
-    \end{warnbox}
-  }
+  \vspace{0.10cm}
+  \begin{warnbox}[top=3pt, bottom=3pt, fontupper=\scriptsize]{2. Além da Conectividade: Hamiltonicidade, Expansores e Rotações de Pósa}
+    \begin{itemize}
+      \setlength{\itemsep}{2pt}
+      \item \textbf{Colapso da dualidade de cortes:} bloquear $\mathcal{C}_p^{\cap}$ garante conexidade, nunca um ciclo hamiltoniano --- logo o Teorema 5 não se aplica diretamente.
+      \item \textbf{Nova maquinaria:} \textbf{Krivelevich (2011)} em $K_n$ e \textbf{Ferber et al.\ (2015)} em $G(n,p)$ ($p = \omega(\tfrac{\ln n}{n})$) provaram o mesmo viés crítico $(1+o(1))\tfrac{pn}{\ln n}$ \textbf{a.a.s.} via \textbf{expansores esparsos} e \textbf{rotações de Pósa}.
+    \end{itemize}
+  \end{warnbox}
 \end{frame}
 
-% FALA: (Lucas | 42:00-42:45) Encerramos os dois dias resumindo os quatro
-% pilares metodologicos: (1) potenciais ponderados + dualidade transformam
-% construcao global em bloqueio; (2) separar sorteio (Chernoff) de estrategia
-% (Beck) domestica tabuleiros aleatorios; (3) barreiras locais via Box Games
-% confirmam a intuicao do jogador aleatorio; e (4) propriedades alem de
-% conectividade exigem expansores e rotacoes de Posa.
-% ============================================================================
-% FRAME 17: CONCLUSOES E REFERENCIAS
-% ============================================================================
-\begin{frame}{Conclusões e Referências}{Síntese dos métodos apresentados e bibliografia principal}
-  \begin{keybox}[top=2pt, bottom=2pt, before skip=0pt, after skip=2pt, fontupper=\scriptsize]{Síntese dos Métodos (17/12 e 18/12)}
-    \begin{enumerate}
-      \setlength{\itemsep}{0.8pt}
-      \item \textbf{Potenciais ponderados + dualidade:} convertem construção global de árvores em bloqueio polinomial de cortes (Beck, 1982).
-      \item \textbf{Aleatoriedade antes do jogo:} Chernoff + fatoração $2^{-2|A|/B}$ transferem desigualdades determinísticas a $G(n,p)$ (Teos.\ 5 e 9).
-      \item \textbf{Barreiras locais (\emph{Box Games}):} confirmam que o isolamento de um único vértice dita a escala $\Theta(pn/\ln n)$ a.a.s.\ (Teo.\ 8).
-      \item \textbf{Fronteira moderna:} eliminar $\ln 2$ e alcançar Hamiltonicidade exige potenciais de grau, expansores e rotações de Pósa.
-    \end{enumerate}
-  \end{keybox}
+% FRAME 16 (ERA 17): REFERENCIAS LIMPAS EM 2 COLUNAS (1 TELA UNICA)
+\begin{frame}{Referências}{Bibliografia principal dos dois encontros (17/12 e 18/12)}
+  \vspace{0.15cm}
+  \begin{columns}[T, onlytextwidth]
+    \begin{column}{0.485\textwidth}
+      \begin{defbox}[top=4pt, bottom=4pt, fontupper=\scriptsize]{Fundamentos e Tabuleiro Determinístico ($K_n$)}
+        \begin{enumerate}
+          \setlength{\itemsep}{4.5pt}
+          \item P.~Erd\H{o}s; J.~L.~Selfridge (1973). \emph{On a Combinatorial Game}. J.\ Combin.\ Theory Ser.\ A, 14(3), 298--301.
+          \item V.~Chv\'atal; P.~Erd\H{o}s (1978). \emph{Biased Positional Games}. Annals of Discrete Mathematics, 2, 221--229.
+          \item J.~Beck (1982). \emph{Remarks on Positional Games.\ I}. Acta Math.\ Acad.\ Sci.\ Hungar., 40(1--2), 65--71.
+          \item H.~Gebauer; T.~Szab\'o (2009). \emph{Asymptotic random graph intuition for the biased connectivity game}. Random Struct.\ Algorithms, 35(4), 431--443.
+        \end{enumerate}
+      \end{defbox}
+    \end{column}
 
-  \vspace{0.01cm}
-  {\scriptsize\textbf{\color{Primary}Referências Bibliográficas Principais:}}
-  \vspace{-3pt}
-  \begin{enumerate}
-    \tiny
-    \setlength{\itemsep}{0.3pt}
-    \item P.~Erd\H{o}s; J.~L.~Selfridge (1973). \emph{On a Combinatorial Game}. J.\ Combin.\ Theory Ser.\ A, 14(3), 298--301.
-    \item V.~Chv\'atal; P.~Erd\H{o}s (1978). \emph{Biased Positional Games}. Annals of Discrete Mathematics, 2, 221--229.
-    \item J.~Beck (1982). \emph{Remarks on Positional Games.\ I}. Acta Math.\ Acad.\ Sci.\ Hungar., 40(1--2), 65--71.
-    \item M.~Stojakovi\'c; T.~Szab\'o (2005). \emph{Positional Games on Random Graphs}. Random Struct.\ Algorithms, 26(1--2), 204--223.
-    \item H.~Gebauer; T.~Szab\'o (2009). \emph{Asymptotic random graph intuition for the biased connectivity game}. Random Struct.\ Algorithms, 35(4), 431--443.
-    \item M.~Krivelevich (2011). \emph{The critical bias for the Hamiltonicity game is $(1+o(1))n/\ln n$}. J.\ Amer.\ Math.\ Soc., 24(1), 125--131.
-    \item S.~Ben-Shimon; A.~Ferber; D.~Hefetz; M.~Krivelevich (2012). \emph{Hitting time results for Maker--Breaker games}. Random Struct.\ Algorithms, 41(1), 23--46.
-    \item A.~Ferber; R.~Glebov; M.~Krivelevich; A.~Naor (2015). \emph{Biased games on random boards}. Random Struct.\ Algorithms, 46(4), 651--676.
-  \end{enumerate}
+    \begin{column}{0.485\textwidth}
+      \begin{keybox}[top=4pt, bottom=4pt, fontupper=\scriptsize]{Tabuleiros Aleatórios $G(n,p)$ e Fronteira}
+        \begin{enumerate}
+          \setcounter{enumi}{4}
+          \setlength{\itemsep}{4.5pt}
+          \item M.~Stojakovi\'c; T.~Szab\'o (2005). \emph{Positional Games on Random Graphs}. Random Struct.\ Algorithms, 26(1--2), 204--223.
+          \item M.~Krivelevich (2011). \emph{The critical bias for the Hamiltonicity game is $(1+o(1))n/\ln n$}. J.\ Amer.\ Math.\ Soc., 24(1), 125--131.
+          \item S.~Ben-Shimon; A.~Ferber; D.~Hefetz; M.~Krivelevich (2012). \emph{Hitting time results for Maker--Breaker games}. Random Struct.\ Algorithms, 41(1), 23--46.
+          \item A.~Ferber; R.~Glebov; M.~Krivelevich; A.~Naor (2015). \emph{Biased games on random boards}. Random Struct.\ Algorithms, 46(4), 651--676.
+        \end{enumerate}
+      \end{keybox}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.18cm}
+  \begin{center}
+    {\scriptsize\color{MutedCol}\itshape Quadro comparativo completo dos 3 seminários disponível no \textbf{Apêndice A4}.}
+  \end{center}
 \end{frame}
 
-% FALA: (Lucas / Trio | 42:45-50:00) Muito obrigado ao professor e a toda a
-% turma por nos acompanharem nestes dois dias! Deixamos os tres pilares de hoje
-% e duas provocacoes finais para abrirmos os nossos 7 minutos de debate!
-% ============================================================================
-% FRAME 18: ENCERRAMENTO & SESSAO DE PERGUNTAS (Q&A — 18/12/2026) — 1 PASSADA
-% ============================================================================
+% FRAME 17 (ERA 18): ENCERRAMENTO & Q&A (1 TELA UNICA)
 {%
 \setbeamertemplate{background canvas}{%
   \begin{tikzpicture}
@@ -1223,7 +1015,7 @@
 
     \fitbox{0.94\linewidth}{1.48cm}{%
       \begin{tikzpicture}
-        \node[flowbox=Primary, minimum width=3.7cm] (q1) {\textbf{\color{Primary}Afinamento e Chernoff}\\Traço $\mathcal{F}_p^{\cap}$ e Dois Atos};
+        \node[flowbox=Primary, minimum width=3.7cm] (q1) {\textbf{\color{Primary}Afinamento e Chernoff}\\Traço $\mathcal{F}_p^{\cap}$ e Duas Etapas};
         \node[flowbox=MakerCol, right=0.45cm of q1, minimum width=3.9cm] (q2) {\textbf{\color{MakerCol}Vitória de Maker (a.a.s.)}\\Teoremas 5 e 9 ($b \le c\frac{pn}{\ln n}$)};
         \node[flowbox=BreakerCol, right=0.45cm of q2, minimum width=3.9cm] (q3) {\textbf{\color{BreakerCol}Vitória de Breaker (a.a.s.)}\\Teorema 8 (3 regimes) e Fronteira};
       \end{tikzpicture}%
@@ -1245,6 +1037,121 @@
     \par\vspace{0.52cm}
     {\small\color{Primary}\bfseries Equipe 1 $\cdot$ Combinatória Extremal e Probabilística $\cdot$ IC -- UFBA (17--18/12/2026)}
   \end{center}
+\end{frame}%
+}
+
+% ============================================================================
+% APENDICE DE BACKUP PARA Q&A (NAO INCREMENTAM O CONTADOR DE 17 FRAMES)
+% ============================================================================
+
+% APENDICE A1: DERIVACAO DE CRAMER-CHERNOFF (ANTIGO CLIQUE 2 DO FRAME 4)
+{%
+\setappendixfoot{A1}%
+\begin{frame}[noframenumbering]{Apêndice A1: Derivação de Cramér--Chernoff}{Esboço formal em 3 passos do Teorema 1.7 para $Z = \sum_{i=1}^m X_i \sim \Bin(m,p)$ ($\mu = mp$)}
+  \vspace{0.15cm}
+  \begin{keybox}[top=4pt, bottom=4pt, fontupper=\footnotesize]{Ideia da Demonstração (Método de Cramér--Chernoff)}
+    \begin{enumerate}
+      \setlength{\itemsep}{6pt}
+      \item \textbf{Markov na exponencial ($t > 0$):}
+        \[
+          \Pr\bigl(Z \le (1-\delta)\mu\bigr)
+          = \Pr\bigl(e^{-tZ} \ge e^{-t(1-\delta)\mu}\bigr)
+          \le e^{t(1-\delta)\mu}\E[e^{-tZ}]
+          \quad {\color{MutedCol}\text{(ou } e^{+tZ} \text{ na cauda superior)}}.
+        \]
+      \item \textbf{Independência + $1+x \le e^x$:}
+        \[
+          \E[e^{\pm tZ}] = \prod_{i=1}^m \bigl(1 + p(e^{\pm t}-1)\bigr) \le \exp\bigl(\mu(e^{\pm t}-1)\bigr).
+        \]
+      \item \textbf{Otimização em $t$:}
+        \begin{itemize}
+          \setlength{\itemsep}{2pt}
+          \item \emph{Cauda inferior:} $t = -\ln(1-\delta) > 0$, usando $(1-\delta)\ln(1-\delta)+\delta \ge \tfrac{\delta^2}{2}$.
+          \item \emph{Cauda superior:} $t = \ln c > 0$ (para $c=4$, $4\ln 4 - 3 \approx 2{,}545 > 2{,}5$; para $c=2$, $2\ln 2 - 1 \approx 0{,}386 > \tfrac{1}{3}$).
+        \end{itemize}
+    \end{enumerate}
+  \end{keybox}
+\end{frame}%
+}
+
+% APENDICE A2: COROLARIO 4.2 (ANTIGO CLIQUE 2 DO FRAME 8)
+{%
+\setappendixfoot{A2}%
+\begin{frame}[noframenumbering]{Apêndice A2: Ordem Invertida (Corolário 4.2)}{Demonstração quando o construtor abre o jogo auxiliar $(a:1)$ (limiar $< \tfrac{1}{2}$)}
+  \vspace{0.15cm}
+  \begin{keybox}[top=5pt, bottom=5pt, fontupper=\footnotesize]{Corolário 4.2 --- E se o Construtor Começar no Jogo Auxiliar?}
+    Sob as mesmas hipóteses (H1)--(H3) do Teorema 5, fixe qualquer $\delta' \in (\delta, 1)$ e tome $a \in \mathbb{Z}_{\ge 1}$ com $a \le (1-\delta')pB$. No mesmo evento bom $\mathcal{E}^c$ (que ocorre \textbf{a.a.s.}), definindo
+    \[
+      \alpha := \frac{\delta'-\delta}{1-\delta'} > 0,
+      \qquad\text{temos}\qquad
+      \frac{|A_p|}{a} \ge \frac{|A_p|}{(1-\delta')pB} > \frac{1-\delta}{1-\delta'}\cdot\frac{|A|}{B} = (1+\alpha)\frac{|A|}{B}.
+    \]
+    Portanto, para todo $n$ suficientemente grande:
+    \[
+      \sum_{A'\in\mathcal{F}_{n,p}^{\cap}} 2^{-|A'|/a}
+      < \sum_{A\in\mathcal{F}_n} 2^{-\alpha|A|/B}\cdot 2^{-|A|/B}
+      \le 2^{-\alpha m_n}\!\sum_{A\in\mathcal{F}_n} 2^{-|A|/B}
+      < 2^{-\alpha m_n} \longrightarrow 0 \;<\; \frac{1}{2}.
+    \]
+    Pelo Caso 1 do Critério de Beck (17/12), o bloqueador ainda vence simultaneamente para todo $a \le (1-\delta')pB$. \hfill $\blacksquare$
+  \end{keybox}
+\end{frame}%
+}
+
+% APENDICE A3: LEMA 5.3 — 2o MOMENTO (ANTIGO FRAME 11)
+{%
+\setappendixfoot{A3}%
+\begin{frame}[noframenumbering]{Apêndice A3: Lema 5.3 --- Vértice Isolado via 2\textordmasculine\ Momento}{Demonstração completa do Regime 0 ($p \le \tfrac{\ln n}{2n}$) no Teorema 8}
+  \vspace{0.15cm}
+  \begin{defbox}[top=5pt, bottom=5pt, fontupper=\footnotesize]{Lema 5.3 --- $G(n,p)$ Nasce com Vértice Isolado a.a.s.\ para $p \le \tfrac{\ln n}{2n}$}
+    Por acoplamento monótono, basta provar o resultado para $p = \dfrac{\ln n}{2n}$. Seja $X = \sum_{v\in V} \mathbf{1}_{d(v)=0}$ o número de vértices isolados em $G(n,p)$:
+    \begin{itemize}
+      \setlength{\itemsep}{4pt}
+      \item \textbf{Primeiro momento:} $\E[X] = n(1-p)^{n-1} \ge (1-o(1))n^{1/2} \longrightarrow \infty$.
+      \item \textbf{Segundo momento:} para $u \neq v$, $\Pr(d(u)=d(v)=0) = (1-p)^{2n-3} = \dfrac{(1-p)^{2(n-1)}}{1-p}$, donde
+        \[
+          \Var(X) = \E[X^2] - (\E[X])^2 \le \E[X] + \frac{p}{1-p}(\E[X])^2 = o\bigl((\E[X])^2\bigr).
+        \]
+      \item \textbf{Desigualdade de Chebyshev:}
+        \[
+          \Pr(X=0) \le \frac{\Var(X)}{(\E[X])^2} \le \frac{1}{\E[X]} + \frac{p}{1-p} = O(n^{-1/2}) \longrightarrow 0.
+        \]
+    \end{itemize}
+    Logo $G(n,p)$ contém ao menos um vértice isolado \textbf{a.a.s.}, e Breaker vence sem jogar! \hfill $\blacksquare$
+  \end{defbox}
+\end{frame}%
+}
+
+% APENDICE A4: QUADRO COMPARATIVO DOS RESULTADOS (ANTIGO FRAME 15)
+{%
+\setappendixfoot{A4}%
+\begin{frame}[noframenumbering]{Apêndice A4: Quadro Comparativo dos Resultados}{Do regime $(1:1)$ (Seminário 1) à conectividade em $K_n$ e $G(n,p)$}
+  \centering
+  \fitbox{\linewidth}{5.15cm}{%
+    \scriptsize
+    \renewcommand{\arraystretch}{1.15}
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{@{}llll@{}}
+      \toprule
+      \textbf{Etapa / Resultado} & \textbf{Jogo e Tabuleiro} & \textbf{Limiar / Condição Provada} & \textbf{Técnica Matemática Central} \\
+      \midrule
+      \textcolor{Primary}{\bfseries Sem.\ 1:} Erd\H{o}s--Selfridge (1973) & $(1:1)$ em $(X,\mathcal{F})$ & $\sum 2^{-|A|} < \frac{1}{2}$ (Maker 1\textordmasculine) ou $<1$ & Potencial $\Phi(M,B)$ + pareamento $(b_i,m_{i+1})$ \\
+      \textcolor{Primary}{\bfseries Sem.\ 1:} Otimalidade $m^*(r)$ & $(1:1)$ $r$-uniforme & $m^*(r) = 2^{r-1}$ (exato) & Potencial + árvore binária indutiva $\mathcal{H}_r$ \\
+      \textcolor{Primary}{\bfseries Sem.\ 1:} \emph{Clique Game} & $(1:1)$ em $E(K_n)$ & $r \ge 2\log_2 n \implies$ Breaker vence & $\binom{n}{r}2^{-\binom{r}{2}} < \frac{1}{2}$ via cota binomial \\
+      \midrule
+      \textcolor{MakerCol}{\bfseries 17/12:} Beck (1982, Teo.\ 3.1) & $(a:b)$ em $(X,\mathcal{F})$ & $\sum (1+b)^{-|A|/a} < \frac{1}{1+b}$ (ou $<1$) & Guloso sequencial ($\Delta_B\ge bW^*$) + telescopagem \\
+      \textcolor{MakerCol}{\bfseries 17/12:} Cortes em $K_n$ (Teo.\ 3.4) & Conect.\ $(1:b)$ em $K_n$ & $b \le (1-\epsilon)\ln 2\cdot\frac{n}{\ln n} \implies$ Maker & Dualidade $\mathcal{C}$ + partição em $2$ faixas de $s$ \\
+      \textcolor{BreakerCol}{\bfseries 17/12:} \emph{Box Game} (Teo.\ 5.1) & $(b:1)$ em $k$ caixas & $s \le (b-1)H_{k-1}+1 \implies$ BoxMaker & Invariante $|x_i-x_j|\le 1$ + média $\mu_m$ \\
+      \textcolor{BreakerCol}{\bfseries 17/12:} Isolamento $K_n$ (Teo.\ 5.2) & Conect.\ $(1:b)$ em $K_n$ & $b \ge (1+\epsilon)\frac{n}{\ln n} \implies$ Breaker & Estágio I (clique $k=\lfloor\frac{b-1}{2}\rfloor$) + \emph{Box Game} \\
+      \textcolor{AccentCol}{\bfseries 17/12:} Gebauer--Szab\'o (2009) & Conect.\ $(1:b)$ em $K_n$ & $b_{\mathcal{T}}(n) = (1+o(1))\frac{n}{\ln n}$ & Potencial local de graus (elimina $\ln 2$) \\
+      \midrule
+      \textcolor{MakerCol}{\bfseries 18/12:} Transferência (Teo.\ 5) & $(a:1)$ em $(X_{n,p},\mathcal{F}_{n,p}^{\cap})$ & (H1)--(H3) $\implies a \le (1-\delta)pB$ \textbf{a.a.s.} & Duas etapas + Chernoff + $2^{-2|A|/B}$ + Beck \\
+      \textcolor{MakerCol}{\bfseries 18/12:} Maker em $G(n,p)$ (Teo.\ 9) & Conect.\ $(1:b)$ em $G(n,p)$ & $p>C\frac{\ln n}{n},\; b\le c\frac{pn}{\ln n}$ \textbf{a.a.s.} & Encaixe de $\mathcal{C}$ no Teo.\ 5 (cancela $\ln 2$) \\
+      \textcolor{BreakerCol}{\bfseries 18/12:} Breaker em $G(n,p)$ (Teo.\ 8) & Conect.\ $(1:b)$ em $G(n,p)$ & $b \ge 20\frac{pn}{\ln n} \implies$ Breaker \textbf{a.a.s.} & 2\textordmasculine\ Momento / $\Delta\le 4pn$ + indep./clique + \emph{padding} \\
+      \textcolor{AccentCol}{\bfseries 18/12:} Transição (Cor.\ 5.6) & Conect.\ $(1:b)$ em $G(n,p)$ & $p>C\frac{\ln n}{n} \implies b_{\mathcal{T}}^p(n)=\Theta\!\left(\frac{pn}{\ln n}\right)$ \textbf{a.a.s.} & Unificação Global (Teo.\ 9) + Local (Teo.\ 8) \\
+      \bottomrule
+    \end{tabular}%
+  }
 \end{frame}%
 }
 
