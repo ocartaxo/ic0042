@@ -1,0 +1,516 @@
+% !TEX program = lualatex
+\documentclass[11pt, a4paper]{article}
+
+% --- PREAMBULO UNIVERSAL (LuaLaTeX / XeLaTeX + Noto Sans) ---
+\usepackage[a4paper, top=2.3cm, bottom=2.3cm, left=2cm, right=2cm]{geometry}
+\usepackage{fontspec}
+
+\usepackage[portuguese, bidi=basic, provide=*]{babel}
+
+
+\babelfont{rm}{Noto Sans}
+
+\usepackage{enumitem}
+\setlist[itemize]{label=-, topsep=3pt, itemsep=2pt, parsep=0pt}
+\setlist[enumerate]{topsep=3pt, itemsep=2pt, parsep=0pt}
+
+% --- PACOTES COMPLEMENTARES ESTAVEIS ---
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{booktabs, array, tabularx}
+\usepackage{xcolor}
+\usepackage[skins, breakable]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+% --- OPERADORES E MACROS MATEMATICAS ---
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\Bern}{Bern}
+\DeclareMathOperator{\E}{\mathbb{E}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\Zpos}{\mathbb{Z}_{\ge 1}}
+
+% --- PALETA SEMANTICA ALINHADA AOS SLIDES E ROTEIRO DA EQUIPE 1 ---
+\definecolor{Primary}{HTML}{16324F}
+\definecolor{PrimaryLight}{HTML}{EEF3F8}
+\definecolor{MakerCol}{HTML}{1B6B3A}
+\definecolor{MakerBg}{HTML}{EEF8F2}
+\definecolor{BreakerCol}{HTML}{C2410C}
+\definecolor{BreakerBg}{HTML}{FDF2EC}
+\definecolor{AccentCol}{HTML}{9A6700}
+\definecolor{AccentBg}{HTML}{FEF9EA}
+\definecolor{MutedCol}{HTML}{5C6B7A}
+\definecolor{TextDark}{HTML}{1E293B}
+
+\AtBeginDocument{\color{TextDark}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+% --- AMBIENTES DE DEMONSTRACAO ---
+\renewcommand{\qedsymbol}{$\blacksquare$}
+\renewenvironment{proof}[1][Demonstração]{%
+  \par\noindent\textbf{\color{Primary}#1.}\enspace\ignorespaces
+}{%
+  \hfill\qedsymbol\par\vspace{5pt}
+}
+
+% --- CAIXAS SEMANTICAS QUEBRAVEIS ---
+\tcbset{
+  basebox/.style={
+    enhanced, breakable,
+    arc=3pt, boxrule=0.65pt,
+    left=9pt, right=9pt, top=6pt, bottom=6pt,
+    toptitle=3pt, bottomtitle=3pt,
+    before skip=5pt, after skip=5pt,
+    fonttitle=\bfseries\small
+  }
+}
+
+\newtcolorbox{defbox}[1]{%
+  basebox, colback=PrimaryLight, colframe=Primary,
+  coltitle=white, title={#1}
+}
+
+\newtcolorbox{thmbox}[1]{%
+  basebox, colback=MakerBg, colframe=MakerCol,
+  coltitle=white, title={#1}
+}
+
+\newtcolorbox{breakbox}[1]{%
+  basebox, colback=BreakerBg, colframe=BreakerCol,
+  coltitle=white, title={#1}
+}
+
+\newtcolorbox{notebox}[1]{%
+  basebox, colback=AccentBg, colframe=AccentCol,
+  coltitle=AccentCol, colbacktitle=AccentCol!16,
+  borderline west={3pt}{0pt}{AccentCol}, title={#1}
+}
+
+% Faixa de abertura de cada Bloco
+\newcommand{\blockheader}[4]{%
+  \vspace{8pt}
+  \begin{tcolorbox}[
+    enhanced, colback=PrimaryLight, colframe=Primary,
+    borderline north={3pt}{0pt}{Primary},
+    arc=3pt, boxrule=0.6pt, left=10pt, right=10pt, top=7pt, bottom=7pt,
+    before skip=6pt, after skip=6pt
+  ]
+    {\scriptsize\bfseries\color{MutedCol}#1}\\[2pt]
+    {\large\bfseries\color{Primary}#2}\\[2pt]
+    {\footnotesize\bfseries\color{MakerCol}#3}\\[3pt]
+    {\small\color{TextDark}#4}
+  \end{tcolorbox}
+}
+
+% --- CABECALHO E RODAPE ---
+\setlength{\headheight}{16pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{MutedCol}\textbf{Equipe 1 (IC--UFBA)} \;\textbar\; Demonstrações Formais --- Parte 2 (18/12/2026)}
+\fancyhead[R]{\footnotesize\color{Primary}\bfseries Combinatória Extremal e Probabilística}
+\fancyfoot[C]{\footnotesize\color{MutedCol}Página \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Primary!25}\leaders\hrule height \headrulewidth\hfill}}
+
+% --- TIPOS DE COLUNA ---
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+% ============================================================================
+% CABECALHO PRINCIPAL DO DOCUMENTO
+% ============================================================================
+\begin{tcolorbox}[
+  enhanced, colback=Primary, colframe=Primary, colupper=white,
+  arc=4pt, boxrule=0pt, left=14pt, right=14pt, top=12pt, bottom=12pt
+]
+  {\scriptsize\bfseries COMBINATÓRIA EXTREMAL E PROBABILÍSTICA $\cdot$ IC--UFBA $\cdot$ EQUIPE 1}\\[4pt]
+  {\LARGE\bfseries Caderno de Demonstrações Formais --- Parte 2}\\[3pt]
+  {\large Tabuleiros Aleatórios $G(n,p)$, Transferência Probabilística (Teos.\ 5 e 9) e Isolamento (Teo.\ 8)}\\[8pt]
+  {\footnotesize\textbf{Apresentação:} 18 de dezembro de 2026 (43 min de fala + 7 min Q\&A) \;\textbullet\; \textbf{Alinhado à Versão Condensada (17 Frames + Apêndices A1--A4)} \;\textbullet\; Arthur, Otávio e Lucas}
+\end{tcolorbox}
+
+% ============================================================================
+% VISAO GERAL E MAPA DE DEMONSTRACOES
+% ============================================================================
+\section*{Estrutura da Parte 2 e Mapa de Demonstrações (18/12/2026)}
+
+Este documento reúne, em formato rigoroso, didático e autocontido, todas as definições, lemas, corolários, teoremas e demonstrações da \textbf{Parte 2 do Seminário Final} (\texttt{seminario\_final\_parte2\_18\_12.tex}), organizados conforme a divisão calibrada entre os três apresentadores (\textbf{Arthur}: Slides~1--5; \textbf{Otávio}: Slides~6--10 --- Demonstração Principal; \textbf{Lucas}: Slides~11--17; Debate conjunto com apoio dos Apêndices~A1--A4).
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\textwidth}{L{1.4cm} L{1.6cm} L{1.55cm} L{2.4cm} Y}
+  \toprule
+  \textbf{Bloco} & \textbf{Frames} & \textbf{Apres.} & \textbf{Tempo} & \textbf{Escopo Formal e Demonstrações Cobertas} \\
+  \midrule
+  \textbf{Bloco 1} & 1--5 \newline (+ A1) & Arthur & 0:00--11:00 \newline (11,0 min) &
+    Modelo $G(n,p)$, afinamento $X_p$, distinção $\cF_p$ vs.\ $\cF_p^{\cap}$, variável aleatória $b_{\cT}^p(n)$, Teo.~1.7 (Desigualdades de Chernoff + derivação Cramér--Chernoff no Apêndice~A1) e enunciado do Teorema~5. \\
+  \textbf{Bloco 2} & 6--10 \newline (+ A2) & \textbf{Otávio} & 11:00--26:30 \newline (15,5 min) &
+    \textbf{Demonstração Principal:} prova completa do Teorema~5 (Chernoff local, conversão $2^{-2|A|/B}$ via H3, união + fatoração $2^{-m_n}$, colisões em $\cF_{n,p}^{\cap}$ e redução a Beck), Corolário~4.2 (Apêndice~A2) e prova completa do Teorema~9 ($C=32, c=\frac{\ln 2}{4}$). \\
+  \textbf{Bloco 3} & 11--17 \newline (+ A3, A4) & Lucas & 26:30--43:00 \newline (16,5 min) &
+    Lema~5.3 (2\textordmasculine\ momento / Chebyshev, Apêndice~A3), Lema~5.4 ($\Delta(G)\le 4pn$ a.a.s.), prova completa do Teorema~8 nos 3 regimes (Estágios~I--II + \emph{Box Game}), Corolário~5.6 ($\Theta(pn/\ln n)$ a.a.s.) e nota sobre avanços pós-2005. \\
+  \textbf{Q\&A} & 17 + A1--A4 & Trio & 43:00--50:00 \newline (7,0 min) &
+    Defesa final com a banca: Q1 (Arthur), Q2--Q3 (Otávio) e Q4--Q6 (Lucas / Trio). \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{notebox}{Pré-requisitos Herdados da Parte 1 (17/12/2026)}
+  Todas as demonstrações abaixo utilizam diretamente dois resultados provados integralmente ontem:
+  \begin{enumerate}
+    \item \textbf{Motor Global (Teoremas~3.1 e~3.4 --- Beck, 1982):} no jogo $(a:1)$ sobre $(X,\cF)$, o bloqueador (jogando primeiro) vence se $\sum_{A\in\cF} 2^{-|A|/a} < 1$ (e $< \frac{1}{2}$ se o construtor começar). Para os cortes não triviais $\cC = \cC(K_n)$ e $B := (1-\epsilon)\ln 2 \cdot \frac{n}{\ln n}$, vale $\sum_{A\in\cC} 2^{-|A|/B} < 1$ para $n$ grande, com $\min_{A\in\cC}|A| = n-1$.
+    \item \textbf{Motor Local (Teorema~5.1 --- \emph{Box Game}, Chv\'atal--Erd\H{o}s, 1978):} em $k \ge 2$ caixas disjuntas de tamanho $\le s$ ($b \ge 2$), se $s \le (b-1)H_{k-1}$, \emph{BoxMaker} vence mesmo com \emph{BoxBreaker} começando.
+  \end{enumerate}
+\end{notebox}
+
+% ============================================================================
+% BLOCO 1 — ARTHUR (FRAMES 1 A 5 + APENDICE A1)
+% ============================================================================
+\newpage
+\blockheader{BLOCO 1 \textemdash{} FRAMES 1 A 5 (+ APÊNDICE A1)}{Arthur Batzakas: Modelo $G(n,p)$, Afinamento $\cF_p^\cap$, Chernoff e Teorema 5}{Minutagem: 0:00--11:00 (11,0 min) \;\textbar\; Checkpoint duro de entrega ao Otávio: 11:00}{Formalização do modelo binomial $G(n,p)$ e da variável aleatória $b_{\cT}^p(n)$, distinção rigorosa entre subfamília intacta $\cF_p$ e família traço $\cF_p^\cap$, demonstração didática das duas caudas de Chernoff (Apêndice~A1) e enunciado preciso do Teorema~5.}
+
+\subsection*{1.1. Modelo $G(n,p)$, Afinamento Aleatório e Viés Crítico (Slides 1--3)}
+
+\begin{defbox}{Definição 1.1 --- Grafo Aleatório $G(n,p)$, Propriedade a.a.s.\ e Viés Crítico $b_{\cT}^p(n)$}
+  Dado $n \in \Zpos$ e $p = p(n) \in [0,1]$, o \textbf{grafo aleatório binomial} $G(n,p)$ tem conjunto de vértices $V = \{1,\dots,n\}$ e inclui cada uma das $\binom{n}{2}$ arestas de $K_n$ independentemente com probabilidade $p$. Dizemos que uma propriedade $\mathcal{P}$ vale \textbf{assintoticamente quase certamente (a.a.s.)} se $\lim_{n\to\infty} \Pr(G(n,p) \in \mathcal{P}) = 1$.
+
+  Para cada realização de $G(n,p)$, definimos a \textbf{variável aleatória}
+  \[
+    b_{\cT}^p(n) \;:=\; \max\bigl\{b \in \Zpos : \text{Maker vence a conectividade } (1:b) \text{ em } E(G(n,p))\bigr\}
+  \]
+  (pondo $b_{\cT}^p(n) := 0$ se $G(n,p)$ já for desconexo ou se Breaker vencer em $(1:1)$).
+\end{defbox}
+
+\begin{defbox}{Definição 1.2 --- Afinamento $X_p$: Subfamília Intacta ($\cF_p$) vs.\ Família Traço ($\cF_p^\cap$)}
+  Dado um hipergrafo finito $(X,\cF)$ e $p \in [0,1]$, o \textbf{subtabuleiro afinado} $X_p \subseteq X$ é obtido retendo cada elemento $x \in X$ independentemente com probabilidade $p$. Para cada $A \in \cF$, o subconjunto sobrevivente $A_p := A \cap X_p$ satisfaz $|A_p| \sim \Bin(|A|, p)$ e $\E[|A_p|] = p|A|$. Distinguimos duas famílias induzidas:
+  \begin{enumerate}
+    \item \textbf{Subfamília de conjuntos intactos:} $\cF_p := \{A \in \cF : A \subseteq X_p\}$. Modela jogos de \textbf{construção} (como árvores geradoras $\cT_p$ ou cliques), onde perder um único elemento inutiliza o conjunto.
+    \item \textbf{Família traço (induzida):} $\cF_p^\cap := \{A \cap X_p : A \in \cF\}$. Modela o jogo dual de \textbf{bloqueio de cortes}: pelo Lema~3.2 aplicado ao grafo $G(n,p)$, os cortes não triviais de $G(n,p)$ são exatamente os traços $\cC_p^\cap = \{\delta_{K_n}(S) \cap E(G(n,p)) : \emptyset \neq S \subsetneq V\} = \cC(G(n,p))$.
+  \end{enumerate}
+\end{defbox}
+
+\begin{notebox}{Por que Não Podemos Usar $\cC_p$ no Lugar de $\cC_p^\cap$? (Suporte à Q1 --- Arthur)}
+  Para $p < 1$ (e especialmente $p \to 0$), quase nenhum corte $\delta_{K_n}(S)$ de $K_n$ sobrevive sem perder arestas; logo $\cC_p = \emptyset$ a.a.s., e bloquear $\cC_p$ nada diria sobre a conectividade de $G(n,p)$. Em contraste, um subgrafo gerador de $G(n,p)$ é conexo se e só se intercepta todo traço $A_p \in \cC_p^\cap$. Se algum $A_p = \emptyset$, o próprio $G(n,p)$ nasceu desconexo e \emph{Cut-Breaker} já perdeu antes do 1º lance.
+\end{notebox}
+
+\subsection*{1.2. Desigualdades Multiplicativas de Chernoff (Slide 4 e Apêndice A1)}
+
+\begin{thmbox}{Teorema 1.7 --- Desigualdades Multiplicativas de Chernoff}
+  Seja $Z = \sum_{i=1}^m X_i \sim \Bin(m,p)$, onde $X_1, \dots, X_m \sim \Bern(p)$ são independentes e $\mu := \E[Z] = mp$:
+  \begin{enumerate}
+    \item \textbf{Cauda inferior} ($\forall\,\delta \in (0,1)$, usada no Teorema~5):
+      \[
+        \Pr\bigl(Z \le (1-\delta)\mu\bigr) \;\le\; \exp\!\left(-\frac{\delta^2 \mu}{2}\right).
+      \]
+    \item \textbf{Cauda superior} ($\forall\,c > 1$, usada no Lema~5.4 / Teorema~8):
+      \[
+        \Pr(Z \ge c\mu) \;\le\; \left(\frac{e^{c-1}}{c^c}\right)^{\!\mu}.
+      \]
+      Em particular, para $c = 4$ temos $\Pr(Z \ge 4\mu) \le e^{-2{,}5\mu}$, e para $c = 2$ temos $\Pr(Z \ge 2\mu) \le e^{-\mu/3}$.
+  \end{enumerate}
+\end{thmbox}
+
+\begin{proof}[Demonstração Didática (Método de Cramér--Chernoff --- Apêndice A1)]
+  \textbf{Etapa comum (geradora de momentos):} para qualquer $s \in \mathbb{R}$, usando a independência dos $X_i$ e a desigualdade elementar $1 + u \le e^u$ ($\forall u \in \mathbb{R}$):
+  \[
+    \E[e^{sZ}] \;=\; \prod_{i=1}^m \E[e^{s X_i}] \;=\; \prod_{i=1}^m \bigl(1 + p(e^s - 1)\bigr) \;\le\; \prod_{i=1}^m \exp\bigl(p(e^s - 1)\bigr) \;=\; \exp\bigl(\mu(e^s - 1)\bigr).
+  \]
+
+  \textbf{Item 1 (Cauda inferior):} fixe $t > 0$ e aplique a desigualdade de Markov à variável não negativa $e^{-tZ}$ (com $s = -t$):
+  \[
+    \Pr\bigl(Z \le (1-\delta)\mu\bigr)
+    \;=\; \Pr\bigl(e^{-tZ} \ge e^{-t(1-\delta)\mu}\bigr)
+    \;\le\; e^{t(1-\delta)\mu}\,\E[e^{-tZ}]
+    \;\le\; \exp\Bigl(\mu\bigl[t(1-\delta) + e^{-t} - 1\bigr]\Bigr).
+  \]
+  Minimizando o colchete em $t > 0$, a derivada $(1-\delta) - e^{-t} = 0$ fornece o ponto ótimo $t = -\ln(1-\delta) > 0$. Substituindo:
+  \[
+    \Pr\bigl(Z \le (1-\delta)\mu\bigr) \;\le\; \exp\Bigl(-\mu\bigl[(1-\delta)\ln(1-\delta) + \delta\bigr]\Bigr).
+  \]
+  Para simplificar o expoente, defina $g(\delta) := (1-\delta)\ln(1-\delta) + \delta - \frac{\delta^2}{2}$ em $[0,1)$. Temos $g(0) = 0$, $g'(\delta) = -\ln(1-\delta) - \delta$ (com $g'(0) = 0$) e $g''(\delta) = \frac{1}{1-\delta} - 1 = \frac{\delta}{1-\delta} \ge 0$. Logo $g(\delta) \ge 0$ em $[0,1)$, donde $(1-\delta)\ln(1-\delta) + \delta \ge \frac{\delta^2}{2}$ e resulta $\Pr(Z \le (1-\delta)\mu) \le \exp(-\delta^2\mu/2)$.
+
+  \textbf{Item 2 (Cauda superior):} fixe $t > 0$ e aplique Markov a $e^{tZ}$ (com $s = t$):
+  \[
+    \Pr(Z \ge c\mu) \;=\; \Pr(e^{tZ} \ge e^{tc\mu}) \;\le\; e^{-tc\mu}\,\E[e^{tZ}] \;\le\; \exp\Bigl(\mu\bigl[e^t - 1 - ct\bigr]\Bigr).
+  \]
+  O mínimo ocorre em $e^t = c \iff t = \ln c > 0$, dando $\exp(\mu(c - 1 - c\ln c)) = \left(\frac{e^{c-1}}{c^c}\right)^\mu$. Conferindo os dois casos numéricos:
+  \begin{itemize}
+    \item Para $c = 4$: $4\ln 4 - 3 = 8\ln 2 - 3 \approx 5{,}54518 - 3 = 2{,}54518 > 2{,}5 \implies \Pr(Z \ge 4\mu) \le e^{-2{,}5\mu}$.
+    \item Para $c = 2$: $2\ln 2 - 1 \approx 1{,}38629 - 1 = 0{,}38629 > \frac{1}{3} \implies \Pr(Z \ge 2\mu) \le e^{-\mu/3}$. \qedhere
+  \end{itemize}
+\end{proof}
+
+% ============================================================================
+% BLOCO 2 — OTAVIO (FRAMES 6 A 10 + APENDICE A2) — DEMONSTRACAO PRINCIPAL
+% ============================================================================
+\newpage
+\blockheader{BLOCO 2 (DEMONSTRAÇÃO PRINCIPAL) \textemdash{} FRAMES 6 A 10 (+ APÊNDICE A2)}{Otávio Cartaxo: Teorema 5 (Transferência Probabilística), Corolário 4.2 e Teorema 9}{Minutagem: 11:00--26:30 (15,5 min) \;\textbar\; Checkpoint duro de entrega ao Lucas: 26:30}{Demonstração integral em quatro passos do Teorema~5 de Stojakovi\'c--Szab\'o (2005), prova do Corolário~4.2 (ordem invertida, Apêndice~A2) e aplicação direta aos cortes de $G(n,p)$ para demonstrar o Teorema~9 com constantes explícitas.}
+
+\subsection*{2.1. Teorema 5: Transferência Probabilística (Slides 5--8)}
+
+\begin{thmbox}{Teorema 5 --- Transferência Probabilística (Stojakovi\'c--Szab\'o, 2005)}
+  Fixado $\delta \in (0,1)$, seja $(X_n, \cF_n)_{n\ge 1}$ uma sequência de hipergrafos finitos com $p = p(n) \in (0,1]$ e $B = B(n) > 0$ tais que:
+  \[
+    \textnormal{(H1)}\;\; \sum_{A\in\cF_n} 2^{-|A|/B} < 1,
+    \qquad
+    \textnormal{(H2)}\;\; m_n := \min_{A\in\cF_n} \frac{|A|}{B} \longrightarrow \infty,
+    \qquad
+    \textnormal{(H3)}\;\; p > \frac{4\ln 2}{\delta^2 B}.
+  \]
+  Definindo $B' := (1-\delta)pB$, o evento bom $\cE^c := \{\forall A\in\cF_n : |A_p| > (1-\delta)p|A|\}$ ocorre \textbf{a.a.s.} e garante \textbf{simultaneamente}:
+  \begin{enumerate}
+    \item Todo $A \in \cF_n$ satisfaz $|A_p| > (1-\delta)p|A| > 0$ (em particular, $A_p \neq \emptyset$ para $n$ grande);
+    \item Para \textbf{todo} inteiro $a \in \Zpos$ com $a \le B'$, o bloqueador (jogando primeiro) vence o jogo $(a:1)$ sobre o hipergrafo traço $(X_{n,p}, \cF_{n,p}^\cap)$.
+  \end{enumerate}
+\end{thmbox}
+
+\begin{proof}
+  Separamos a demonstração em duas etapas estanques: na \textbf{Etapa Probabilística} (Passos~1 a~3) controlamos o sorteio de $X_{n,p}$ antes da primeira jogada; na \textbf{Etapa Determinística} (Passo~4) congelamos um tabuleiro típico e aplicamos o Critério de Beck (17/12).
+
+  \textbf{Evento ruim:} defina $\cE := \{\exists A \in \cF_n : |A_p| \le (1-\delta)p|A|\}$.
+
+  \textbf{Passo 1 --- Cota local de Chernoff (Slide 6):}
+  Fixe um conjunto $A \in \cF_n$. Como cada elemento de $A$ entra em $X_{n,p}$ independentemente com probabilidade $p$, temos $|A_p| \sim \Bin(|A|, p)$ com média $\mu_A = p|A|$. Pela cauda inferior do Teorema~1.7:
+  \[
+    \Pr\bigl(|A_p| \le (1-\delta)p|A|\bigr) \;\le\; \exp\!\left(-\frac{\delta^2 p|A|}{2}\right).
+  \]
+
+  \textbf{Passo 2 --- Conversão para a base $2$ com expoente dobrado via (H3) (Slide 6):}
+  Da hipótese (H3), $p > \frac{4\ln 2}{\delta^2 B}$, multiplicamos ambos os lados por $\frac{\delta^2}{2} > 0$, obtendo $\frac{\delta^2 p}{2} > \frac{2\ln 2}{B}$. Multiplicando por $-|A| \le 0$ e exponenciando:
+  \[
+    \exp\!\left(-\frac{\delta^2 p|A|}{2}\right)
+    \;\le\; \exp\!\left(-\frac{2\ln 2}{B}|A|\right)
+    \;=\; \bigl(e^{\ln 2}\bigr)^{-2|A|/B}
+    \;=\; 2^{-2|A|/B}.
+  \]
+
+  \textbf{Passo 3 --- Princípio da união e fatoração dupla via (H1) e (H2) (Slide 7):}
+  Aplicando a cota da união sobre todos os $A \in \cF_n$ (que não exige independência entre os conjuntos) e usando o Passo~2:
+  \[
+    \Pr(\cE) \;\le\; \sum_{A\in\cF_n} \Pr\bigl(|A_p| \le (1-\delta)p|A|\bigr)
+    \;\le\; \sum_{A\in\cF_n} 2^{-2|A|/B}.
+  \]
+  Pela definição $m_n = \min_{A\in\cF_n}\frac{|A|}{B}$, todo $A \in \cF_n$ satisfaz $\frac{|A|}{B} \ge m_n$, donde $2^{-|A|/B} \le 2^{-m_n}$. Fatorando $2^{-2|A|/B} = 2^{-|A|/B} \cdot 2^{-|A|/B}$ e retirando $2^{-m_n}$ do somatório:
+  \[
+    \Pr(\cE) \;\le\; \sum_{A\in\cF_n} \underbrace{2^{-|A|/B}}_{\le\, 2^{-m_n}} \cdot\, 2^{-|A|/B}
+    \;\le\; 2^{-m_n} \underbrace{\sum_{A\in\cF_n} 2^{-|A|/B}}_{<\, 1\text{ por (H1)}}
+    \;<\; 2^{-m_n} \;\xrightarrow[n\to\infty]{\text{(H2: }m_n\to\infty\text{)}}\; 0.
+  \]
+  Logo $\Pr(\cE^c) = 1 - \Pr(\cE) \to 1$, isto é, $\cE^c$ ocorre \textbf{a.a.s.} (e não depende de $a$). Para $n$ grande, $m_n > 0 \implies |A| \ge 1$ para todo $A$, logo $|A_p| > (1-\delta)p|A| > 0 \implies A_p \neq \emptyset$, provando o Item~1.
+
+  \textbf{Passo 4 --- Redução determinística ao Critério de Beck e colisões em $\cF_{n,p}^\cap$ (Slide 8):}
+  Condicione agora em qualquer realização fixa $X_{n,p} \in \cE^c$. Seja $a \in \Zpos$ qualquer inteiro com $a \le B' = (1-\delta)pB$. Para todo $A \in \cF_n$, temos:
+  \[
+    \frac{|A_p|}{a} \;\ge\; \frac{|A_p|}{B'} \;>\; \frac{(1-\delta)p|A|}{(1-\delta)pB} \;=\; \frac{|A|}{B}
+    \;\Longrightarrow\;
+    2^{-|A_p|/a} \;<\; 2^{-|A|/B},
+  \]
+  pois $x \mapsto 2^{-x}$ é estritamente decrescente. Note que dois conjuntos distintos $A \neq \tilde{A}$ de $\cF_n$ podem colidir no mesmo traço $A' = A \cap X_{n,p} = \tilde{A} \cap X_{n,p} \in \cF_{n,p}^\cap$. Como $\cF_{n,p}^\cap$ é um conjunto (sem duplicatas), cada $A' \in \cF_{n,p}^\cap$ aparece uma única vez na soma à esquerda e ao menos uma vez na soma indexada por $A \in \cF_n$; portanto colisões apenas \emph{diminuem} o somatório:
+  \[
+    \sum_{A'\in\cF_{n,p}^\cap} 2^{-|A'|/a}
+    \;\le\; \sum_{A\in\cF_n} 2^{-|A_p|/a}
+    \;<\; \sum_{A\in\cF_n} 2^{-|A|/B}
+    \;<\; 1 \qquad \text{(por H1)}.
+  \]
+  Pelo Critério de Beck (Teorema~3.1 da Parte~1, Caso~2: $b_{\mathrm{aux}} = 1$, base $1+1=2$, bloqueador jogando primeiro), o bloqueador vence o jogo $(a:1)$ sobre $(X_{n,p}, \cF_{n,p}^\cap)$ simultaneamente para todo $a \le B'$.
+\end{proof}
+
+\begin{notebox}{Por que $4\ln 2$ e Não $2\ln 2$ em (H3)? (Suporte à Q2 --- Otávio)}
+  Se (H3) exigisse apenas $p > \frac{2\ln 2}{\delta^2 B}$, o Passo~2 entregaria $2^{-|A|/B}$ e o Passo~3 daria apenas $\Pr(\cE) \le \sum 2^{-|A|/B} < 1$ --- o que prova apenas existência de um tabuleiro bom com probabilidade positiva, jamais que o evento ocorre \textbf{a.a.s.} ($\Pr(\cE) \to 0$). O fator $4\ln 2$ (ou qualquer $(2+\varepsilon)\ln 2$) fabrica o segundo fator $2^{-|A|/B} \le 2^{-m_n} \to 0$.
+\end{notebox}
+
+\begin{thmbox}{Corolário 4.2 --- Ordem Invertida: Construtor Começando (Slide 8 e Apêndice A2)}
+  Sob as mesmas hipóteses (H1)--(H3) do Teorema~5, fixe qualquer $\delta' \in (\delta, 1)$. Então, no mesmo evento bom $\cE^c$ (que ocorre \textbf{a.a.s.}), para $n$ suficientemente grande e todo inteiro $a \in \Zpos$ com $a \le (1-\delta')pB$, o bloqueador vence o jogo $(a:1)$ sobre $(X_{n,p}, \cF_{n,p}^\cap)$ \textbf{mesmo com o construtor jogando primeiro}.
+\end{thmbox}
+
+\begin{proof}
+  Defina $\alpha := \frac{\delta' - \delta}{1 - \delta'} > 0$, de modo que $\frac{1-\delta}{1-\delta'} = 1 + \alpha$. Em $\cE^c$, para todo $A \in \cF_n$ e $a \le (1-\delta')pB$:
+  \[
+    \frac{|A_p|}{a} \;\ge\; \frac{|A_p|}{(1-\delta')pB} \;>\; \frac{(1-\delta)p|A|}{(1-\delta')pB} \;=\; (1+\alpha)\frac{|A|}{B}.
+  \]
+  Somando sobre $\cF_{n,p}^\cap$ e fatorando $2^{-\alpha|A|/B} \le 2^{-\alpha m_n}$:
+  \[
+    \sum_{A'\in\cF_{n,p}^\cap} 2^{-|A'|/a}
+    \;<\; \sum_{A\in\cF_n} 2^{-\alpha|A|/B}\cdot 2^{-|A|/B}
+    \;\le\; 2^{-\alpha m_n}\!\sum_{A\in\cF_n} 2^{-|A|/B}
+    \;<\; 2^{-\alpha m_n} \;\longrightarrow\; 0 \;<\; \frac{1}{2}
+  \]
+  para $n$ suficientemente grande (por H1 e H2). Pelo Caso~1 do Critério de Beck (base $2$, construtor começa, limiar $< \frac{1}{1+1} = \frac{1}{2}$), o bloqueador vence.
+\end{proof}
+
+\subsection*{2.2. Aplicação aos Cortes de $G(n,p)$: Vitória de Maker (Slides 9--10)}
+
+\begin{thmbox}{Teorema 9 --- Vitória de Maker na Conectividade em $G(n,p)$ (Stojakovi\'c--Szab\'o, 2005)}
+  Existem constantes $C, c > 0$ (por exemplo, $C = 32$ e $c = \frac{\ln 2}{4}$) tais que, se $p = p(n) > C\dfrac{\ln n}{n}$ e $b \le c\dfrac{pn}{\ln n}$, então \textbf{a.a.s.} Maker possui estratégia vencedora no jogo $(1:b)$ de conectividade em $E(G(n,p))$.
+\end{thmbox}
+
+\begin{proof}
+  Fixe $\epsilon, \delta \in (0,1)$ e aplique o Teorema~5 à sequência $X_n = E(K_n)$, $\cF_n = \cC(K_n)$ (família de cortes não triviais de $K_n$) e $B := (1-\epsilon)\ln 2 \cdot \frac{n}{\ln n}$. Verificamos as três hipóteses:
+  \begin{enumerate}
+    \item \textbf{(H1):} pelo Teorema~3.4 demonstrado na Parte~1 (17/12), $\sum_{A\in\cC(K_n)} 2^{-|A|/B} \to 0 < 1$ para $n$ suficientemente grande.
+    \item \textbf{(H2):} como $\min_{1 \le s \le n-1} s(n-s) = n-1$ (atingido em $s=1$), temos
+      \[
+        m_n \;=\; \min_{A\in\cC(K_n)} \frac{|A|}{B}
+        \;=\; \frac{n-1}{(1-\epsilon)\ln 2 \cdot (n/\ln n)}
+        \;=\; \frac{1 - 1/n}{(1-\epsilon)\ln 2}\ln n \;\longrightarrow\; \infty.
+      \]
+    \item \textbf{(H3) --- Cancelamento exato de $\ln 2$:} substituindo $B$, o fator $\ln 2$ cancela-se exatamente:
+      \[
+        p \;>\; \frac{4\ln 2}{\delta^2 B}
+        \;=\; \frac{4\ln 2}{\delta^2 (1-\epsilon)\ln 2 \cdot (n/\ln n)}
+        \;=\; \frac{4}{\delta^2(1-\epsilon)} \cdot \frac{\ln n}{n} \;=:\; C\frac{\ln n}{n}.
+      \]
+  \end{enumerate}
+  Pelo Teorema~5, \textbf{a.a.s.} o bloqueador (\emph{Cut-Breaker}, jogando primeiro) vence o jogo $(b:1)$ sobre $(E(G(n,p)), \cC_p^\cap)$ para todo inteiro $b \le B' := (1-\delta)pB = (1-\delta)(1-\epsilon)\ln 2 \cdot \frac{pn}{\ln n} =: c\frac{pn}{\ln n}$. Como $\cC_p^\cap = \cC(G(n,p))$, pela dualidade de cortes (Lema~3.2) \emph{Cut-Breaker} $=$ \textbf{Maker} vence a conectividade $(1:b)$ em $E(G(n,p))$ \textbf{a.a.s.} Em particular, escolhendo $\epsilon = \delta = \frac{1}{2}$, obtemos $C = \frac{4}{(1/4)(1/2)} = 32$ e $c = \frac{1}{2}\cdot\frac{1}{2}\ln 2 = \frac{\ln 2}{4}$.
+\end{proof}
+
+% ============================================================================
+% BLOCO 3 — LUCAS (FRAMES 11 A 17 + APENDICES A3 E A4)
+% ============================================================================
+\newpage
+\blockheader{BLOCO 3 \textemdash{} FRAMES 11 A 17 (+ APÊNDICES A3 E A4)}{Lucas Borges: Controle de Graus, Teorema 8 (3 Regimes) e Transição de Fase}{Minutagem: 26:30--43:00 (16,5 min) + 7 min Q\&A (Trio)}{Demonstração dos Lemas~5.3 (2\textordmasculine\ momento, Apêndice~A3) e~5.4 ($\Delta(G)\le 4pn$), demonstração completa do Teorema~8 separando os regimes esparso ($p \le n^{-1/2}$) e médio/denso ($p > n^{-1/2}$), fechamento do Corolário~5.6 e síntese dos desenvolvimentos pós-2005.}
+
+\subsection*{3.1. Controle Probabilístico dos Graus de $G(n,p)$ (Slide 11 e Apêndice A3)}
+
+\begin{defbox}{Lema 5.3 --- Regime 0: Vértice Isolado via 2\textordmasculine\ Momento ($p \le \frac{\ln n}{2n}$, Apêndice A3)}
+  Se $p = p(n) \le \dfrac{\ln n}{2n}$, então $G(n,p)$ contém ao menos um vértice isolado \textbf{a.a.s.} (em particular, Breaker vence a conectividade em $E(G(n,p))$ sem sequer jogar).
+\end{defbox}
+
+\begin{proof}
+  A propriedade ``ter vértice isolado'' é decrescente em arestas; por acoplamento monótono, basta provar o lema para $p = \frac{\ln n}{2n}$. Seja $X := \sum_{v \in V} \mathbf{1}_{d(v)=0}$ o número de vértices isolados em $G(n,p)$.
+  \begin{itemize}
+    \item \textbf{Primeiro momento:} usando $1 - p = \exp(-p - O(p^2))$ e $(n-1)p = \frac{1}{2}\ln n - O\!\left(\frac{\ln n}{n}\right)$:
+      \[
+        \E[X] \;=\; n(1-p)^{n-1} \;=\; (1-o(1))n\,e^{-\frac{1}{2}\ln n} \;=\; (1-o(1))n^{1/2} \;\longrightarrow\; \infty.
+      \]
+    \item \textbf{Segundo momento:} para $u \neq v$, o evento $\{d(u)=0, d(v)=0\}$ exige a ausência de exatamente $2(n-1) - 1 = 2n-3$ arestas (pois $\{u,v\}$ é contada uma única vez). Logo
+      \[
+        \Pr(d(u)=0,\; d(v)=0) \;=\; (1-p)^{2n-3} \;=\; \frac{(1-p)^{2(n-1)}}{1-p}.
+      \]
+      Portanto:
+      \[
+        \E[X^2] \;=\; \E[X] + n(n-1)\frac{(1-p)^{2(n-1)}}{1-p}
+        \;\le\; \E[X] + \frac{1}{1-p}(\E[X])^2,
+      \]
+      donde $\Var(X) = \E[X^2] - (\E[X])^2 \le \E[X] + \frac{p}{1-p}(\E[X])^2$.
+    \item \textbf{Desigualdade de Chebyshev:}
+      \[
+        \Pr(X = 0) \;\le\; \Pr\bigl(|X - \E[X]| \ge \E[X]\bigr)
+        \;\le\; \frac{\Var(X)}{(\E[X])^2}
+        \;\le\; \frac{1}{\E[X]} + \frac{p}{1-p}
+        \;=\; O(n^{-1/2}) \;\longrightarrow\; 0. \qedhere
+      \]
+  \end{itemize}
+\end{proof}
+
+\begin{defbox}{Lema 5.4 --- Cota Unilateral Superior para o Grau Máximo ($p > \frac{\ln n}{2n}$)}
+  Se $p = p(n) > \dfrac{\ln n}{2n}$, então $\Delta(G(n,p)) \le 4pn$ \textbf{a.a.s.} (Além disso, se $p > C\frac{\ln n}{n}$ com $C > 3$, então $\Delta(G(n,p)) \le 2pn$ \textbf{a.a.s.})
+\end{defbox}
+
+\begin{proof}
+  Para cada vértice $v \in V$, $d(v) \sim \Bin(n-1, p)$ tem média $\mu = (n-1)p < pn$. Pela cauda superior do Teorema~1.7 com $c = 4$:
+  \[
+    \Pr(d(v) \ge 4pn) \;\le\; \Pr(d(v) \ge 4\mu) \;\le\; e^{-2{,}5(n-1)p}.
+  \]
+  Para $n \ge 25$, temos $\frac{n-1}{n} \ge \frac{24}{25}$, donde $2{,}5(n-1)p > 2{,}5\cdot\frac{24}{25}\cdot\frac{\ln n}{2} = 1{,}2\ln n$. Aplicando a cota da união nos $n$ vértices:
+  \[
+    \Pr\bigl(\Delta(G(n,p)) \ge 4pn\bigr) \;\le\; n\,e^{-1{,}2\ln n} \;=\; n^{-0{,}2} \;\longrightarrow\; 0.
+  \]
+  (Analogamente, para $p > C\frac{\ln n}{n}$ com $C > 3$, Chernoff $c = 2$ dá $n\,e^{-(n-1)p/3} \le n^{1 - (1-o(1))C/3} \to 0$.)
+\end{proof}
+
+\begin{notebox}{Nota de Rigor (Suporte à Q4 --- Lucas)}
+  No regime $p = c_0\frac{\ln n}{n}$ ($c_0$ constante), é \textbf{falso} afirmar que $d(v) = (1\pm o(1))pn$ simultaneamente para todo $v$: exigir $\delta = o(1)$ em Chernoff gera $n^{-\Theta(\delta^2 c_0)}$, fazendo o \emph{union bound} sobre os $n$ vértices divergir. Contudo, no \emph{Box Game} Breaker atua como \emph{BoxMaker}, para quem caixas menores só facilitam a vitória; assim a cota unilateral $\Delta(G) \le 4pn$ é totalmente suficiente.
+\end{notebox}
+
+\subsection*{3.2. Teorema 8: Isolamento em $G(n,p)$ nos Três Regimes (Slides 11--13)}
+
+\begin{breakbox}{Teorema 8 --- Vitória de Breaker na Conectividade em $G(n,p)$ (Stojakovi\'c--Szab\'o, 2005)}
+  Existe uma constante $C' > 0$ (explicitamente $C' = 20$) tal que, para \textbf{todo} $p = p(n) \in [0,1]$ e todo inteiro $b \ge C'\dfrac{pn}{\ln n}$, \textbf{Breaker} isola um vértice no subgrafo de Maker em $E(G(n,p))$ \textbf{a.a.s.}
+\end{breakbox}
+
+\begin{proof}
+  Se $p \le \frac{\ln n}{2n}$ (\textbf{Regime 0}), o Lema~5.3 garante que $G(n,p)$ já nasce com vértice isolado a.a.s. Assumamos portanto $p > \frac{\ln n}{2n}$. Pela monotonicidade do viés, basta provar o resultado para $b = \left\lceil 20\frac{pn}{\ln n} \right\rceil \ge 10$. Pelo Lema~5.4, condicionamos em um grafo determinístico fixo $G$ satisfazendo $\Delta(G) \le 4pn$.
+
+  \textbf{Estágio I --- Obtenção de $I \subseteq V$ com $|I| = k = n^{\Omega(1)}$, livre de Maker e com $E(G[I]) \subseteq B$ (Slide 12):}
+  \begin{itemize}
+    \item \textbf{Regime 1 (Esparso: $\frac{\ln n}{2n} < p \le n^{-1/2}$):} aqui $\Delta(G) \le 4pn \le 4n^{1/2}$. Executando o algoritmo guloso (escolher um vértice, remover ele e seus $\le \Delta(G)$ vizinhos, repetir), obtemos um \textbf{conjunto independente} $I_0 \subseteq V$ em $G$ de tamanho
+      \[
+        |I_0| \;\ge\; \frac{n}{\Delta(G) + 1} \;\ge\; \frac{n}{4n^{1/2} + 1} \;\ge\; \frac{1}{5}n^{1/2} \qquad (n \ge 1).
+      \]
+      Como $E(G[I_0]) = \emptyset$, \emph{nenhuma} aresta interna precisa ser ocupada por Breaker. Removendo os no máximo $2$ extremos de um eventual primeiro lance $e_1$ de Maker, definimos $I := I_0 \setminus e_1$, que satisfaz $d_M(v) = 0$ ($\forall v \in I$), $E(G[I]) = \emptyset \subseteq B$ e $k := |I| \ge \frac{1}{5}n^{1/2} - 2 \ge \frac{1}{6}n^{1/2}$ ($n$ grande).
+    \item \textbf{Regime 2 (Médio/Denso: $p > n^{-1/2}$):} aqui $b \ge 20\frac{n^{1/2}}{\ln n} \ge n^{1/3}$ para $n$ grande. Breaker aplica sobre $G$ exatamente a \textbf{construção iterativa de pares da Parte~1} (Teorema~5.2) com meta $k := \lfloor n^{1/4} \rfloor$: mantém $C_i$ livre de Maker com $E(G[C_i]) \subseteq B$; enquanto $|C_i| < k$, há ao menos $n - |C_i| - 2k \ge n - 3n^{1/4} \ge 2$ vértices intocados por Maker fora de $C_i$. Breaker escolhe $S_i = \{u_i, v_i\}$ e reivindica todas as arestas de $G$ em $S_i$ e entre $S_i$ e $C_i$, gastando no máximo
+      \[
+        2|C_i| + 1 \;\le\; 2n^{1/4} + 1 \;\le\; n^{1/3} \;\le\; b \text{ arestas.}
+      \]
+      Como $E(G[C_i \cup S_i]) \subseteq B$, a resposta $e_i$ de Maker toca no máximo $1$ vértice de $C_i \cup S_i$, garantindo $|C_{i+1}| \ge |C_i| + 1$ e entregando $|I| = \lfloor n^{1/4} \rfloor$ em $\le k$ rodadas.
+  \end{itemize}
+
+  \textbf{Estágio II --- Estrelas disjuntas, \emph{padding} e verificação via \emph{Box Game} (Slide 13):}
+  Para cada $v \in I$, defina a caixa $A_v := \{e \in E(G) \text{ livre} : e \text{ liga } v \text{ a } V \setminus I\}$. Como $E(G[I]) \subseteq B$, as $k$ caixas são \textbf{duas a duas aresta-disjuntas} e satisfazem $|A_v| \le d_G(v) \le \Delta(G) \le 4pn$. Por monotonicidade (\emph{padding}), completamos cada caixa até o tamanho uniforme $s_{\max} := \lfloor 4pn \rfloor$. Pelo Teorema~5.1 (Parte~1), basta verificar $s_{\max} \le (b-1)H_{k-1}$:
+  \begin{itemize}
+    \item \textbf{Regime 1:} $k \ge \frac{1}{6}n^{1/2} \implies H_{k-1} \ge \ln k \ge \frac{1}{2}\ln n - \ln 6$; como $b \ge 10$, vale $b - 1 \ge \frac{9}{10}b \ge 18\frac{pn}{\ln n}$. Logo:
+      \[
+        (b-1)H_{k-1} \;\ge\; 18\frac{pn}{\ln n}\left(\frac{1}{2}\ln n - \ln 6\right) \;=\; (9 - o(1))pn \;>\; 4pn \;\ge\; s_{\max}.
+      \]
+    \item \textbf{Regime 2:} $k = \lfloor n^{1/4} \rfloor \implies H_{k-1} \ge \ln k = \frac{1}{4}\ln n - O(1)$; como $b \ge n^{1/3} \to \infty$, vale $b - 1 = (1-o(1))b \ge (20 - o(1))\frac{pn}{\ln n}$. Logo:
+      \[
+        (b-1)H_{k-1} \;\ge\; (20 - o(1))\frac{pn}{\ln n}\left(\frac{1}{4}\ln n - O(1)\right) \;=\; (5 - o(1))pn \;>\; 4pn \;\ge\; s_{\max}.
+      \]
+  \end{itemize}
+  Em ambos os regimes, para $n$ grande, Breaker preenche integralmente alguma caixa $A_{v^*}$; como $E(G[I]) \subseteq B$, resulta $d_M(v^*) = 0$ e Maker perde a conectividade \textbf{a.a.s.}
+\end{proof}
+
+\subsection*{3.3. Transição de Fase em $G(n,p)$ e Desenvolvimentos Posteriores (Slides 14--16)}
+
+\begin{thmbox}{Corolário 5.6 --- Escala Crítica da Conectividade em $G(n,p)$}
+  Para $C = 32$, $c = \frac{\ln 2}{4}$ e $C' = 20$, sempre que $p = p(n) > C\dfrac{\ln n}{n}$, o viés crítico aleatório satisfaz
+  \[
+    c\,\frac{pn}{\ln n} \;\le\; b_{\cT}^p(n) \;\le\; C'\,\frac{pn}{\ln n} \quad \text{\textbf{a.a.s.}},
+    \qquad\text{ou seja,}\qquad
+    b_{\cT}^p(n) \;=\; \Theta\!\left(\frac{pn}{\ln n}\right) \quad \text{\textbf{a.a.s.}}
+  \]
+  Em particular, fazendo $p = 1$ ($G(n,1) = K_n$), recuperamos $b_{\cT}(n) = \Theta\!\left(\frac{n}{\ln n}\right)$ da Parte~1.
+\end{thmbox}
+
+\begin{proof}
+  Basta intersectar os eventos bons do Teorema~9 (probabilidade $1 - o(1)$) e do Teorema~8 (probabilidade $1 - o(1)$): pelo princípio da união, ambos ocorrem simultaneamente com probabilidade $1 - o(1)$.
+\end{proof}
+
+\begin{notebox}{Desenvolvimentos Posteriores (2009--2015) (Slide 15 / Suporte à Q6 --- Lucas)}
+  \begin{enumerate}
+    \item \textbf{Constante exata em $G(n,p)$:} para $p = \omega(\frac{\ln n}{n})$, \textbf{Ferber, Glebov, Krivelevich e Naor (2015)} adaptaram o potencial de graus de Gebauer--Szab\'o (2009) para $G(n,p)$, provando $b_{\cT}^p(n) = (1+o(1))\frac{pn}{\ln n}$ \textbf{a.a.s.} Na janela crítica $p = \Theta(\frac{\ln n}{n})$, onde não há concentração uniforme de graus, \textbf{Ben-Shimon, Ferber, Hefetz e Krivelevich (2012)} caracterizaram o jogo via \emph{hitting time}.
+    \item \textbf{Hamiltonicidade:} a dualidade de cortes falha para ciclos hamiltonianos (bloquear $\cC_p^\cap$ garante apenas conexidade). \textbf{Krivelevich (2011)} em $K_n$ e \textbf{Ferber et al.\ (2015)} em $G(n,p)$ ($p = \omega(\frac{\ln n}{n})$) provaram o mesmo viés crítico $(1+o(1))\frac{pn}{\ln n}$ \textbf{a.a.s.} construindo \textbf{grafos expansores esparsos} e fechando ciclos via \textbf{rotações de Pósa} (\emph{boosters}).
+  \end{enumerate}
+\end{notebox}
+
+% ============================================================================
+% MAPA DE DEFESA PARA O Q&A (SLIDE 17 + APENDICES A1-A4)
+% ============================================================================
+\section*{Mapa de Responsabilidades no Debate Final (Slide 17 --- 43:00 a 50:00)}
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{L{1.1cm} L{2.45cm} Y}
+  \toprule
+  \textbf{Questão} & \textbf{Responsável} & \textbf{Núcleo da Resposta Formalizada neste Documento (+ Backup)} \\
+  \midrule
+  \textbf{Q1} & Arthur \newline (apoio: Otávio) & Diferença entre subfamília intacta $\cF_p$ e família traço $\cF_p^\cap$, e por que cortes exigem $\cC_p^\cap$ (Seção~1.1; Cramér--Chernoff no \textbf{Apêndice~A1}). \\
+  \textbf{Q2} & Otávio & Por que o fator $4\ln 2$ em (H3) é indispensável para transformar $\Pr(\cE) < 1$ em $\Pr(\cE) \to 0$ via fatoração $2^{-m_n}$ (Seção~2.1). \\
+  \textbf{Q3} & Otávio & Ordem invertida via Corolário~4.2 (\textbf{Apêndice~A2}) e o que ocorre abaixo de $C\frac{\ln n}{n}$ (Seções~2.1 e~2.2). \\
+  \textbf{Q4} & Lucas & Por que $d(v)=(1\pm o(1))pn$ falha em $p=\Theta(\frac{\ln n}{n})$ e por que $\Delta(G)\le 4pn$ basta (Seção~3.1; 2\textordmasculine\ momento no \textbf{Apêndice~A3}). \\
+  \textbf{Q5} & Lucas & Por que o Estágio~I do Teorema~8 divide $p > \frac{\ln n}{2n}$ exatamente em $p = n^{-1/2}$ para garantir $k = n^{\Omega(1)}$ (Seção~3.2). \\
+  \textbf{Q6} & Lucas / Trio & Avanços pós-2005: constante exata em $G(n,p)$, \emph{hitting time}, expansores e rotações de Pósa (Seção~3.3; Quadro no \textbf{Apêndice~A4}). \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}
