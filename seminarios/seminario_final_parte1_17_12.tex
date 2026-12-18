@@ -413,18 +413,18 @@
         {\color{MutedCol}(Breaker 1\textordmasculine: basta $\Phi_0 < 1$.)}
       \end{thmbox}
 
-      \vspace{0.01cm}
+      %\vspace{0.01cm}
       \scriptsize
-      \begin{itemize}[<+->]
-        \setlength{\itemsep}{0.8pt}
-        \item \textbf{Potencial e pesos:} $\Phi(M,B) = \sum_{A\in\mathcal{F},\; A\cap B=\emptyset} 2^{-|A\setminus M|}$; para livres, $w(z) = \sum_{A\text{ ativo}\ni z} 2^{-|A\setminus M|}$ e $w(u,v) = \sum_{A\text{ ativo}\supseteq\{u,v\}} 2^{-|A\setminus M|}$.
-        \item \textbf{1º lance $m_1$ de Maker:} como $w(m_1) \le \Phi_0$, vale $\Phi(\{m_1\},\emptyset) = \Phi_0 + w(m_1) \le 2\Phi_0 < 1$.
-        \item \textbf{Pareamento rigoroso $(b_i, m_{i+1})$:} Breaker escolhe $b_i \in \argmax_{z\text{ livre}} w(z)$ e depois Maker joga $m_{i+1}$ (já livre antes de $b_i \Rightarrow w(m_{i+1}) \le w(b_i)$):
-          \[
-            \Delta\Phi_i = -w(b_i) + w(m_{i+1}) - w(b_i, m_{i+1}) \le 0.
-          \]
-        \item \textbf{Invariante:} $\Phi(M,B) < 1$ sempre $\implies$ nenhum $A\in\mathcal{F}$ atinge $2^0 = 1$.
-      \end{itemize}
+      % \begin{itemize}[<+->]
+      %   \setlength{\itemsep}{0.8pt}
+      %   \item \textbf{Potencial e pesos:} $\Phi(M,B) = \sum_{A\in\mathcal{F},\; A\cap B=\emptyset} 2^{-|A\setminus M|}$; para livres, $w(z) = \sum_{A\text{ ativo}\ni z} 2^{-|A\setminus M|}$ e $w(u,v) = \sum_{A\text{ ativo}\supseteq\{u,v\}} 2^{-|A\setminus M|}$.
+      %   \item \textbf{1º lance $m_1$ de Maker:} como $w(m_1) \le \Phi_0$, vale $\Phi(\{m_1\},\emptyset) = \Phi_0 + w(m_1) \le 2\Phi_0 < 1$.
+      %   \item \textbf{Pareamento rigoroso $(b_i, m_{i+1})$:} Breaker escolhe $b_i \in \argmax_{z\text{ livre}} w(z)$ e depois Maker joga $m_{i+1}$ (já livre antes de $b_i \Rightarrow w(m_{i+1}) \le w(b_i)$):
+      %     \[
+      %       \Delta\Phi_i = -w(b_i) + w(m_{i+1}) - w(b_i, m_{i+1}) \le 0.
+      %     \]
+      %   \item \textbf{Invariante:} $\Phi(M,B) < 1$ sempre $\implies$ nenhum $A\in\mathcal{F}$ atinge $2^0 = 1$.
+      % \end{itemize}
     \end{column}
 
     \begin{column}{0.41\textwidth}
@@ -527,84 +527,84 @@
 % ============================================================================
 % FRAME 5: CONECTIVIDADE (1:b) E DUALIDADE DE CORTES (LEMA 3.2)
 % ============================================================================
-\begin{frame}{Conectividade $(1:b)$ e Dualidade de Cortes}{Lema 3.2: árvore geradora $\iff$ bloquear todos os cortes}
-  \gamebar{Conectividade $(1:b)$ em $E(K_n)$}{Maker ($1$ aresta/turno)}{Subgrafo gerador conexo}{Dualidade de cortes $\mathcal{C}$}
+% \begin{frame}{Conectividade $(1:b)$ e Dualidade de Cortes}{Lema 3.2: árvore geradora $\iff$ bloquear todos os cortes}
+%   \gamebar{Conectividade $(1:b)$ em $E(K_n)$}{Maker ($1$ aresta/turno)}{Subgrafo gerador conexo}{Dualidade de cortes $\mathcal{C}$}
 
-  \begin{columns}[T, onlytextwidth]
-    \begin{column}{0.57\textwidth}
-      \begin{thmbox}{Lema 3.2 --- Caracterização por Cortes}
-        \scriptsize
-        Seja $\mathcal{C} := \{\delta(S) : \emptyset \neq S \subsetneq V(K_n)\}$. Um subgrafo gerador $H=(V,E_H)$ é \textbf{conexo} $\iff E_H \cap \delta(S) \neq \emptyset$ para todo $\delta(S)\in\mathcal{C}$.
-      \end{thmbox}
+%   \begin{columns}[T, onlytextwidth]
+%     \begin{column}{0.57\textwidth}
+%       \begin{thmbox}{Lema 3.2 --- Caracterização por Cortes}
+%         \scriptsize
+%         Seja $\mathcal{C} := \{\delta(S) : \emptyset \neq S \subsetneq V(K_n)\}$. Um subgrafo gerador $H=(V,E_H)$ é \textbf{conexo} $\iff E_H \cap \delta(S) \neq \emptyset$ para todo $\delta(S)\in\mathcal{C}$.
+%       \end{thmbox}
 
-      \vspace{0.02cm}
-      \scriptsize
-      \begin{itemize}[<+->]
-        \setlength{\itemsep}{2pt}
-        \item \textbf{Prova ($\Rightarrow$):} dados $u\in S$ e $v\notin S$, o $1$\textordmasculine\ passo fora de $S$ num caminho $u\leadsto v$ em $H$ pertence a $E_H \cap \delta(S)$.
-        \item \textbf{Prova ($\Leftarrow$):} se $H$ fosse desconexo, os vértices $S$ de uma componente conexa satisfariam $\emptyset\neq S\subsetneq V$ e $E_H\cap\delta(S)=\emptyset$. $\blacksquare$
-      \end{itemize}
+%       \vspace{0.02cm}
+%       \scriptsize
+%       \begin{itemize}[<+->]
+%         \setlength{\itemsep}{2pt}
+%         \item \textbf{Prova ($\Rightarrow$):} dados $u\in S$ e $v\notin S$, o $1$\textordmasculine\ passo fora de $S$ num caminho $u\leadsto v$ em $H$ pertence a $E_H \cap \delta(S)$.
+%         \item \textbf{Prova ($\Leftarrow$):} se $H$ fosse desconexo, os vértices $S$ de uma componente conexa satisfariam $\emptyset\neq S\subsetneq V$ e $E_H\cap\delta(S)=\emptyset$. $\blacksquare$
+%       \end{itemize}
 
-      \vspace{0.08cm}
-      \onslide<3->{%
-        {\centering
-        \scriptsize
-        \renewcommand{\arraystretch}{0.95}
-        \setlength{\tabcolsep}{3.5pt}
-        \begin{tabular}{@{}lcc@{}}
-          \toprule
-          \textbf{Jogo Original ($K_n$)} & \textbf{Jogo Auxiliar ($\mathcal{C}$)} & \textbf{Viés} \\
-          \midrule
-          \textcolor{MakerCol}{\bfseries Maker} (começa) & \textcolor{MakerCol}{\bfseries Cut-Breaker} (bloqueia, 1\textordmasculine) & $b_{\mathrm{aux}} = 1$ \\
-          \textcolor{BreakerCol}{\bfseries Breaker} & \textcolor{BreakerCol}{\bfseries Cut-Maker} (preenche) & $a_{\mathrm{aux}} = b$ \\
-          \bottomrule
-        \end{tabular}\par}%
-      }
-    \end{column}
+%       \vspace{0.08cm}
+%       \onslide<3->{%
+%         {\centering
+%         \scriptsize
+%         \renewcommand{\arraystretch}{0.95}
+%         \setlength{\tabcolsep}{3.5pt}
+%         \begin{tabular}{@{}lcc@{}}
+%           \toprule
+%           \textbf{Jogo Original ($K_n$)} & \textbf{Jogo Auxiliar ($\mathcal{C}$)} & \textbf{Viés} \\
+%           \midrule
+%           \textcolor{MakerCol}{\bfseries Maker} (começa) & \textcolor{MakerCol}{\bfseries Cut-Breaker} (bloqueia, 1\textordmasculine) & $b_{\mathrm{aux}} = 1$ \\
+%           \textcolor{BreakerCol}{\bfseries Breaker} & \textcolor{BreakerCol}{\bfseries Cut-Maker} (preenche) & $a_{\mathrm{aux}} = b$ \\
+%           \bottomrule
+%         \end{tabular}\par}%
+%       }
+%     \end{column}
 
-    \begin{column}{0.40\textwidth}
-      \centering
-      \fitbox{\linewidth}{4.35cm}{%
-        \begin{tikzpicture}
-          % Vertices de S
-          \node[vtx] (u1) at (0.8, 2.9) {$u_1$};
-          \node[vtx] (u2) at (0.5, 1.7) {$u_2$};
-          \node[vtx] (u3) at (1.1, 0.5) {$u_3$};
+%     \begin{column}{0.40\textwidth}
+%       \centering
+%       \fitbox{\linewidth}{4.35cm}{%
+%         \begin{tikzpicture}
+%           % Vertices de S
+%           \node[vtx] (u1) at (0.8, 2.9) {$u_1$};
+%           \node[vtx] (u2) at (0.5, 1.7) {$u_2$};
+%           \node[vtx] (u3) at (1.1, 0.5) {$u_3$};
 
-          % Vertices de V \ S
-          \node[vtx] (w1) at (4.1, 3.0) {$w_1$};
-          \node[vtx] (w2) at (4.4, 1.8) {$w_2$};
-          \node[vtx] (w3) at (3.9, 0.5) {$w_3$};
+%           % Vertices de V \ S
+%           \node[vtx] (w1) at (4.1, 3.0) {$w_1$};
+%           \node[vtx] (w2) at (4.4, 1.8) {$w_2$};
+%           \node[vtx] (w3) at (3.9, 0.5) {$w_3$};
 
-          % Caixas S e V\S
-          \begin{scope}[on background layer]
-            \node[draw=Primary, dashed, thick, rounded corners=8pt, fill=PrimaryLight!70,
-              fit=(u1)(u2)(u3), inner sep=7pt, label={[font=\scriptsize\bfseries, text=Primary]above:$S$}] {};
-            \node[draw=Primary, dashed, thick, rounded corners=8pt, fill=BgLight,
-              fit=(w1)(w2)(w3), inner sep=7pt, label={[font=\scriptsize\bfseries, text=Primary]above:$V(K_n)\setminus S$}] {};
-          \end{scope}
+%           % Caixas S e V\S
+%           \begin{scope}[on background layer]
+%             \node[draw=Primary, dashed, thick, rounded corners=8pt, fill=PrimaryLight!70,
+%               fit=(u1)(u2)(u3), inner sep=7pt, label={[font=\scriptsize\bfseries, text=Primary]above:$S$}] {};
+%             \node[draw=Primary, dashed, thick, rounded corners=8pt, fill=BgLight,
+%               fit=(w1)(w2)(w3), inner sep=7pt, label={[font=\scriptsize\bfseries, text=Primary]above:$V(K_n)\setminus S$}] {};
+%           \end{scope}
 
-          % Arestas internas
-          \draw[mutededge] (u1) -- (u2) -- (u3);
-          \draw[mutededge] (w1) -- (w2) -- (w3);
+%           % Arestas internas
+%           \draw[mutededge] (u1) -- (u2) -- (u3);
+%           \draw[mutededge] (w1) -- (w2) -- (w3);
 
-          % Arestas do corte delta(S)
-          \draw[breakeredge] (u1) -- (w1);
-          \draw[breakeredge] (u1) -- (w2);
-          \draw[breakeredge] (u2) -- (w3);
-          \draw[breakeredge] (u3) -- (w2);
-          \draw[makeredge, visible on=<2->] (u2) -- (w1);
+%           % Arestas do corte delta(S)
+%           \draw[breakeredge] (u1) -- (w1);
+%           \draw[breakeredge] (u1) -- (w2);
+%           \draw[breakeredge] (u2) -- (w3);
+%           \draw[breakeredge] (u3) -- (w2);
+%           \draw[makeredge, visible on=<2->] (u2) -- (w1);
 
-          % Rotulos do corte
-          \node[pill=BreakerCol] at (2.45, 3.45) {Corte $\delta(S)$};
-          \node[font=\scriptsize\bfseries, text=MakerCol, visible on=<2->] at (2.45, -0.3)
-            {$1$ aresta verde bloqueia $\delta(S)$!};
-        \end{tikzpicture}%
-      }
-    \end{column}
-  \end{columns}
-  \rolebadge[MakerCol]{Maker da conectividade = Cut-Breaker}%
-\end{frame}
+%           % Rotulos do corte
+%           \node[pill=BreakerCol] at (2.45, 3.45) {Corte $\delta(S)$};
+%           \node[font=\scriptsize\bfseries, text=MakerCol, visible on=<2->] at (2.45, -0.3)
+%             {$1$ aresta verde bloqueia $\delta(S)$!};
+%         \end{tikzpicture}%
+%       }
+%     \end{column}
+%   \end{columns}
+%   \rolebadge[MakerCol]{Maker da conectividade = Cut-Breaker}%
+% \end{frame}
 
 % ============================================================================
 % BLOCO 1, PARTE B (APRESENTADOR 1 — ~15 MIN): PROVA FORMAL DO CRITERIO
@@ -815,41 +815,41 @@
     = \Sigma_n^{(1)} + \Sigma_n^{(2)}.
   \]
 
-  \begin{columns}[T, onlytextwidth]
-    \begin{column}{0.488\textwidth}
-      \onslide<2->{%
-        \begin{defbox}[fontupper=\scriptsize]{Faixa 1: Cortes Pequenos ($1 \le s \le \frac{\epsilon}{2}n$)}
-          Como $n-s \ge (1-\tfrac{\epsilon}{2})n$, para $\eta := \tfrac{\epsilon}{2(1-\epsilon)} > 0$:
-          \[
-            \frac{n-s}{B} \ge \frac{1-\epsilon/2}{1-\epsilon}\log_2 n = (1+\eta)\log_2 n
-          \]
-          \[
-            \implies \frac{en}{s}2^{-(n-s)/B} \le en\cdot n^{-(1+\eta)} = e\,n^{-\eta}.
-          \]
-          Para $e\,n^{-\eta} \le \tfrac{1}{2}$ (série geométrica):
-          \[
-            \Sigma_n^{(1)} \le \sum_{s=1}^{\infty} (e\,n^{-\eta})^s \le 2e\,n^{-\eta} \longrightarrow 0.
-          \]
-        \end{defbox}
-      }
-    \end{column}
+  % \begin{columns}[T, onlytextwidth]
+  %   \begin{column}{0.488\textwidth}
+  %     \onslide<2->{%
+  %       \begin{defbox}[fontupper=\scriptsize]{Faixa 1: Cortes Pequenos ($1 \le s \le \frac{\epsilon}{2}n$)}
+  %         Como $n-s \ge (1-\tfrac{\epsilon}{2})n$, para $\eta := \tfrac{\epsilon}{2(1-\epsilon)} > 0$:
+  %         \[
+  %           \frac{n-s}{B} \ge \frac{1-\epsilon/2}{1-\epsilon}\log_2 n = (1+\eta)\log_2 n
+  %         \]
+  %         \[
+  %           \implies \frac{en}{s}2^{-(n-s)/B} \le en\cdot n^{-(1+\eta)} = e\,n^{-\eta}.
+  %         \]
+  %         Para $e\,n^{-\eta} \le \tfrac{1}{2}$ (série geométrica):
+  %         \[
+  %           \Sigma_n^{(1)} \le \sum_{s=1}^{\infty} (e\,n^{-\eta})^s \le 2e\,n^{-\eta} \longrightarrow 0.
+  %         \]
+  %       \end{defbox}
+  %     }
+  %   \end{column}
 
-    \begin{column}{0.488\textwidth}
-      \onslide<3->{%
-        \begin{thmbox}[fontupper=\scriptsize]{Faixa 2: Cortes Grandes ($\frac{\epsilon}{2}n < s \le \lfloor n/2\rfloor$)}
-          Aqui $\frac{en}{s} < \frac{2e}{\epsilon}$ (constante) e $n-s \ge \frac{n}{2}$:
-          \[
-            \tfrac{n-s}{B} \ge \tfrac{1}{2(1-\epsilon)}\log_2 n \;\Rightarrow\; 2^{-(n-s)/B} \le n^{-1/[2(1-\epsilon)]}.
-          \]
-          Logo $\frac{en}{s}2^{-(n-s)/B} \le \frac{2e}{\epsilon}n^{-\frac{1}{2(1-\epsilon)}} \le \frac{1}{2}$ ($n$ grande):
-          \[
-            \Sigma_n^{(2)} \le n \cdot \left(\frac{1}{2}\right)^{\!\epsilon n/2} \longrightarrow 0.
-          \]
-          \textbf{Conclusão:} $\Sigma_n \to 0 < 1 \implies$ \textbf{Maker vence!} \hfill $\blacksquare$
-        \end{thmbox}
-      }
-    \end{column}
-  \end{columns}
+  %   \begin{column}{0.488\textwidth}
+  %     \onslide<3->{%
+  %       \begin{thmbox}[fontupper=\scriptsize]{Faixa 2: Cortes Grandes ($\frac{\epsilon}{2}n < s \le \lfloor n/2\rfloor$)}
+  %         Aqui $\frac{en}{s} < \frac{2e}{\epsilon}$ (constante) e $n-s \ge \frac{n}{2}$:
+  %         \[
+  %           \tfrac{n-s}{B} \ge \tfrac{1}{2(1-\epsilon)}\log_2 n \;\Rightarrow\; 2^{-(n-s)/B} \le n^{-1/[2(1-\epsilon)]}.
+  %         \]
+  %         Logo $\frac{en}{s}2^{-(n-s)/B} \le \frac{2e}{\epsilon}n^{-\frac{1}{2(1-\epsilon)}} \le \frac{1}{2}$ ($n$ grande):
+  %         \[
+  %           \Sigma_n^{(2)} \le n \cdot \left(\frac{1}{2}\right)^{\!\epsilon n/2} \longrightarrow 0.
+  %         \]
+  %         \textbf{Conclusão:} $\Sigma_n \to 0 < 1 \implies$ \textbf{Maker vence!} \hfill $\blacksquare$
+  %       \end{thmbox}
+  %     }
+  %   \end{column}
+  % \end{columns}
   \rolebadge[MakerCol]{Maker da conectividade = Cut-Breaker}%
 \end{frame}
 
@@ -863,39 +863,39 @@
 % ============================================================================
 % FRAME 10: DIAGNOSTICO DO GARGALO E PERGUNTA DE VIRADA
 % ============================================================================
-\begin{frame}{O Gargalo dos Cortes Pequenos ($s = 1$)}{Por que $s=1$ trava o potencial em $\Theta(n/\ln n)$?}
-  \centering
-  \fitbox{0.96\linewidth}{2.25cm}{%
-    \begin{tikzpicture}[node distance=1.25cm]
-      \node[flowbox=BreakerCol, minimum width=5.4cm, minimum height=1.85cm] (g1) {%
-        {\bfseries\color{BreakerCol} Extremo Local: $s = 1$ (Isolar $1$ vértice)}\\[3pt]
-        $n$ cortes pequenos, tamanho $|A| = n - 1$\\[2pt]
-        $n \cdot 2^{-(n-1)/b} < 1 \;\Longleftrightarrow\; \boldsymbol{b \lesssim \frac{n}{\log_2 n} = \ln 2 \cdot \frac{n}{\ln n}}$\\[2pt]
-        {\tiny\bfseries\color{BreakerCol} GARGALO REAL DA SOMA!}
-      };
-      \node[flowbox=MakerCol, right=of g1, minimum width=5.4cm, minimum height=1.85cm] (g2) {%
-        {\bfseries\color{MakerCol} Extremo Global: $s = \lfloor n/2\rfloor$ (Bipartição)}\\[3pt]
-        $\le 2^n$ cortes gigantes, tamanho $|A| \approx \frac{n^2}{4}$\\[2pt]
-        $2^n \cdot 2^{-n^2/(4b)} < 1 \;\Longleftrightarrow\; \boldsymbol{b \lesssim \frac{n}{4}}$\\[2pt]
-        {\tiny\color{MakerCol} Muito mais folgado ($n/4 \gg n/\ln n$)}
-      };
-      \draw[myarrow=Primary, <->] (g1) -- node[above, font=\tiny\bfseries, text=Primary] {Espectro} node[below, font=\tiny, text=MutedCol] {de $\mathcal{C}$} (g2);
-    \end{tikzpicture}%
-  }
+% \begin{frame}{O Gargalo dos Cortes Pequenos ($s = 1$)}{Por que $s=1$ trava o potencial em $\Theta(n/\ln n)$?}
+%   \centering
+%   \fitbox{0.96\linewidth}{2.25cm}{%
+%     \begin{tikzpicture}[node distance=1.25cm]
+%       \node[flowbox=BreakerCol, minimum width=5.4cm, minimum height=1.85cm] (g1) {%
+%         {\bfseries\color{BreakerCol} Extremo Local: $s = 1$ (Isolar $1$ vértice)}\\[3pt]
+%         $n$ cortes pequenos, tamanho $|A| = n - 1$\\[2pt]
+%         $n \cdot 2^{-(n-1)/b} < 1 \;\Longleftrightarrow\; \boldsymbol{b \lesssim \frac{n}{\log_2 n} = \ln 2 \cdot \frac{n}{\ln n}}$\\[2pt]
+%         {\tiny\bfseries\color{BreakerCol} GARGALO REAL DA SOMA!}
+%       };
+%       \node[flowbox=MakerCol, right=of g1, minimum width=5.4cm, minimum height=1.85cm] (g2) {%
+%         {\bfseries\color{MakerCol} Extremo Global: $s = \lfloor n/2\rfloor$ (Bipartição)}\\[3pt]
+%         $\le 2^n$ cortes gigantes, tamanho $|A| \approx \frac{n^2}{4}$\\[2pt]
+%         $2^n \cdot 2^{-n^2/(4b)} < 1 \;\Longleftrightarrow\; \boldsymbol{b \lesssim \frac{n}{4}}$\\[2pt]
+%         {\tiny\color{MakerCol} Muito mais folgado ($n/4 \gg n/\ln n$)}
+%       };
+%       \draw[myarrow=Primary, <->] (g1) -- node[above, font=\tiny\bfseries, text=Primary] {Espectro} node[below, font=\tiny, text=MutedCol] {de $\mathcal{C}$} (g2);
+%     \end{tikzpicture}%
+%   }
 
-  \vspace{0.18cm}
-  \onslide<2->{%
-    \begin{warnbox}{Custo da Base $2$ e Questão Natural}
-      \footnotesize
-      \begin{itemize}
-        \setlength{\itemsep}{2pt}
-        \item \textbf{O custo da base $2$:} o fator $\ln 2 \approx 0{,}693$ em $(1-\epsilon)\ln 2\cdot\frac{n}{\ln n}$ nasce diretamente de $2^{-x} = e^{-x\ln 2}$.
-        \item \textbf{Pista estrutural:} o único obstáculo apertado na soma global são as $n$ estrelas de vértices individuais ($s=1$).
-        \item \textbf{Desafio do Bloco 2:} o denominador $\ln n$ é limitação da técnica de potencial, ou \textbf{Breaker realmente consegue isolar um vértice localmente} quando $b \ge (1+\epsilon)\frac{n}{\ln n}$?
-      \end{itemize}
-    \end{warnbox}
-  }
-\end{frame}
+%   \vspace{0.18cm}
+%   \onslide<2->{%
+%     \begin{warnbox}{Custo da Base $2$ e Questão Natural}
+%       \footnotesize
+%       \begin{itemize}
+%         \setlength{\itemsep}{2pt}
+%         \item \textbf{O custo da base $2$:} o fator $\ln 2 \approx 0{,}693$ em $(1-\epsilon)\ln 2\cdot\frac{n}{\ln n}$ nasce diretamente de $2^{-x} = e^{-x\ln 2}$.
+%         \item \textbf{Pista estrutural:} o único obstáculo apertado na soma global são as $n$ estrelas de vértices individuais ($s=1$).
+%         \item \textbf{Desafio do Bloco 2:} o denominador $\ln n$ é limitação da técnica de potencial, ou \textbf{Breaker realmente consegue isolar um vértice localmente} quando $b \ge (1+\epsilon)\frac{n}{\ln n}$?
+%       \end{itemize}
+%     \end{warnbox}
+%   }
+% \end{frame}
 
 % ============================================================================
 % BLOCO 2 (APRESENTADOR 2 — ~7,5 MIN): BOX GAME (CHVATAL-ERDOS, 1978),
